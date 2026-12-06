@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>愛媛入試ドリル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, friendly and tidy, for 14 to 15 year olds
+   IDEA a classroom blackboard with the five subject notebooks standing on its chalk tray
+   PICTURE five notebooks in subject colours on the tray; 社会 is pulled up with a ribbon and opens the app
+   COLOUR blackboard green ground, chalk white ink; 国語 vermilion, 数学 violet, 英語 yellow, 理科 green, 社会 indigo
+   TYPE Zen Maru Gothic for titles and spines, BIZ UDPGothic for text
+   LAYOUT laptop: title across the top of the board, shelf of notebooks full width beneath; white list of subjects below. phone: same order, notebooks shrink in one row */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1512);--ink:light-dark(#18211d,#e9efe9);--sub:light-dark(#55625b,#a7b5ad);--line:light-dark(#dfe6e1,#25332c);--card:light-dark(#f6f8f6,#16211c);--board:#1f4236;--board2:#18352b;--chalk:#f4f6ee;--wood:#b98a52;--wood2:#8a6236;--koku:#d2432b;--suu:#6b47c2;--ei:#e9a91c;--ri:#1c9461;--sha:#1d5fa6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.board{background:radial-gradient(120% 90% at 30% 0%,#2a5546 0%,var(--board) 45%,var(--board2) 100%);color:var(--chalk);padding-bottom:0}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px}
+h1{font:900 clamp(32px,5.4vw,52px)/1.08 "Zen Maru Gothic",sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.lead{margin:10px 0 0;font-size:17px;max-width:36em;color:#dfe8e1}
+.date{font:700 15px "Zen Maru Gothic",sans-serif;color:#dfe8e1;border:1.5px dashed #9fb9ac;border-radius:10px;padding:6px 12px;white-space:nowrap}
+.fig{position:relative;margin-top:clamp(12px,3vw,28px);aspect-ratio:1000/330;max-height:380px;width:100%}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bk{cursor:default}
+.bk.on{cursor:pointer}
+.bk.on .lift{transition:transform .35s ease}
+.bk.on:hover .lift,.bk.on:focus-visible .lift{transform:translateY(-14px)}
+.bk.on:focus-visible{outline:none}
+.bk.on:focus-visible .cover{stroke:#fff;stroke-width:5}
+@media(prefers-reduced-motion:reduce){.bk.on .lift{transition:none}}
+h2{font:700 clamp(24px,3.2vw,32px)/1.2 "Zen Maru Gothic",sans-serif;margin:0 0 6px;letter-spacing:-.01em}
+.sec-lead{color:var(--sub);margin:0 0 20px}
+.list{display:grid;gap:14px}
+.sj{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px 16px 0;overflow:hidden}
+.tab{align-self:stretch;display:grid;place-items:center;color:#fff;font:900 26px/1.05 "Zen Maru Gothic",sans-serif;text-align:center;border-radius:0 12px 12px 0;padding:10px 0}
+.tab.ei{color:#2b1d00}
+.sj h3{font:700 21px/1.3 "Zen Maru Gothic",sans-serif;margin:0}
+.sj p{margin:4px 0 0;color:var(--sub);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:14px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.prog{margin-top:10px;font-size:14px;color:var(--ink)}
+.meter{height:8px;border-radius:99px;background:var(--line);margin-top:4px;max-width:420px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--sha);border-radius:99px}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--sha);color:#fff;font:700 16px "Zen Maru Gothic",sans-serif;text-decoration:none;white-space:nowrap}
+.go:hover{filter:brightness(1.1)}
+.go:focus-visible{outline:3px solid var(--koku);outline-offset:3px}
+.soon{font:700 15px "Zen Maru Gothic",sans-serif;color:var(--sub);border:1.5px dashed var(--line);border-radius:12px;padding:10px 16px;white-space:nowrap}
+.sj.off{opacity:.92}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:6px}
+.step{border-top:4px solid var(--board);padding-top:12px}
+.step b{font:700 18px "Zen Maru Gothic",sans-serif;display:block;margin-bottom:4px}
+.step p{margin:0;color:var(--sub);font-size:15px}
+.exam{background:var(--card);border-top:1px solid var(--line)}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0 8px}
+.five div{border-radius:12px;padding:12px 8px;text-align:center;color:#fff;font:700 17px "Zen Maru Gothic",sans-serif}
+.note{font-size:14px;color:var(--sub);margin:6px 0 0}
+footer{background:var(--board2);color:#dfe8e1;font-size:14px}
+footer p{margin:0 0 6px}
+@media(max-width:720px){.how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.st{display:none}.sj{grid-template-columns:56px minmax(0,1fr);padding-right:14px}.sj .act{grid-column:2}.tab{font-size:21px}.five div{font-size:15px;padding:10px 2px}.date{white-space:normal}}
+</style>
+</head>
+<body>
+<header class="band board">
+<div class="wrap">
+<div class="head">
+<div>
+<h1>愛媛県立高校入試<br>5教科ドリル</h1>
+<p class="lead">愛媛県の過去問をもとにまとめた、中学2・3年生のための学習ノートです。教科のノートを選んで始めましょう。</p>
+</div>
+<p class="date" id="today">今日の日付</p>
+</div>
+<div class="fig" id="shelf" role="group" aria-label="教科のノート"></div>
+</div>
+</header>
+
+<main>
+<section class="band">
+<div class="wrap">
+<h2>教科を選ぶ</h2>
+<p class="sec-lead">いま使えるのは社会と国語です。ほかの教科は順に追加していきます。</p>
+<div class="list" id="list"></div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2>ドリルの使い方</h2>
+<div class="how">
+<div class="step"><b>テキストで覚える</b><p>大事な語句や年代は隠してあります。思い出してからタップして確かめます。</p></div>
+<div class="step"><b>一問一答で確かめる</b><p>○×をつけながら進めます。×だった問題だけをくり返すこともできます。</p></div>
+<div class="step"><b>本番形式と模試で仕上げる</b><p>愛媛の入試と同じ問い方で練習します。社会には全範囲の総合模試があります。</p></div>
+</div>
+</div>
+</section>
+
+<section class="band exam">
+<div class="wrap">
+<h2>愛媛県立高校入試の学力検査</h2>
+<p class="sec-lead" style="margin-bottom:0">一般入学者選抜の学力検査は、次の5教科で行われます。</p>
+<div class="five">
+<div style="background:var(--koku)">国語</div>
+<div style="background:var(--sha)">社会</div>
+<div style="background:var(--suu)">数学</div>
+<div style="background:var(--ri)">理科</div>
+<div style="background:var(--ei);color:#2b1d00">英語</div>
+</div>
+<p class="note">検査の日程・時間・配点は年度ごとに愛媛県教育委員会が発表する実施要項で確認してください。</p>
+</div>
+</section>
+</main>
+
+<footer class="band">
+<div class="wrap">
+<p>過去問の出典：愛媛県教育委員会 公立高校入試問題・正答（リセマム「都道府県別 公立高校入試［問題・正答］」掲載）。練習問題はすべて自作です。</p>
+<p>家庭での学習用につくったページです。記録はこの端末のブラウザだけに保存されます。</p>
+</div>
+</footer>
+
+<script>
+{
+const S=[
+ {k:'koku',name:'国語',cls:'',h:256,href:'kokugo.html',desc:'愛媛10年分と全国5年分の入試から集めた漢字の書き取り・読み取りと、知識の一問一答。',chips:['漢字 779語','知識 607問','よく出る順','愛媛で出た']},
+ {k:'suu',name:'数学',cls:'',h:282,href:'',desc:'準備中です。',chips:[]},
+ {k:'ei',name:'英語',cls:'ei',h:244,href:'',desc:'準備中です。',chips:[]},
+ {k:'ri',name:'理科',cls:'',h:268,href:'',desc:'準備中です。',chips:[]},
+ {k:'sha',name:'社会',cls:'',h:296,href:'shakai.html',desc:'地理・歴史・公民の全範囲。テキスト、一問一答、本番形式、総合模試。',chips:['地理 52単元','歴史 45単元','公民 32単元','総合模試 第1〜10回','語呂合わせ年表']}];
+const SHA_UNITS=129;
+
+/* today */
+const d=new Date(),wd='日月火水木金土'[d.getDay()];
+document.getElementById('today').textContent=`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日（${wd}）`;
+
+/* progress of 社会 from this browser's storage */
+const prog=()=>{const r={units:0,best:null,last:null};try{const V=JSON.parse(localStorage.getItem('uvisit')||'{}')||{},lim=Date.now()-90*864e5;let n=0;for(const id in V){if(V[id]&&V[id].s>lim)n++}
+ r.units=n;const h=JSON.parse(localStorage.getItem('mockHist')||'{}')||{};for(const n in h){const x=h[n];if(x&&(!r.best||x.sc/x.n>r.best.sc/r.best.n))r.best={...x,no:n}}
+ const u=JSON.parse(localStorage.getItem('unit')||'null');if(typeof u==='string')r.last=u}catch(e){}return r};
+const P=prog();
+const KP=(()=>{const r={k:0,q:0};try{const R=JSON.parse(localStorage.getItem('kk-rec')||'{}')||{},lim=Date.now()-90*864e5;for(const id in R){const v=R[id];if(v&&v[0]===1&&v[1]>lim){if(id[0]==='k')r.k++;else r.q++}}}catch(e){}return r})();
+const KOKU_K=779,KOKU_Q=607;
+
+/* shelf picture */
+const shelf=document.getElementById('shelf');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const draw=()=>{const W=1000,H=330,tray=292,bw=120,gap=34,x0=(W-(bw*5+gap*4))/2;
+ let g='';
+ /* chalk doodles in the right top, away from the books' labels */
+ g+=`<g stroke="#e8efe6" stroke-opacity=".28" stroke-width="3" fill="none" stroke-linecap="round">
+  <path d="M40 40 q18 -14 36 0 t36 0"/><path d="M880 30 l40 0 M900 10 l0 40"/><circle cx="960" cy="74" r="16"/>
+  <path d="M60 92 l30 -22 l30 22 z"/></g>`;
+ /* tray */
+ g+=`<rect x="0" y="${tray}" width="${W}" height="18" fill="var(--wood)"/><rect x="0" y="${tray}" width="${W}" height="4" fill="#d8ae78"/><rect x="0" y="${tray+18}" width="${W}" height="20" fill="var(--wood2)"/>`;
+ g+=`<rect x="70" y="${tray-8}" width="44" height="8" rx="4" fill="#f4f6ee"/><rect x="128" y="${tray-7}" width="30" height="7" rx="3.5" fill="#f2c9cf"/>`;
+ S.forEach((s,i)=>{const x=x0+i*(bw+gap),h=s.h,y=tray-h,on=!!s.href,col=`var(--${s.k})`,ink=s.k==='ei'?'#2b1d00':'#ffffff';
+  const chars=[...s.name];
+  let b=`<ellipse cx="${x+bw/2+10}" cy="${tray+2}" rx="${bw/2+8}" ry="6" fill="#000" opacity=".28"/><g class="lift">`;
+  b+=`<rect class="cover" x="${x}" y="${y}" width="${bw}" height="${h}" rx="10" fill="${col}"/>`;
+  b+=`<rect x="${x+bw-22}" y="${y+4}" width="18" height="${h-8}" rx="6" fill="#000" opacity=".16"/>`;
+  b+=`<rect x="${x+6}" y="${y+6}" width="7" height="${h-12}" rx="3.5" fill="#fff" opacity=".28"/>`;
+  b+=`<rect x="${x}" y="${y+26}" width="${bw}" height="10" fill="#000" opacity=".14"/><rect x="${x}" y="${y+h-30}" width="${bw}" height="8" fill="#000" opacity=".14"/>`;
+  b+=`<rect x="${x+22}" y="${y+48}" width="${bw-44}" height="114" rx="8" fill="#fff" opacity="${s.k==='ei'?.55:.94}"/>`;
+  b+=chars.map((c,j)=>`<text x="${x+bw/2}" y="${y+96+j*50}" text-anchor="middle" font-family="Zen Maru Gothic,sans-serif" font-weight="900" font-size="44" fill="${s.k==='ei'?'#2b1d00':col}">${esc(c)}</text>`).join('');
+  b+=on?`<text class="st" x="${x+bw/2}" y="${y+h-46}" text-anchor="middle" font-family="Zen Maru Gothic,sans-serif" font-weight="700" font-size="22" fill="${ink}">ひらく</text>`
+       :`<text class="st" x="${x+bw/2}" y="${y+h-46}" text-anchor="middle" font-family="Zen Maru Gothic,sans-serif" font-weight="700" font-size="20" fill="${ink}" opacity=".8">準備中</text>`;
+  if(on)b+=`<path d="M${x+bw-44} ${y} h20 v58 l-10 -10 l-10 10 z" fill="${s.k==='koku'?'#f4f6ee':'var(--koku)'}"/>`;
+  b+=`</g>`;
+  g+=on?`<a class="bk on" href="${s.href}" aria-label="${s.name}のドリルをひらく">${b}</a>`:`<g class="bk" aria-label="${s.name}（準備中）">${b}</g>`});
+ shelf.innerHTML=`<svg viewBox="0 0 ${W} ${H+38}" preserveAspectRatio="xMidYMax meet" role="img" aria-label="黒板の下に5教科のノートが並んでいる。社会と国語のノートを開くことができる。">${g}</svg>`};
+draw();
+
+/* subject list: 社会 first, then the rest */
+const order=['sha','koku','suu','ri','ei'];
+document.getElementById('list').innerHTML=order.map(k=>{const s=S.find(x=>x.k===k),on=!!s.href,tabCls=s.k==='ei'?'tab ei':'tab';
+ let extra='';
+ if(k==='sha'){const pct=Math.round(P.units/SHA_UNITS*100);
+  extra=`<div class="prog">この端末での記録：3か月以内に学習した単元 <b>${P.units}</b> / ${SHA_UNITS}${P.best?`　総合模試の最高 <b>${P.best.sc} / ${P.best.n}</b>（第${esc(P.best.no)}回）`:''}<div class="meter" aria-hidden="true"><i style="width:${pct}%"></i></div></div>`}
+ if(k==='koku'){const pct=Math.round((KP.k+KP.q)/(KOKU_K+KOKU_Q)*100);
+  extra=`<div class="prog">この端末での記録：3か月以内に○ 漢字 <b>${KP.k}</b> / ${KOKU_K}　知識 <b>${KP.q}</b> / ${KOKU_Q}<div class="meter" aria-hidden="true"><i style="width:${pct}%;background:var(--koku)"></i></div></div>`}
+ const act=on?`<a class="go" style="background:var(--${s.k})" href="${s.href}${k==='sha'&&P.last?'#'+esc(P.last):''}">${k==='sha'&&P.last?'続きから':'はじめる'}</a>`:`<span class="soon">準備中</span>`;
+ return `<article class="sj${on?'':' off'}"><div class="${tabCls}" style="background:var(--${s.k})">${[...s.name].join('<br>')}</div><div><h3>${s.name}</h3><p>${s.desc}</p>${s.chips.length?`<div class="chips">${s.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div>`:''}${extra}</div><div class="act">${act}</div></article>`}).join('');
+}
+</script>
+</body>
+</html>
