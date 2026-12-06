@@ -600,6 +600,1705 @@ textarea{min-height:84px}
 </ul>
 <p class="cap">愛媛県では電流の問題が（一）か（五）でほぼ毎年出ています。オームの法則の計算は、電力・発熱（P2-02）や直列・並列の問題の第一歩です。</p>
 </template>
+<template id="tx-P2-02">
+<h2>1 直列回路の電流・電圧・抵抗</h2>
+<p>電流の通り道が1本道になっている回路が{{直列回路}}です。下の図は、10Ωと20Ωの抵抗器を直列につないで6.0Vの電源につないだ例です。</p>
+<figure class="fg"><svg viewBox="0 0 520 220" role="img" aria-label="直列回路と並列回路の回路図と、各部分の電流・電圧">
+<g class="ln"><polyline points="108,40 30,40 30,170 60,170"/><line x1="100" y1="170" x2="140" y2="170"/><polyline points="180,170 220,170 220,40 124,40"/>
+<rect x="60" y="163" width="40" height="14"/><rect x="140" y="163" width="40" height="14"/>
+<polyline points="368,40 290,40 290,180 350,180"/><polyline points="390,180 470,180 470,40 384,40"/>
+<line x1="290" y1="115" x2="350" y2="115"/><line x1="390" y1="115" x2="470" y2="115"/>
+<rect x="350" y="108" width="40" height="14"/><rect x="350" y="173" width="40" height="14"/></g>
+<line x1="108" y1="26" x2="108" y2="54" stroke="var(--ink)" stroke-width="2"/><line x1="124" y1="33" x2="124" y2="47" stroke="var(--ink)" stroke-width="5"/>
+<line x1="368" y1="26" x2="368" y2="54" stroke="var(--ink)" stroke-width="2"/><line x1="384" y1="33" x2="384" y2="47" stroke="var(--ink)" stroke-width="5"/>
+<circle class="dot" cx="290" cy="115" r="4.5"/><circle class="dot" cx="470" cy="115" r="4.5"/>
+<text x="116" y="20" text-anchor="middle">6.0V</text><text x="376" y="20" text-anchor="middle">6.0V</text>
+<text x="80" y="156" text-anchor="middle">10Ω</text><text x="160" y="156" text-anchor="middle">20Ω</text>
+<text x="80" y="196" text-anchor="middle" class="b">2.0V</text><text x="160" y="196" text-anchor="middle" class="b">4.0V</text>
+<text x="120" y="110" text-anchor="middle" class="r">どこでも 0.2A</text>
+<line class="ray" x1="30" y1="80" x2="30" y2="120" marker-end="url(#ar)"/><line class="ray" x1="220" y1="130" x2="220" y2="90" marker-end="url(#ar)"/>
+<text x="370" y="101" text-anchor="middle">10Ω</text><text x="370" y="166" text-anchor="middle">15Ω</text>
+<text x="430" y="105" text-anchor="middle" class="r">0.6A</text><text x="430" y="170" text-anchor="middle" class="r">0.4A</text>
+<text x="252" y="80" class="r">1.0A</text>
+<line class="ray" x1="290" y1="60" x2="290" y2="95" marker-end="url(#ar)"/>
+<text x="120" y="215" text-anchor="middle" class="s">直列回路</text><text x="380" y="215" text-anchor="middle" class="s">並列回路（どちらの抵抗器にも6.0V）</text>
+</svg><figcaption>左：直列。電流はどこでも同じで、電圧は抵抗の大きさに比例して分かれる。右：並列。電圧はどこも電源と同じで、電流は枝分かれして合計が全体の電流になる。</figcaption></figure>
+<div class="scroll"><table>
+<thead><tr><th></th><th>直列回路</th><th>並列回路</th></tr></thead>
+<tbody>
+<tr><td>電流</td><td>どこでも{{同じ}}<br>I＝I<sub>1</sub>＝I<sub>2</sub></td><td>枝分かれした電流の{{和}}が全体の電流<br>I＝I<sub>1</sub>＋I<sub>2</sub></td></tr>
+<tr><td>電圧</td><td>各部分の電圧の{{和}}が電源の電圧<br>V＝V<sub>1</sub>＋V<sub>2</sub></td><td>どの部分も電源の電圧と{{同じ}}<br>V＝V<sub>1</sub>＝V<sub>2</sub></td></tr>
+<tr><td>全体の抵抗</td><td>各抵抗の{{和}}<br>R＝R<sub>1</sub>＋R<sub>2</sub></td><td>どの抵抗よりも{{小さく}}なる</td></tr>
+</tbody></table></div>
+<p>直列の例：全体の抵抗は 10＋20＝{{30}}Ω。電流は 6.0÷30＝{{0.2}}A。10Ωの抵抗器の電圧は 10×0.2＝2.0V、20Ωは 20×0.2＝4.0V で、合わせて6.0Vになります。</p>
+
+<h2>2 並列回路の電流・電圧・抵抗</h2>
+<p>とちゅうで枝分かれする回路が{{並列回路}}です。上の右の図で、どちらの抵抗器にも6.0Vが加わるので、10Ωには 6.0÷10＝0.6A、15Ωには 6.0÷15＝0.4A が流れ、全体の電流は 0.6＋0.4＝{{1.0}}A です。</p>
+<p>回路全体の抵抗は 6.0V÷1.0A＝{{6}}Ω で、10Ωよりも15Ωよりも小さくなります。抵抗器を並列に加えると電流の通り道がふえるので、全体としては電流が流れやすくなる（抵抗が小さくなる）と考えます。</p>
+<div class="box warn"><p><b>並列の全体の抵抗の求め方</b>：① 各抵抗器の電流を「電圧÷抵抗」で求める → ② 足して全体の電流を出す → ③ 電源の電圧÷全体の電流。</p>
+<p>（発展）式で書くと 1/R＝1/R<sub>1</sub>＋1/R<sub>2</sub>。例：1/10＋1/15＝5/30 → R＝6Ω。</p></div>
+<h3>直列と並列の組み合わせ</h3>
+<p>並列の部分を「1つの抵抗」にまとめてから、直列の計算をします。例：6Ωと12Ωの並列（まとめて4Ω）に、4Ωを直列につなぐと、全体は 4＋4＝8Ω です。</p>
+
+<h2>3 電力</h2>
+<p>電気器具が光・熱・音などを出したり、物体を動かしたりする能力を{{電気エネルギー}}といいます。1秒間あたりに使う電気エネルギーの大きさを{{電力}}といい、単位は{{ワット}}（記号W）です。</p>
+<div class="formula">電力〔W〕＝ 電圧〔V〕× 電流〔A〕</div>
+<p>「100V－1200W」と表示されたドライヤーは、100Vの電圧で使うと1200Wの電力を使います。このとき流れる電流は 1200÷100＝{{12}}A です。家庭のコンセントの電気器具は並列につながっているので、どの器具にも100Vが加わり、同時に使うほど全体の電流は大きくなります。</p>
+<div class="box warn"><p><b>どちらの電熱線の電力が大きい？</b></p>
+<p>・並列（電圧が同じ）→ 抵抗が{{小さい}}方が電流が大きく、電力も大きい。</p>
+<p>・直列（電流が同じ）→ 抵抗が{{大きい}}方が電圧が大きく、電力も大きい。</p></div>
+
+<h2>4 電力量と発熱量</h2>
+<p>電気器具が消費した電気エネルギーの量を{{電力量}}といいます。単位は{{ジュール}}（記号J）です。電熱線から発生する熱の量（{{熱量}}）も同じ式で求め、単位はJです。</p>
+<div class="formula">電力量・熱量〔J〕＝ 電力〔W〕× 時間〔s〕</div>
+<p>1Wの電力で1秒間電流を流したときの電力量が1Jです。電力量には{{ワット時}}（記号Wh）も使い、1Wh＝{{3600}}J、1kWh＝1000Wh です。</p>
+<div class="scroll"><table>
+<thead><tr><th>例</th><th>計算</th><th>答え</th></tr></thead>
+<tbody>
+<tr><td>6Wの電熱線に5分間</td><td>6×300</td><td>{{1800}}J</td></tr>
+<tr><td>1200Wのドライヤーを10分間</td><td>1200×600</td><td>{{720000}}J</td></tr>
+<tr><td>1200Wを30分（0.5時間）</td><td>1200×0.5</td><td>{{600}}Wh</td></tr>
+</tbody></table></div>
+<p>時間は「秒」に直してから計算します（5分＝300秒）。</p>
+<h3>電熱線で水をあたためる実験</h3>
+<p>電力の異なる電熱線を同じ量の水に入れて電流を流し、水の温度変化を調べると、水の上昇温度は{{電力}}と電流を流した{{時間}}のそれぞれに比例します。水1gの温度を1℃上げるのに必要な熱量は約{{4.2}}Jです。</p>
+<figure class="fg" style="max-width:460px"><svg viewBox="0 0 400 240" role="img" aria-label="電力の異なる電熱線での水の上昇温度と時間のグラフ。電力が大きいほど傾きが大きい">
+<g class="grid"><line x1="106" y1="40" x2="106" y2="190"/><line x1="162" y1="40" x2="162" y2="190"/><line x1="218" y1="40" x2="218" y2="190"/><line x1="274" y1="40" x2="274" y2="190"/><line x1="330" y1="40" x2="330" y2="190"/><line x1="50" y1="165" x2="330" y2="165"/><line x1="50" y1="140" x2="330" y2="140"/><line x1="50" y1="115" x2="330" y2="115"/><line x1="50" y1="90" x2="330" y2="90"/><line x1="50" y1="65" x2="330" y2="65"/><line x1="50" y1="40" x2="330" y2="40"/></g>
+<line class="ln" x1="50" y1="190" x2="345" y2="190"/><line class="ln" x1="50" y1="190" x2="50" y2="30"/>
+<line class="ray" x1="50" y1="190" x2="330" y2="40"/><line x1="50" y1="190" x2="330" y2="115" stroke="var(--blue)" stroke-width="2.5"/><line x1="50" y1="190" x2="330" y2="140" stroke="var(--ink)" stroke-width="2"/>
+<text x="336" y="44" class="r">18W</text><text x="336" y="119" class="b">9W</text><text x="336" y="144">6W</text>
+<g text-anchor="middle"><text x="50" y="206" class="s">0</text><text x="106" y="206" class="s">1</text><text x="162" y="206" class="s">2</text><text x="218" y="206" class="s">3</text><text x="274" y="206" class="s">4</text><text x="330" y="206" class="s">5</text></g>
+<g text-anchor="end"><text x="44" y="169" class="s">1</text><text x="44" y="144" class="s">2</text><text x="44" y="119" class="s">3</text><text x="44" y="94" class="s">4</text><text x="44" y="69" class="s">5</text><text x="44" y="44" class="s">6</text></g>
+<text x="190" y="230" text-anchor="middle">時間〔分〕</text>
+<text x="14" y="115" text-anchor="middle" transform="rotate(-90 14 115)">上昇温度〔℃〕</text>
+</svg><figcaption>グラフの値は説明用の例。5分後の上昇温度は 6W：9W：18W＝2：3：6 で、電力の比と同じになる。実際の実験では熱の一部が空気や容器に逃げるため、計算より小さくなる。</figcaption></figure>
+<p>実験では、水の温度を室温と同じにしておくと、まわりとの熱の出入りの影響を小さくできます。また、ときどき水をかき混ぜて温度を均一にしてからはかります。</p>
+
+<h2>5 過去の入試</h2>
+<ul class="past">
+<li><span class="tag">愛媛2024（五）1</span>電熱線で水をあたためる実験。電力と水の上昇温度が比例することを使う問題。</li>
+<li><span class="tag">愛媛2022（一）1</span>並列につないだ抵抗器の電力（0.40W）や、別の抵抗器の電圧と電流のグラフを考える問題。</li>
+<li><span class="tag">愛媛2021（一）2</span>電熱線の抵抗（4.0Ω）と、電力の大小と抵抗の大小の関係。</li>
+<li><span class="tag">愛媛2018（一）1</span>電熱線a・bの電力の比（2：1）、直列につないだときの電流・電力の比較。</li>
+<li><span class="tag">愛媛2017（五）1</span>電熱線a〜cの直列・並列。並列にしたときの全体の抵抗は、どの電熱線の抵抗よりも小さい。</li>
+<li><span class="tag">愛媛2020（五）1</span>端子のついた箱の中で、抵抗器がどのようにつながっているかを、はかった電流から推定する問題。</li>
+<li><span class="tag">東京2023 大問6</span>5Ωと20Ωの抵抗器を並列・直列につなぎ、電圧と回路全体の電流の関係をグラフで比べる問題。並列（全体4Ω）は直列（全体25Ω）より同じ電圧で大きな電流が流れる。</li>
+</ul>
+<p class="cap">直列か並列かを見分け、「電流が同じ」「電圧が同じ」のどちらを使うかを決めるのが第一歩です。電力・熱量の計算では、時間を秒に直すのを忘れないようにしましょう。</p>
+</template>
+<template id="tx-P2-03">
+<h2>1 磁界と磁力線</h2>
+<p>磁石の力（{{磁力}}）がはたらく空間を{{磁界}}といいます。磁界の中に方位磁針を置いたとき、方位磁針の{{N極}}がさす向きを{{磁界の向き}}とします。</p>
+<p>磁界のようすを表した線を{{磁力線}}といいます。磁力線は磁石の{{N極}}から出て{{S極}}に入る向きにかき、磁力線の間隔が{{せまい}}ところほど磁界が強くなっています。</p>
+<figure class="fg"><svg viewBox="0 0 500 260" role="img" aria-label="棒磁石のまわりの磁力線。N極から出てS極に入る">
+<g stroke="var(--blue)" stroke-width="1.6" fill="none">
+<path d="M170,124 C110,60 390,60 330,124"/><path d="M170,120 C60,0 440,0 330,120"/>
+<path d="M170,136 C110,200 390,200 330,136"/><path d="M170,140 C60,260 440,260 330,140"/>
+<line x1="170" y1="130" x2="52" y2="130" marker-end="url(#ab)"/><line x1="450" y1="130" x2="334" y2="130" marker-end="url(#ab)"/></g>
+<g fill="var(--blue)"><path d="M244,70 L256,76 L244,82z"/><path d="M244,24 L256,30 L244,36z"/><path d="M244,178 L256,184 L244,190z"/><path d="M244,224 L256,230 L244,236z"/></g>
+<rect x="170" y="115" width="80" height="30" fill="color-mix(in srgb,var(--red) 22%,var(--bg))" stroke="var(--ink)" stroke-width="1.5"/>
+<rect x="250" y="115" width="80" height="30" fill="color-mix(in srgb,var(--blue) 22%,var(--bg))" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="210" y="135" text-anchor="middle" font-weight="700">N</text><text x="290" y="135" text-anchor="middle" font-weight="700">S</text>
+</svg><figcaption>磁力線はN極から出てS極に入る。磁極の近くは磁力線がこみ合っていて、磁界が強い。</figcaption></figure>
+
+<h2>2 電流がつくる磁界</h2>
+<h3>まっすぐな導線のまわり</h3>
+<p>導線に電流を流すと、導線を中心とする{{同心円状}}の磁界ができます。電流の向きにねじが進むとき、ねじを回す向きが磁界の向きになります（{{右ねじの法則}}）。電流が大きいほど、また導線に近いほど磁界は{{強く}}なります。</p>
+<figure class="fg" style="max-width:420px"><svg viewBox="0 0 400 240" role="img" aria-label="上向きに電流が流れる導線のまわりの磁界。上から見て反時計回り">
+<polygon points="70,130 330,130 380,190 20,190" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.2"/>
+<g stroke="var(--blue)" stroke-width="1.8" fill="none"><ellipse cx="200" cy="160" rx="55" ry="14"/><ellipse cx="200" cy="160" rx="110" ry="24"/></g>
+<line x1="200" y1="225" x2="200" y2="30" stroke="var(--red)" stroke-width="3" marker-end="url(#ar)"/>
+<g fill="var(--blue)"><path d="M224,166 L236,172 L224,178z"/><path d="M254,174 L266,180 L254,186z"/><path d="M176,142 L164,148 L176,154z"/><path d="M146,134 L134,140 L146,146z"/></g>
+<text x="212" y="50" class="r">電流</text><text x="318" y="210" class="b">磁界の向き</text>
+</svg><figcaption>電流が下から上へ流れるとき、磁界は上から見て<b>反時計回り</b>。電流の向きを逆にすると、磁界の向きも逆になる。</figcaption></figure>
+<h3>コイルのまわり</h3>
+<p>導線をらせん状に巻いた{{コイル}}に電流を流すと、コイルの内部には軸に平行な強い磁界ができ、外側は棒磁石と同じような磁界になります。右手の4本の指を電流の向きに合わせてコイルをにぎると、{{親指}}の向きがコイル内部の磁界の向き（N極側）になります。</p>
+<figure class="fg"><svg viewBox="0 0 500 230" role="img" aria-label="コイルの磁界。手前側で電流が下向きのとき、右はしがN極">
+<g stroke="var(--blue)" stroke-width="1.5" fill="none"><path d="M330,110 C420,-10 80,-10 170,110"/><path d="M330,110 C420,230 80,230 170,110"/></g>
+<g fill="var(--blue)"><path d="M256,14 L244,20 L256,26z"/><path d="M256,194 L244,200 L256,206z"/></g>
+<g stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="4 4" fill="none"><path d="M190,60 A12,50 0 0,1 190,160"/><path d="M220,60 A12,50 0 0,1 220,160"/><path d="M250,60 A12,50 0 0,1 250,160"/><path d="M280,60 A12,50 0 0,1 280,160"/><path d="M310,60 A12,50 0 0,1 310,160"/></g>
+<g class="ln"><path d="M190,60 A12,50 0 0,0 190,160"/><path d="M220,60 A12,50 0 0,0 220,160"/><path d="M250,60 A12,50 0 0,0 250,160"/><path d="M280,60 A12,50 0 0,0 280,160"/><path d="M310,60 A12,50 0 0,0 310,160"/></g>
+<g fill="var(--red)"><path d="M173,104 L178,116 L183,104z"/><path d="M233,104 L238,116 L243,104z"/><path d="M293,104 L298,116 L303,104z"/></g>
+<line x1="160" y1="110" x2="345" y2="110" stroke="var(--blue)" stroke-width="2" marker-end="url(#ab)"/>
+<text x="140" y="115" text-anchor="end" font-weight="700">S</text><text x="362" y="115" font-weight="700">N</text>
+<text x="160" y="60" class="r" text-anchor="end">電流</text>
+</svg><figcaption>実線がコイルの手前側、点線が奥側。手前側で電流が下向き（赤い矢印）のとき、コイル内部の磁界は右向きで、右はしがN極になる。</figcaption></figure>
+<div class="box warn"><p><b>コイルの磁界を強くするには</b>：① 電流を{{大きく}}する　② コイルの巻数を{{多く}}する　③ コイルに{{鉄心}}を入れる（電磁石）。</p></div>
+
+<h2>3 電流が磁界から受ける力</h2>
+<p>磁界の中の導線に電流を流すと、導線は{{力}}を受けて動きます。力の向きは、<b>電流の向き</b>と<b>磁界の向き</b>の両方に垂直です。</p>
+<figure class="fg" style="max-width:340px"><svg viewBox="0 0 300 220" role="img" aria-label="上がN極、下がS極の磁石の間で、手前向きに電流が流れる導線が右向きの力を受ける">
+<rect x="70" y="20" width="160" height="40" fill="color-mix(in srgb,var(--red) 22%,var(--bg))" stroke="var(--ink)" stroke-width="1.5"/><rect x="70" y="160" width="160" height="40" fill="color-mix(in srgb,var(--blue) 22%,var(--bg))" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="150" y="45" text-anchor="middle" font-weight="700">N</text><text x="150" y="185" text-anchor="middle" font-weight="700">S</text>
+<g stroke="var(--blue)" stroke-width="1.6"><line x1="90" y1="64" x2="90" y2="154" marker-end="url(#ab)"/><line x1="115" y1="64" x2="115" y2="154" marker-end="url(#ab)"/><line x1="185" y1="64" x2="185" y2="154" marker-end="url(#ab)"/><line x1="210" y1="64" x2="210" y2="154" marker-end="url(#ab)"/></g>
+<circle cx="150" cy="110" r="13" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><circle class="dot" cx="150" cy="110" r="4"/>
+<line class="force" x1="166" y1="110" x2="270" y2="110" marker-end="url(#ar)"/><text x="250" y="100" class="r">力</text>
+<text x="150" y="140" text-anchor="middle" class="s">電流（手前向き）</text>
+</svg><figcaption>導線を断面で見た図（⊙は電流が紙面の手前に向かう向き）。磁界は上から下（N→S）。この向きでは導線は右向きの力を受ける。</figcaption></figure>
+<div class="scroll"><table>
+<thead><tr><th>変えたこと</th><th>力の向き</th></tr></thead>
+<tbody>
+<tr><td>電流の向きだけを逆にする</td><td>{{逆}}になる</td></tr>
+<tr><td>磁界の向き（磁石の極）だけを逆にする</td><td>{{逆}}になる</td></tr>
+<tr><td>電流と磁界の両方を逆にする</td><td>{{変わらない}}</td></tr>
+</tbody></table></div>
+<p>電流を大きくする、磁石を強いものにすると、受ける力は{{大きく}}なります。</p>
+<h3>モーター</h3>
+<p>{{モーター}}は、電流が磁界から受ける力を利用して、コイルを回転させる装置です。コイルが半回転するごとに{{整流子}}と{{ブラシ}}のはたらきでコイルに流れる電流の向きが切りかわるので、コイルは同じ向きに回り続けます。</p>
+
+<h2>4 電磁誘導と発電</h2>
+<p>コイルに磁石を近づけたり遠ざけたりして、コイルの中の磁界を{{変化}}させると、コイルに電圧が生じて電流が流れます。この現象を{{電磁誘導}}、流れる電流を{{誘導電流}}といいます。</p>
+<figure class="fg"><svg viewBox="0 0 500 220" role="img" aria-label="コイルに棒磁石のN極を近づけると、コイルにつないだ検流計の針が振れる">
+<g stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="4 4" fill="none"><path d="M150,50 A10,40 0 0,1 150,130"/><path d="M180,50 A10,40 0 0,1 180,130"/><path d="M210,50 A10,40 0 0,1 210,130"/><path d="M240,50 A10,40 0 0,1 240,130"/><path d="M270,50 A10,40 0 0,1 270,130"/></g>
+<g class="ln"><path d="M150,50 A10,40 0 0,0 150,130"/><path d="M180,50 A10,40 0 0,0 180,130"/><path d="M210,50 A10,40 0 0,0 210,130"/><path d="M240,50 A10,40 0 0,0 240,130"/><path d="M270,50 A10,40 0 0,0 270,130"/>
+<polyline points="150,130 150,185 190,185"/><polyline points="270,130 270,185 230,185"/><circle cx="210" cy="185" r="20"/></g>
+<line x1="210" y1="196" x2="222" y2="174" stroke="var(--red)" stroke-width="2"/><text x="210" y="216" text-anchor="middle" class="s">検流計</text>
+<rect x="320" y="78" width="60" height="24" fill="color-mix(in srgb,var(--red) 22%,var(--bg))" stroke="var(--ink)" stroke-width="1.5"/><rect x="380" y="78" width="60" height="24" fill="color-mix(in srgb,var(--blue) 22%,var(--bg))" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="350" y="95" text-anchor="middle" font-weight="700">N</text><text x="410" y="95" text-anchor="middle" font-weight="700">S</text>
+<line class="ray" x1="420" y1="60" x2="330" y2="60" marker-end="url(#ar)"/><text x="375" y="48" text-anchor="middle" class="r">近づける</text>
+<text x="210" y="30" text-anchor="middle" class="s">コイル</text>
+</svg><figcaption>磁石を動かしている間だけ誘導電流が流れ、検流計の針が振れる。磁石を止めると（コイルの中の磁界が変化しないので）流れない。</figcaption></figure>
+<div class="scroll"><table>
+<thead><tr><th>磁石の動かし方</th><th>検流計の針（例）</th></tr></thead>
+<tbody>
+<tr><td>N極を近づける</td><td>右に振れる</td></tr>
+<tr><td>N極を遠ざける</td><td>{{左}}に振れる</td></tr>
+<tr><td>S極を近づける</td><td>{{左}}に振れる</td></tr>
+<tr><td>S極を遠ざける</td><td>{{右}}に振れる</td></tr>
+<tr><td>コイルの中で止めておく</td><td>{{振れない}}</td></tr>
+</tbody></table></div>
+<div class="box warn"><p><b>誘導電流を大きくするには</b>：① 磁石を{{速く}}動かす　② {{強い}}磁石にする　③ コイルの巻数を{{多く}}する。</p></div>
+<p>発電所の{{発電機}}や自転車の発電機は、磁石やコイルを回転させて電磁誘導で電流を得ています。</p>
+
+<h2>5 直流と交流</h2>
+<p>乾電池から流れる電流のように、向きが一定の電流を{{直流}}といいます。家庭のコンセントの電流のように、向きと大きさが周期的に変わる電流を{{交流}}といいます。1秒間にくり返す変化の回数を{{周波数}}といい、単位は{{ヘルツ}}（Hz）です。東日本では{{50}}Hz、西日本では{{60}}Hzの交流が使われています。</p>
+<figure class="fg"><svg viewBox="0 0 500 150" role="img" aria-label="直流と交流の電圧の時間変化。直流は一定、交流は上下に周期的に変化">
+<line class="ax" x1="30" y1="75" x2="220" y2="75"/><line class="ax" x1="30" y1="20" x2="30" y2="130"/><line class="ray" x1="30" y1="45" x2="210" y2="45"/>
+<line class="ax" x1="300" y1="75" x2="490" y2="75"/><line class="ax" x1="300" y1="20" x2="300" y2="130"/>
+<polyline class="wv" points="300,75.0 305,63.0 310,52.5 315,44.7 320,40.5 325,40.5 330,44.7 335,52.5 340,63.0 345,75.0 350,87.0 355,97.5 360,105.3 365,109.5 370,109.5 375,105.3 380,97.5 385,87.0 390,75.0 395,63.0 400,52.5 405,44.7 410,40.5 415,40.5 420,44.7 425,52.5 430,63.0 435,75.0 440,87.0 445,97.5 450,105.3 455,109.5 460,109.5 465,105.3 470,97.5 475,87.0 480,75.0"/>
+<text x="38" y="20" class="s">電圧</text><text x="214" y="92" class="s" text-anchor="end">時間</text><text x="308" y="20" class="s">電圧</text><text x="488" y="128" class="s" text-anchor="end">時間</text>
+<text x="125" y="145" text-anchor="middle">直流（向きが一定）</text><text x="395" y="145" text-anchor="middle">交流（＋と－が入れかわる）</text>
+</svg><figcaption>交流では、横軸より上と下で電流の向きが逆になっている。</figcaption></figure>
+<p>{{発光ダイオード}}（LED）は、決まった向きにしか電流を流さず、その向きのときだけ光ります。向きを逆にした2個のLEDを並列にして交流につなぐと、2個が{{交互}}に点灯します。直流につなぐと、片方だけが点灯し続けます。</p>
+
+<h2>6 過去の入試</h2>
+<ul class="past">
+<li><span class="tag">愛媛2023（一）1</span>電流と磁界の実験に、抵抗器の組み合わせ（P2-02）を合わせた問題。</li>
+<li><span class="tag">愛媛2023（一）2</span>電磁誘導と発光ダイオードの問題。</li>
+<li><span class="tag">愛媛2019（一）2</span>電磁誘導と誘導電流。磁力線の間隔がせまいところほど磁界が強い。</li>
+<li><span class="tag">愛媛2016（一）1・2・3</span>モーターのしくみ、コイルのまわりの磁界、ばねを使った実験で、コイルが磁界から受ける力（0.05N）を求める問題。</li>
+</ul>
+<p class="cap">「何を逆にすると、何が逆になるか」を表で整理しておくと、向きの問題で迷いません。電磁誘導は「磁界が変化しているときだけ」電流が流れる点がよく問われます。</p>
+</template>
+<template id="tx-P2-04">
+<h2>1 静電気</h2>
+<p>種類の異なる2つの物体をこすり合わせると、物体が電気を帯びます。このように物体にたまった電気を{{静電気}}といいます。こすり合わせると、一方の物体からもう一方の物体へ、{{－}}の電気をもつ{{電子}}が移動します。電子を受け取った物体は{{－}}の電気を、電子を失った物体は{{＋}}の電気を帯びます。</p>
+<figure class="fg"><svg viewBox="0 0 520 190" role="img" aria-label="ストローとティッシュペーパーをこすると、電子がティッシュからストローへ移り、ストローは－、ティッシュは＋の電気を帯びる">
+<rect x="30" y="40" width="190" height="34" rx="6" class="body"/><rect x="30" y="100" width="190" height="34" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 3"/>
+<g text-anchor="middle" font-size="15"><text x="60" y="62" class="r">＋</text><text x="85" y="62" class="b">－</text><text x="110" y="62" class="r">＋</text><text x="135" y="62" class="b">－</text><text x="160" y="62" class="r">＋</text><text x="185" y="62" class="b">－</text>
+<text x="60" y="122" class="r">＋</text><text x="85" y="122" class="b">－</text><text x="110" y="122" class="r">＋</text><text x="135" y="122" class="b">－</text><text x="160" y="122" class="r">＋</text><text x="185" y="122" class="b">－</text></g>
+<text x="125" y="30" text-anchor="middle" class="s">ストロー</text><text x="125" y="152" text-anchor="middle" class="s">ティッシュペーパー</text>
+<text x="125" y="178" text-anchor="middle">こする前（＋と－が同じ数）</text>
+<line class="ray" x1="236" y1="87" x2="282" y2="87" marker-end="url(#ar)"/><text x="259" y="76" text-anchor="middle" class="s">こする</text>
+<rect x="300" y="40" width="190" height="34" rx="6" class="body"/><rect x="300" y="100" width="190" height="34" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 3"/>
+<g text-anchor="middle" font-size="15"><text x="322" y="62" class="r">＋</text><text x="342" y="62" class="b">－</text><text x="362" y="62" class="r">＋</text><text x="382" y="62" class="b">－</text><text x="402" y="62" class="r">＋</text><text x="422" y="62" class="b">－</text><text x="446" y="62" class="b">－</text><text x="468" y="62" class="b">－</text>
+<text x="340" y="122" class="r">＋</text><text x="375" y="122" class="b">－</text><text x="410" y="122" class="r">＋</text><text x="445" y="122" class="r">＋</text></g>
+<line x1="457" y1="98" x2="457" y2="78" stroke="var(--blue)" stroke-width="2" marker-end="url(#ab)"/>
+<text x="395" y="30" text-anchor="middle" class="s">ストロー → －の電気（＋3・－5）</text><text x="395" y="152" text-anchor="middle" class="s">ティッシュ → ＋の電気（＋3・－1）</text>
+<text x="395" y="178" text-anchor="middle">こすった後（電子が移動）</text>
+</svg><figcaption>移動するのは－の電気をもつ電子だけで、＋の電気は移動しない。どちらが－になるかは物質の組み合わせで決まる（ストローとティッシュでは、ストローが－になる）。</figcaption></figure>
+<h3>電気の力</h3>
+<p>電気を帯びた物体の間には、はなれていても力（{{電気の力}}）がはたらきます。</p>
+<figure class="fg" style="max-width:420px"><svg viewBox="0 0 400 170" role="img" aria-label="同じ種類の電気はしりぞけ合い、異なる種類の電気は引き合う">
+<line class="thin" x1="20" y1="20" x2="180" y2="20"/><line class="thin" x1="220" y1="20" x2="380" y2="20"/>
+<line class="thin" x1="90" y1="20" x2="60" y2="110"/><line class="thin" x1="110" y1="20" x2="140" y2="110"/>
+<line class="thin" x1="290" y1="20" x2="294" y2="112"/><line class="thin" x1="310" y1="20" x2="306" y2="112"/>
+<circle cx="57" cy="122" r="13" class="body"/><circle cx="143" cy="122" r="13" class="body"/><circle cx="286" cy="124" r="13" class="body"/><circle cx="314" cy="124" r="13" class="body"/>
+<g text-anchor="middle" font-size="15"><text x="57" y="127" class="b">－</text><text x="143" y="127" class="b">－</text><text x="286" y="129" class="r">＋</text><text x="314" y="129" class="b">－</text></g>
+<line class="ray" x1="40" y1="122" x2="14" y2="122" marker-end="url(#ar)"/><line class="ray" x1="160" y1="122" x2="186" y2="122" marker-end="url(#ar)"/>
+<text x="100" y="160" text-anchor="middle">同じ種類 → しりぞけ合う</text><text x="300" y="160" text-anchor="middle">異なる種類 → 引き合う</text>
+</svg><figcaption>糸でつるした小さな球に電気を帯びさせたときのようす。同じ種類の電気は{{しりぞけ合い}}、異なる種類の電気は{{引き合う}}。</figcaption></figure>
+<p>たまっていた電気が流れ出したり、電気が空間を移動したりする現象を{{放電}}といいます。冬にドアノブにさわったときの「パチッ」や、{{雷}}は放電の例です。</p>
+
+<h2>2 真空放電と陰極線</h2>
+<p>気圧を低くした空間に電流が流れる現象を{{真空放電}}といいます。蛍光灯やネオン管はこれを利用しています。</p>
+<p>中の空気をぬいた放電管（クルックス管）の電極に大きな電圧を加えると、{{－極}}（陰極）から何かが出て、蛍光板やガラスを光らせます。これを{{陰極線}}（電子線）といいます。陰極線の正体は、{{電子}}の流れです。</p>
+<figure class="fg"><svg viewBox="0 0 500 220" role="img" aria-label="真空放電管。－極から出た陰極線が、上下の電極板の電圧で＋側に曲がる">
+<rect x="40" y="60" width="420" height="120" rx="55" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>
+<line x1="70" y1="95" x2="70" y2="145" stroke="var(--ink)" stroke-width="5"/><line x1="440" y1="100" x2="440" y2="140" stroke="var(--ink)" stroke-width="5"/>
+<line class="ln" x1="70" y1="120" x2="20" y2="120"/><line class="ln" x1="440" y1="120" x2="485" y2="120"/>
+<rect x="200" y="74" width="110" height="7" fill="var(--ink)"/><rect x="200" y="159" width="110" height="7" fill="var(--ink)"/>
+<path class="ray" d="M76,120 L200,120 Q290,120 400,90"/>
+<text x="84" y="100">－極</text><text x="428" y="104" text-anchor="end">＋極</text>
+<text x="255" y="48" text-anchor="middle" class="r">電極板＋</text><text x="255" y="200" text-anchor="middle" class="b">電極板－</text>
+<text x="140" y="110" text-anchor="middle" class="r">陰極線</text>
+</svg><figcaption>上下の電極板に電圧を加えると、陰極線は<b>＋極側</b>に曲がる。陰極線が－の電気をもつ粒子（電子）の流れであることがわかる。</figcaption></figure>
+<div class="box warn"><p><b>陰極線の性質</b></p>
+<p>① －極から出て、{{直進}}する（十字形の金属板を置くと、その{{影}}ができる）。</p>
+<p>② 電圧を加えた電極板の間を通すと、{{＋極}}側に曲がる。</p>
+<p>③ 磁石を近づけると曲がる（電流が磁界から力を受けるのと同じ）。</p></div>
+
+<h2>3 電流の正体</h2>
+<p>金属の中には自由に動ける{{電子}}がたくさんあります。電源をつなぐと、電子が電源の{{－極}}から出て{{＋極}}へ向かって移動します。これが電流の正体です。</p>
+<figure class="fg" style="max-width:460px"><svg viewBox="-30 0 510 130" role="img" aria-label="導線の中の電子は左へ移動し、電流は右向きに流れる。向きが逆">
+<rect x="40" y="40" width="360" height="40" rx="8" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<g fill="color-mix(in srgb,var(--blue) 35%,var(--bg))" stroke="var(--blue)" stroke-width="1.2"><circle cx="80" cy="60" r="8"/><circle cx="140" cy="55" r="8"/><circle cx="200" cy="64" r="8"/><circle cx="260" cy="56" r="8"/><circle cx="320" cy="63" r="8"/><circle cx="370" cy="57" r="8"/></g>
+<line x1="300" y1="104" x2="150" y2="104" stroke="var(--blue)" stroke-width="2.5" marker-end="url(#ab)"/><text x="225" y="124" text-anchor="middle" class="b">電子の移動</text>
+<line class="ray" x1="150" y1="22" x2="300" y2="22" marker-end="url(#ar)"/><text x="225" y="14" text-anchor="middle" class="r">電流の向き</text>
+<text x="30" y="65" text-anchor="end">＋極へ</text><text x="410" y="65">－極から</text>
+</svg><figcaption>電流の向き（＋極→－極）は、電子が発見される前に決められた。電子の移動の向きは電流の向きと<b>逆</b>。</figcaption></figure>
+
+<h2>4 放射線</h2>
+<p>X線・α線・β線・γ線などをまとめて{{放射線}}といいます。放射線を出す物質を{{放射性物質}}、放射線を出す能力を{{放射能}}といいます。</p>
+<ul>
+<li>放射線には、物質を通りぬける性質（{{透過性}}）や、物質を変質させる性質があります。</li>
+<li>X線はレントゲンが発見し、透過性を利用して体の内部を調べる検査（レントゲン検査）に使われます。ほかに、がんの治療、農作物の品種改良、工業製品の内部の検査などに利用されています。</li>
+<li>放射線は自然界にもあり（{{自然放射線}}）、私たちはふだんから少しずつ受けています。</li>
+<li>人体が放射線を受けたときの影響の大きさは{{シーベルト}}（Sv）で表します。放射性物質が放射線を出す能力の強さは{{ベクレル}}（Bq）で表します。</li>
+</ul>
+<div class="box warn"><p>放射線は、たくさん受けると人体に影響が出るおそれがあります。放射線源から{{距離}}をとる、受ける{{時間}}を短くする、間に物質を置いてさえぎることで、受ける量を減らせます。</p></div>
+
+<h2>5 過去の入試</h2>
+<ul class="past">
+<li><span class="tag">愛媛2021（一）1</span>真空放電管の実験。－極から出る陰極線は電子の流れであることを問う問題。</li>
+</ul>
+<p class="cap">愛媛県では真空放電管の出題があります。「陰極線は－極から出る」「電極板の＋側に曲がる」「電子の移動の向きは電流と逆」の3つは、理由とセットで説明できるようにしておきましょう。</p>
+</template>
+<template id="tx-P3-01">
+<h2>1 力の合成（合力）</h2>
+<p>2つの力と同じはたらきをする1つの力を求めることを{{力の合成}}といい、求めた力を{{合力}}といいます。</p>
+<div class="scroll"><table>
+<thead><tr><th>2力の向き</th><th>合力の大きさ</th><th>合力の向き</th></tr></thead>
+<tbody>
+<tr><td>同じ向き（一直線上）</td><td>2力の{{和}}（3N＋4N＝7N）</td><td>2力と同じ向き</td></tr>
+<tr><td>反対向き（一直線上）</td><td>2力の{{差}}（5N－3N＝2N）</td><td>{{大きい方}}の力の向き</td></tr>
+<tr><td>角度がある</td><td>{{平行四辺形}}の対角線で求める</td><td>対角線の向き</td></tr>
+</tbody></table></div>
+<figure class="fg" style="max-width:460px"><svg viewBox="0 0 400 220" role="img" aria-label="2力F1とF2を2辺とする平行四辺形の対角線が合力">
+<line class="dash" x1="260" y1="180" x2="340" y2="70"/><line class="dash" x1="160" y1="70" x2="340" y2="70"/>
+<line x1="80" y1="180" x2="256" y2="180" stroke="var(--blue)" stroke-width="2.5" marker-end="url(#ab)"/><line x1="80" y1="180" x2="158" y2="74" stroke="var(--blue)" stroke-width="2.5" marker-end="url(#ab)"/>
+<line class="force" x1="80" y1="180" x2="335" y2="73" marker-end="url(#ar)"/>
+<circle class="dot" cx="80" cy="180" r="4"/>
+<text x="170" y="200" class="b">F1</text><text x="100" y="110" class="b">F2</text><text x="250" y="105" class="r">合力</text><text x="66" y="196">O</text>
+</svg><figcaption>F1とF2を2辺とする平行四辺形をかき、作用点Oから引いた<b>対角線</b>が合力。2力の間の角度が大きくなるほど、合力は小さくなる。</figcaption></figure>
+
+<h2>2 力の分解（分力）</h2>
+<p>1つの力を、それと同じはたらきをする2つの力に分けることを{{力の分解}}といい、分けた力を{{分力}}といいます。もとの力を対角線とする平行四辺形をかき、その2辺が分力になります。</p>
+<h3>斜面上の物体にはたらく重力の分解</h3>
+<figure class="fg"><svg viewBox="0 0 400 220" role="img" aria-label="斜面上の物体の重力を、斜面に平行な分力と斜面に垂直な分力に分解した図">
+<polygon points="40,200 360,200 360,15.2" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<rect x="-30" y="-20" width="60" height="40" class="body" transform="translate(203.2,82.7) rotate(-30)"/>
+<line class="dash" x1="159.9" y1="107.7" x2="203.2" y2="182.7"/><line class="dash" x1="246.5" y1="157.7" x2="203.2" y2="182.7"/>
+<line class="force" x1="203.2" y1="82.7" x2="203.2" y2="180" marker-end="url(#ar)"/>
+<line x1="203.2" y1="82.7" x2="162.2" y2="106.4" stroke="var(--blue)" stroke-width="2.5" marker-end="url(#ab)"/>
+<line x1="203.2" y1="82.7" x2="245.2" y2="155.4" stroke="var(--blue)" stroke-width="2.5" marker-end="url(#ab)"/>
+<line x1="203.2" y1="82.7" x2="161.2" y2="10" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ak)"/>
+<circle class="dot" cx="203.2" cy="82.7" r="3.5"/>
+<text x="210" y="196" class="r">重力</text><text x="30" y="128" class="b">斜面に平行な分力</text><text x="248" y="168" class="b">斜面に垂直な分力</text><text x="70" y="40">垂直抗力</text>
+<path class="thin" d="M80,200 A40,40 0 0,0 74.6,180"/><text x="88" y="194" class="s">30°</text>
+</svg><figcaption>重力（赤）を、斜面に平行な分力と斜面に垂直な分力（青）に分ける。斜面に垂直な分力は、斜面からの<b>垂直抗力</b>（点線）とつり合っている。</figcaption></figure>
+<p>斜面上の物体は、斜面に平行な分力によって斜面を下る向きに動きます。</p>
+<div class="box warn"><p><b>斜面の傾きを大きくすると</b></p>
+<p>・斜面に平行な分力 → {{大きく}}なる（物体の速さの増え方も大きくなる）。</p>
+<p>・斜面に垂直な分力（＝垂直抗力） → {{小さく}}なる。</p>
+<p>・重力そのもの → {{変わらない}}。</p></div>
+
+<h2>3 3つの力のつり合い</h2>
+<p>物体に3つの力がはたらいて静止しているとき、2つの力の合力は、残りの1つの力と{{つり合って}}います（大きさが等しく、向きが反対で、一直線上にある）。</p>
+<figure class="fg" style="max-width:420px"><svg viewBox="0 0 400 290" role="img" aria-label="2本の糸でつるしたおもり。2本の糸が結び目を引く力の合力が、おもりが引く力とつり合う">
+<line class="ln" x1="60" y1="30" x2="340" y2="30"/><g class="hatch"><line x1="70" y1="30" x2="60" y2="20"/><line x1="110" y1="30" x2="100" y2="20"/><line x1="150" y1="30" x2="140" y2="20"/><line x1="190" y1="30" x2="180" y2="20"/><line x1="230" y1="30" x2="220" y2="20"/><line x1="270" y1="30" x2="260" y2="20"/><line x1="310" y1="30" x2="300" y2="20"/><line x1="340" y1="30" x2="330" y2="20"/></g>
+<line class="thin" x1="200" y1="140" x2="110" y2="30"/><line class="thin" x1="200" y1="140" x2="290" y2="30"/><line class="thin" x1="200" y1="140" x2="200" y2="240"/>
+<rect x="180" y="240" width="40" height="34" class="body"/>
+<line class="dash" x1="155" y1="95" x2="200" y2="50"/><line class="dash" x1="245" y1="95" x2="200" y2="50"/>
+<line x1="200" y1="140" x2="157" y2="97" stroke="var(--blue)" stroke-width="2.5" marker-end="url(#ab)"/><line x1="200" y1="140" x2="243" y2="97" stroke="var(--blue)" stroke-width="2.5" marker-end="url(#ab)"/>
+<line class="force" x1="200" y1="140" x2="200" y2="227" marker-end="url(#ar)"/>
+<line x1="200" y1="140" x2="200" y2="54" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ak)"/>
+<circle class="dot" cx="200" cy="140" r="4"/>
+<text x="108" y="112" class="b">糸Aの力</text><text x="250" y="112" class="b">糸Bの力</text><text x="208" y="62">合力</text><text x="208" y="214" class="r">おもりが引く力</text>
+</svg><figcaption>糸A・Bが結び目を引く力の合力（点線）は、おもりが結び目を引く力と同じ大きさで反対向き。</figcaption></figure>
+<div class="box warn"><p><b>2本の糸の間の角度と糸の力</b></p>
+<p>おもりの重さが同じでも、2本の糸の間の角度を{{大きく}}すると、それぞれの糸が引く力は{{大きく}}なります。2本の糸の間の角度が{{120}}°のとき、それぞれの糸の力はおもりの重さと等しくなります。</p></div>
+
+<h2>4 圧力</h2>
+<p>面を垂直におす単位面積（1m²）あたりの力の大きさを{{圧力}}といいます。単位は{{パスカル}}（記号Pa）で、1Pa＝1N/m²です。</p>
+<div class="formula">圧力〔Pa〕＝ 面を垂直におす力〔N〕÷ 力がはたらく面積〔m²〕</div>
+<p>同じ物体でも、下にする面の面積が{{小さい}}ほど圧力は大きくなります。面積がcm²で書かれていたら、1m²＝{{10000}}cm²を使ってm²に直します。例：6Nの物体の底面積が200cm²（0.02m²）→ 6÷0.02＝{{300}}Pa。</p>
+
+<h2>5 水圧と浮力</h2>
+<p>水の重さによって生じる圧力を{{水圧}}といいます。水圧はあらゆる向きからはたらき、水の深さが{{深い}}ほど大きくなります。</p>
+<figure class="fg" style="max-width:420px"><svg viewBox="0 0 400 240" role="img" aria-label="水中の物体にはたらく水圧。下の面の方が上の面より大きく、その差が浮力">
+<rect x="60" y="40" width="280" height="190" class="water"/><line class="ln" x1="60" y1="40" x2="340" y2="40"/>
+<rect x="160" y="90" width="80" height="80" class="body"/>
+<g stroke="var(--blue)" stroke-width="2"><line x1="185" y1="66" x2="185" y2="86" marker-end="url(#ab)"/><line x1="215" y1="66" x2="215" y2="86" marker-end="url(#ab)"/>
+<line x1="185" y1="214" x2="185" y2="174" marker-end="url(#ab)"/><line x1="215" y1="214" x2="215" y2="174" marker-end="url(#ab)"/>
+<line x1="134" y1="108" x2="156" y2="108" marker-end="url(#ab)"/><line x1="122" y1="152" x2="156" y2="152" marker-end="url(#ab)"/>
+<line x1="266" y1="108" x2="244" y2="108" marker-end="url(#ab)"/><line x1="278" y1="152" x2="244" y2="152" marker-end="url(#ab)"/></g>
+<text x="350" y="44" class="s">水面</text><text x="200" y="134" text-anchor="middle">物体</text>
+</svg><figcaption>矢印の長さが水圧の大きさ。横からの水圧は左右で打ち消し合い、下の面の水圧が上の面より大きい分だけ、上向きの力が残る。これが{{浮力}}。</figcaption></figure>
+<div class="formula">浮力〔N〕＝ 空気中でのばねばかりの値 － 水中でのばねばかりの値</div>
+<ul>
+<li>例：空気中で1.2N、全体を水に入れると0.8N → 浮力は 1.2－0.8＝{{0.4}}N。</li>
+<li>浮力の大きさは、水中にある部分の{{体積}}が大きいほど大きくなります。物体全体が水中に入ったあとは、深さを変えても浮力は{{変わらない}}。</li>
+<li>重力＞浮力のとき物体は{{沈み}}、物体が水に浮いて静止しているときは、重力と浮力が{{つり合って}}います。</li>
+</ul>
+
+<h2>6 過去の入試</h2>
+<ul class="past">
+<li><span class="tag">愛媛2020（一）3</span>2本の糸（それぞれ45°）でつるしたおもり（3.0N）の力の分解。糸の間の角度を大きくすると、糸が引く力が大きくなる。</li>
+<li><span class="tag">愛媛2016（五）3</span>糸X・Yと結び目にはたらく力の合成・分解の作図。</li>
+<li><span class="tag">愛媛2021（一）3</span>浮力。水に沈む物体は重力が浮力より大きく、浮いて静止する物体は重力と浮力がつり合う。浮力の大きさ（0.33N）を求める。</li>
+<li><span class="tag">愛媛2018（一）2</span>圧力（175Pa）と浮力（0.69N）の計算。</li>
+<li><span class="tag">京都2024 大問6</span>斜面の傾きを大きくしたときの力の変化。斜面に平行な重力の分力は大きくなり、垂直抗力は小さくなる（「垂直抗力が大きくなる」は誤り）。</li>
+</ul>
+<p class="cap">作図問題では「平行四辺形の対角線が合力」を正確にかくことが大切です。斜面の問題は P3-02（運動）・P3-03（仕事）とセットで出ることが多いです。</p>
+</template>
+<template id="tx-P3-02">
+<h2>1 速さ</h2>
+<p>物体が一定時間に移動する距離を{{速さ}}といいます。</p>
+<div class="formula">速さ〔cm/s〕＝ 移動距離〔cm〕÷ 移動にかかった時間〔s〕</div>
+<p>単位には cm/s（センチメートル毎秒）、m/s、km/h（時速）などを使います。途中で速さが変わっても、全体を一定の速さで動いたと考えて求めた速さを{{平均の速さ}}、ごく短い時間に移動した距離から求めた、その瞬間の速さを{{瞬間の速さ}}といいます（自動車のスピードメーターが示すのは瞬間の速さ）。</p>
+
+<h2>2 運動の記録</h2>
+<p>運動のようすは、{{記録タイマー}}や、一定時間ごとに光を当てて撮影する{{ストロボ写真}}で調べます。</p>
+<div class="box warn"><p><b>記録タイマーの打点</b></p>
+<p>記録タイマーは、1秒間に一定の回数だけテープに点を打ちます。西日本（60Hz）では1秒間に{{60}}回なので、6打点ごとの間隔が{{0.1}}秒。東日本（50Hz）では1秒間に{{50}}回なので、5打点ごとが0.1秒です。問題文の条件を必ず確認しましょう。</p>
+<p>打点の間隔が広いほど、速さは{{速い}}。</p></div>
+<p>テープを0.1秒ごとに切って順に並べてはると、時間と速さの関係がわかります。0.1秒間のテープの長さが6.3cmなら、平均の速さは 6.3÷0.1＝{{63}}cm/s です。</p>
+<figure class="fg" style="max-width:460px"><svg viewBox="0 0 400 240" role="img" aria-label="0.1秒ごとに切った記録テープを並べた図。斜面では長さが一定の割合で増え、水平面では一定">
+<g fill="color-mix(in srgb,var(--red) 18%,var(--bg))" stroke="var(--red)" stroke-width="1.2"><rect x="62" y="175" width="34" height="25"/><rect x="102" y="150" width="34" height="50"/><rect x="142" y="125" width="34" height="75"/><rect x="182" y="100" width="34" height="100"/><rect x="222" y="75" width="34" height="125"/></g>
+<g fill="color-mix(in srgb,var(--blue) 18%,var(--bg))" stroke="var(--blue)" stroke-width="1.2"><rect x="262" y="62.5" width="34" height="137.5"/><rect x="302" y="62.5" width="34" height="137.5"/><rect x="342" y="62.5" width="34" height="137.5"/></g>
+<line class="ln" x1="56" y1="200" x2="384" y2="200"/><line class="ln" x1="56" y1="200" x2="56" y2="40"/>
+<g text-anchor="end"><text x="50" y="179" class="s">1</text><text x="50" y="154" class="s">2</text><text x="50" y="129" class="s">3</text><text x="50" y="104" class="s">4</text><text x="50" y="79" class="s">5</text><text x="50" y="54" class="s">6</text></g>
+<text x="160" y="60" text-anchor="middle" class="r">斜面</text><text x="320" y="52" text-anchor="middle" class="b">水平面</text>
+<g text-anchor="middle"><text x="56" y="216" class="s">0</text><text x="136" y="216" class="s">0.2</text><text x="216" y="216" class="s">0.4</text><text x="296" y="216" class="s">0.6</text><text x="376" y="216" class="s">0.8</text></g>
+<text x="216" y="234" text-anchor="middle">時間〔s〕</text><text x="16" y="120" text-anchor="middle" transform="rotate(-90 16 120)">0.1秒間の長さ〔cm〕</text>
+</svg><figcaption>斜面を下る間はテープの長さ（速さ）が一定の割合で増え、水平面に移ると一定になる（摩擦を考えない場合）。</figcaption></figure>
+
+<h2>3 等速直線運動</h2>
+<p>一定の速さで一直線上を進む運動を{{等速直線運動}}といいます。水平面上をすべる物体のように、運動の向きに力がはたらいていない（摩擦などを考えない）ときに見られます。</p>
+<div class="formula">移動距離〔cm〕＝ 速さ〔cm/s〕× 時間〔s〕</div>
+<p>等速直線運動では、移動距離は時間に{{比例}}します。例：0.2秒ごとに5.6cmずつ進む物体の速さは 5.6÷0.2＝28cm/s で、3秒間では 28×3＝{{84}}cm 進みます。</p>
+<figure class="fg"><svg viewBox="0 0 500 240" role="img" aria-label="時間と速さ、時間と移動距離のグラフ。等速直線運動と斜面を下る運動">
+<line class="ln" x1="40" y1="200" x2="215" y2="200"/><line class="ln" x1="40" y1="200" x2="40" y2="40"/>
+<line x1="40" y1="120" x2="200" y2="120" stroke="var(--blue)" stroke-width="2.5"/><line class="ray" x1="40" y1="200" x2="200" y2="50"/>
+<text x="120" y="226" text-anchor="middle">時間</text><text x="24" y="120" text-anchor="middle" transform="rotate(-90 24 120)">速さ</text>
+<text x="205" y="124" class="b">等速</text><text x="150" y="70" class="r">斜面を下る</text>
+<line class="ln" x1="300" y1="200" x2="475" y2="200"/><line class="ln" x1="300" y1="200" x2="300" y2="40"/>
+<line x1="300" y1="200" x2="460" y2="80" stroke="var(--blue)" stroke-width="2.5"/>
+<polyline class="ray" points="300,200 316,198.5 332,194 348,186.5 364,176 380,162.5 396,146 412,126.5 428,104 444,78.5 460,50"/>
+<text x="380" y="226" text-anchor="middle">時間</text><text x="280" y="120" text-anchor="middle" transform="rotate(-90 280 120)">移動距離</text>
+<text x="462" y="92" class="b">等速</text><text x="400" y="70" class="r" text-anchor="end">斜面を下る</text>
+</svg><figcaption>等速直線運動は、速さのグラフが横軸に平行、移動距離のグラフが原点を通る直線。斜面を下る運動は、速さが時間に比例して増え、移動距離のグラフは曲線になる。</figcaption></figure>
+
+<h2>4 力がはたらき続ける運動</h2>
+<p>斜面上の物体には、重力の斜面に平行な分力（P3-01）が運動の向きにはたらき続けるので、速さが一定の割合で{{増えて}}いきます。</p>
+<ul>
+<li>斜面の傾きが大きいほど、斜面に平行な分力が大きくなり、速さの増え方も{{大きく}}なります。傾きを90°にすると{{自由落下}}になります。</li>
+<li>0.1秒ごとの移動距離が 2cm、6cm、10cm、14cm …のように一定の量（この例では4cm）ずつ増えるのは、速さが一定の割合で増えているからです。</li>
+<li>斜面を<b>上る</b>物体には、運動の向きと{{反対向き}}に斜面に平行な一定の力がはたらくので、速さはだんだん{{小さく}}なります。</li>
+</ul>
+
+<h2>5 慣性の法則</h2>
+<p>物体に力がはたらいていないとき、または力がつり合っているとき、静止している物体は{{静止し続け}}、運動している物体は{{等速直線運動}}を続けます。これを{{慣性の法則}}といい、物体がもつこの性質を{{慣性}}といいます。</p>
+<ul>
+<li>止まっていたバスが急に発車すると、乗客は{{後ろ}}に倒れそうになる（体はその場に止まり続けようとする）。</li>
+<li>走っていたバスが急に止まると、乗客は{{前}}に倒れそうになる（体は進み続けようとする）。</li>
+</ul>
+
+<h2>6 作用・反作用</h2>
+<p>物体Aが物体Bに力を加える（{{作用}}）と、同時にAはBから、大きさが{{等しく}}、向きが{{反対}}で、一直線上にある力（{{反作用}}）を受けます。これを{{作用・反作用の法則}}といいます。</p>
+<figure class="fg" style="max-width:420px"><svg viewBox="0 0 400 170" role="img" aria-label="AがBをおす力とBがAをおす力。2つの物体の間で、大きさが等しく反対向き">
+<rect x="90" y="60" width="100" height="70" class="body"/><rect x="190" y="60" width="100" height="70" class="body"/>
+<text x="140" y="125" text-anchor="middle" font-weight="700">A</text><text x="240" y="125" text-anchor="middle" font-weight="700">B</text>
+<line class="force" x1="190" y1="80" x2="268" y2="80" marker-end="url(#ar)"/><line x1="190" y1="104" x2="112" y2="104" stroke="var(--blue)" stroke-width="3" marker-end="url(#ab)"/>
+<text x="296" y="84" class="r">AがBをおす力</text><text x="20" y="108" class="b">BがAを</text><text x="20" y="124" class="b">おす力</text>
+<line class="hatch" x1="40" y1="130" x2="360" y2="130"/>
+</svg><figcaption>2つの力は、<b>別々の物体</b>にはたらいている。</figcaption></figure>
+<div class="scroll"><table>
+<thead><tr><th></th><th>2力のつり合い</th><th>作用・反作用</th></tr></thead>
+<tbody>
+<tr><td>力がはたらく物体</td><td>{{1つの物体}}</td><td>{{2つの物体}}（たがいに）</td></tr>
+<tr><td>大きさ・向き</td><td colspan="2">どちらも「大きさが等しく、向きが反対、一直線上」</td></tr>
+<tr><td>例</td><td>机の上の本：重力と垂直抗力</td><td>本が机をおす力と、机が本をおす力</td></tr>
+</tbody></table></div>
+
+<h2>7 過去の入試</h2>
+<ul class="past">
+<li><span class="tag">愛媛2017（一）2</span>記録タイマーで斜面を下る台車の運動を記録。6打点で6.3cm → 63cm/s。斜面の傾きが大きいと速さの増え方が大きくなる。</li>
+<li><span class="tag">愛媛2021（五）1</span>記録タイマーを使った斜面上の運動。</li>
+<li><span class="tag">愛媛2023（五）1</span>斜面を上る小球には、斜面に平行で下向きの一定の力がはたらく。</li>
+<li><span class="tag">愛媛2024（一）2</span>斜面を下った小球の速さ。CD間42cmを0.15秒 → 280cm/s。</li>
+<li><span class="tag">愛媛2019（一）1</span>小球が木片から受ける力（作用・反作用）の作図。</li>
+<li><span class="tag">京都2024 大問6</span>0.2秒ごとのストロボ写真から等速直線運動の速さを求め、3秒後の位置（84.0cm）を求める問題。斜面では0.1秒ごとの移動距離が一定の量ずつ増えることを使う問題。</li>
+<li><span class="tag">東京2022 大問6</span>形の異なる2つのレール上を転がる小球を0.1秒ごとに記録し、区間ごとの移動距離から速さの変化を比べる問題。</li>
+<li><span class="tag">東京2024 大問6</span>傾きの異なる斜面で台車の運動を記録タイマー（1秒間に50回打点）で調べる問題。「ばねばかりが糸を引く力」の反作用を選ぶ問題。</li>
+</ul>
+<p class="cap">記録タイマーの「何打点で何秒か」は問題ごとに違うので注意。作用・反作用とつり合いの区別は選択肢問題の定番です。</p>
+</template>
+<template id="tx-P3-03">
+<h2>1 仕事</h2>
+<p>物体に力を加えて、その力の向きに物体を動かしたとき、力は物体に対して{{仕事}}をしたといいます。仕事の単位は{{ジュール}}（記号J）です。</p>
+<div class="formula">仕事〔J〕＝ 力の大きさ〔N〕× 力の向きに動いた距離〔m〕</div>
+<ul>
+<li>物体を真上に持ち上げるときは、物体にはたらく{{重力}}と同じ大きさの力が必要です。例：重さ20Nの物体を1.5m持ち上げる仕事は 20×1.5＝{{30}}J。</li>
+<li>質量で書かれていたら、100gの物体にはたらく重力を1Nとして力に直します。距離がcmならmに直します（50cm＝0.5m）。</li>
+<li>重い物を持ったまま静止していても、物体が動いていないので、理科でいう仕事は{{0}}Jです。</li>
+<li>物体を水平に一定の速さで引くときは、{{摩擦力}}と同じ大きさの力で引きます。</li>
+</ul>
+
+<h2>2 仕事の原理</h2>
+<p>滑車や斜面、てこなどの道具を使うと、必要な力を小さくできますが、そのぶん力を加える距離が長くなり、仕事の大きさは変わりません。これを{{仕事の原理}}といいます。</p>
+<figure class="fg" style="max-width:480px"><svg viewBox="0 0 460 270" role="img" aria-label="物体を直接持ち上げる場合と、動滑車を使う場合の比較。動滑車では力が半分、引く距離が2倍">
+<line class="ln" x1="230" y1="20" x2="400" y2="20"/><g class="hatch"><line x1="250" y1="20" x2="240" y2="10"/><line x1="290" y1="20" x2="280" y2="10"/><line x1="330" y1="20" x2="320" y2="10"/><line x1="370" y1="20" x2="360" y2="10"/></g>
+<line class="ln" x1="90" y1="80" x2="90" y2="190"/><rect x="66" y="190" width="48" height="40" class="body"/>
+<line class="force" x1="90" y1="95" x2="90" y2="45" marker-end="url(#ar)"/><text x="100" y="62" class="r">6N</text>
+<text x="90" y="250" text-anchor="middle" class="s">直接持ち上げる</text>
+<polyline class="ln" points="280,20 280,150"/><path class="ln" d="M280,150 A20,20 0 0,0 320,150"/><line class="ln" x1="320" y1="150" x2="320" y2="80"/>
+<circle cx="300" cy="150" r="20" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><circle class="dot" cx="300" cy="150" r="3"/>
+<line class="ln" x1="300" y1="150" x2="300" y2="190"/><rect x="276" y="190" width="48" height="40" class="body"/>
+<line class="force" x1="320" y1="95" x2="320" y2="45" marker-end="url(#ar)"/><text x="330" y="62" class="r">3N</text>
+<text x="300" y="250" text-anchor="middle" class="s">動滑車を使う</text>
+<text x="90" y="215" text-anchor="middle" class="s">6N</text><text x="300" y="215" text-anchor="middle" class="s">6N</text>
+</svg><figcaption>重さ6Nの物体を10cm持ち上げるとき、直接なら6Nで10cm引く（0.6J）。動滑車を使うと力は{{半分}}の3Nになるが、ひもを{{2倍}}の20cm引く必要があり、仕事は 3×0.2＝0.6J で変わらない（滑車やひもの重さ・摩擦は考えない）。</figcaption></figure>
+<div class="scroll"><table>
+<thead><tr><th>道具</th><th>必要な力</th><th>力を加える距離</th></tr></thead>
+<tbody>
+<tr><td>定滑車</td><td>変わらない（向きを変えるだけ）</td><td>変わらない</td></tr>
+<tr><td>動滑車1個</td><td>{{2分の1}}</td><td>{{2倍}}</td></tr>
+<tr><td>斜面</td><td>斜面が長いほど小さい</td><td>斜面の長さ</td></tr>
+</tbody></table></div>
+<p>斜面の例：重さ10Nの物体を高さ0.3mまで、長さ1.2mの斜面にそって引き上げる。直接持ち上げる仕事は 10×0.3＝3J なので、斜面で引く力は 3÷1.2＝{{2.5}}N（摩擦は考えない）。</p>
+
+<h2>3 仕事率</h2>
+<p>1秒間あたりにする仕事の大きさを{{仕事率}}といいます。単位は電力と同じ{{ワット}}（W）です。</p>
+<div class="formula">仕事率〔W〕＝ 仕事〔J〕÷ 仕事にかかった時間〔s〕</div>
+<p>同じ仕事でも、短い時間でするほど仕事率は{{大きい}}。例：60Jの仕事を12秒でする → 5W。道具を使っても仕事は同じなので、同じ速さで引くなら、距離が長くなる分だけ時間がかかります。</p>
+
+<h2>4 エネルギー</h2>
+<p>ほかの物体に仕事をすることができる状態にある物体は、{{エネルギー}}をもっているといいます。エネルギーの単位も{{ジュール}}（J）です。</p>
+<ul>
+<li>高いところにある物体がもつエネルギーを{{位置エネルギー}}といいます。基準面からの高さが{{高い}}ほど、また質量が{{大きい}}ほど大きくなります。</li>
+<li>運動している物体がもつエネルギーを{{運動エネルギー}}といいます。速さが{{速い}}ほど、また質量が大きいほど大きくなります。</li>
+</ul>
+<p>レールの上から小球を転がして木片に当てる実験では、小球を放す高さが高いほど、また小球の質量が大きいほど、木片の移動距離が大きくなります（木片の移動距離は、小球の高さ・質量のそれぞれに比例する）。</p>
+
+<h2>5 力学的エネルギーの保存</h2>
+<p>位置エネルギーと運動エネルギーの和を{{力学的エネルギー}}といいます。摩擦や空気の抵抗がなければ、位置エネルギーと運動エネルギーはたがいに移り変わり、その和はいつも{{一定}}に保たれます（{{力学的エネルギーの保存}}）。</p>
+<figure class="fg" style="max-width:420px"><svg viewBox="0 0 400 200" role="img" aria-label="振り子。Aから放したおもりは最下点Bを通り、Aと同じ高さのCまで上がる">
+<line class="ln" x1="160" y1="20" x2="240" y2="20"/><circle class="dot" cx="200" cy="20" r="3"/>
+<path class="dash" d="M97.2,142.6 A160,160 0 0,0 302.8,142.6"/>
+<line class="thin" x1="200" y1="20" x2="97.2" y2="142.6"/><line class="thin" x1="200" y1="20" x2="200" y2="180"/><line class="thin" x1="200" y1="20" x2="302.8" y2="142.6" stroke-dasharray="4 3"/>
+<circle cx="97.2" cy="142.6" r="9" class="body"/><circle cx="200" cy="180" r="9" class="body"/><circle cx="302.8" cy="142.6" r="9" class="body"/>
+<line class="dash" x1="60" y1="142.6" x2="340" y2="142.6"/>
+<text x="80" y="134" font-weight="700">A</text><text x="216" y="186" font-weight="700">B</text><text x="314" y="134" font-weight="700">C</text>
+<text x="345" y="146" class="s">同じ高さ</text>
+</svg><figcaption>Aで放したおもりは、Bで最も速くなり、Aと同じ高さのCまで上がる。</figcaption></figure>
+<figure class="fg" style="max-width:420px"><svg viewBox="0 0 400 230" role="img" aria-label="振り子の位置とエネルギーのグラフ。位置エネルギーと運動エネルギーの和は一定">
+<line class="ln" x1="50" y1="180" x2="355" y2="180"/><line class="ln" x1="50" y1="180" x2="50" y2="25"/>
+<polyline points="60,40.0 80,77.1 100,108.6 120,134.3 140,154.3 160,168.6 180,177.1 200,180.0 220,177.1 240,168.6 260,154.3 280,134.3 300,108.6 320,77.1 340,40.0" stroke="var(--blue)" stroke-width="2.5" fill="none"/>
+<polyline class="ray" points="60,180.0 80,142.9 100,111.4 120,85.7 140,65.7 160,51.4 180,42.9 200,40.0 220,42.9 240,51.4 260,65.7 280,85.7 300,111.4 320,142.9 340,180.0"/>
+<line x1="60" y1="36" x2="340" y2="36" stroke="var(--ink)" stroke-width="2" stroke-dasharray="7 4"/>
+<g text-anchor="middle"><text x="60" y="198" font-weight="700">A</text><text x="200" y="198" font-weight="700">B</text><text x="340" y="198" font-weight="700">C</text></g>
+<text x="200" y="28" text-anchor="middle">力学的エネルギー（一定）</text>
+<text x="96" y="70" class="b">位置</text><text x="226" y="70" class="r">運動</text>
+<text x="200" y="220" text-anchor="middle">おもりの位置</text><text x="18" y="105" text-anchor="middle" transform="rotate(-90 18 105)">エネルギー</text>
+</svg><figcaption>青＝位置エネルギー、赤＝運動エネルギー。AとCでは運動エネルギーが0、Bでは位置エネルギーが最小（Bを基準面とすると0）。</figcaption></figure>
+<div class="box warn"><p><b>よく出るポイント</b></p>
+<p>・摩擦がなければ、斜面やレールの形が違っても、放した高さと{{同じ高さ}}まで上がる。</p>
+<p>・同じ高さから下った小球の、下りきったときの速さは、斜面の傾きや小球の{{質量}}に関係なく同じ（高さだけで決まる）。</p>
+<p>・実際には摩擦や空気の抵抗があるので、力学的エネルギーの一部が{{熱}}や音のエネルギーに変わり、だんだん低くしか上がらなくなる（P3-04）。</p></div>
+
+<h2>6 過去の入試</h2>
+<ul class="past">
+<li><span class="tag">愛媛2024（一）2</span>斜面を下る小球の位置エネルギー・運動エネルギーの変化。質量を2倍にしても、同じ高さから下った小球の速さは同じ。</li>
+<li><span class="tag">愛媛2022（一）3</span>滑車や斜面を使って台車を引き上げる仕事。5.0cm/sで36cm引き上げるのにかかる時間（7.2秒）や、斜面を使ったときの力と距離（仕事の原理）。</li>
+<li><span class="tag">愛媛2019（一）1</span>小球を放す高さと木片の移動距離の関係。</li>
+<li><span class="tag">愛媛2018（五）1</span>仕事（0.12J）と、仕事の原理を使って力（1.6N）を求める問題。</li>
+<li><span class="tag">愛媛2017（一）2</span>斜面を下る台車の力学的エネルギー。傾きを変えても、床に着く直前の速さは同じ。</li>
+<li><span class="tag">東京2024 大問6</span>600gの物体を、直接持ち上げる場合と動滑車を使う場合で比べる問題。動滑車では力が半分、引く距離が2倍で、仕事（0.6J）は同じ。仕事率の比較。</li>
+<li><span class="tag">東京2022 大問6</span>2種類のレールで、小球が放した高さと同じ高さまで上がること（力学的エネルギーの保存）を使う問題。</li>
+</ul>
+<p class="cap">仕事の計算は「N×m」。gやcmのまま計算しないよう、単位をそろえる習慣をつけましょう。</p>
+</template>
+<template id="tx-P3-04">
+<h2>1 いろいろなエネルギー</h2>
+<p>エネルギーには、位置エネルギー・運動エネルギー（P3-03）のほかに、次のようなものがあります。どれも単位は{{ジュール}}（J）です。</p>
+<div class="scroll"><table>
+<thead><tr><th>エネルギー</th><th>例</th></tr></thead>
+<tbody>
+<tr><td>{{電気エネルギー}}</td><td>電流が流れることで、光・熱・音を出したり物を動かしたりする</td></tr>
+<tr><td>{{熱エネルギー}}</td><td>高温の物体がもつ。蒸気でタービンを回すなど</td></tr>
+<tr><td>{{光エネルギー}}</td><td>太陽の光。光電池や光合成に使われる</td></tr>
+<tr><td>音エネルギー</td><td>音が物体を振動させる</td></tr>
+<tr><td>{{化学エネルギー}}</td><td>物質がもっていて、化学変化で取り出せる（燃料・食物・電池）</td></tr>
+<tr><td>{{弾性エネルギー}}</td><td>変形したばねやゴムがもつ</td></tr>
+<tr><td>{{核エネルギー}}</td><td>ウランなどの原子核がもつ（原子力発電）</td></tr>
+</tbody></table></div>
+
+<h2>2 エネルギーの変換</h2>
+<p>エネルギーは、いろいろな器具や装置によって、たがいに別のエネルギーに{{移り変わり}}ます（エネルギーの変換）。</p>
+<figure class="fg"><svg viewBox="0 0 500 275" role="img" aria-label="電気エネルギーを中心としたエネルギーの変換。電灯、光電池、モーター、発電機、電池、充電、電熱線、スピーカー">
+<g stroke="var(--red)" stroke-width="2" fill="none">
+<line x1="218" y1="108.8" x2="131" y2="57.6" marker-end="url(#ar)"/><line x1="122" y1="66.2" x2="209" y2="117.4" marker-end="url(#ar)"/>
+<line x1="282" y1="108.8" x2="369" y2="57.6" marker-end="url(#ar)"/><line x1="378" y1="66.2" x2="291" y2="117.4" marker-end="url(#ar)"/>
+<line x1="121.9" y1="193.8" x2="209" y2="142.6" marker-end="url(#ar)"/><line x1="218" y1="151.2" x2="131" y2="202.4" marker-end="url(#ar)"/>
+<line x1="285" y1="146" x2="372" y2="197.2" marker-end="url(#ar)"/><line x1="250" y1="146" x2="250" y2="220" marker-end="url(#ar)"/></g>
+<g class="body"><rect x="200" y="114" width="100" height="32" rx="8"/><rect x="55" y="29" width="70" height="32" rx="8"/><rect x="375" y="29" width="70" height="32" rx="8"/><rect x="55" y="199" width="70" height="32" rx="8"/><rect x="375" y="199" width="70" height="32" rx="8"/><rect x="215" y="224" width="70" height="32" rx="8"/></g>
+<g text-anchor="middle" font-weight="700"><text x="250" y="135">電気</text><text x="90" y="50">光</text><text x="410" y="50">運動</text><text x="90" y="220">化学</text><text x="410" y="220">熱</text><text x="250" y="245">音</text></g>
+<g class="s"><text x="178" y="74">LED・電灯</text><text x="160" y="112" text-anchor="end">光電池</text>
+<text x="322" y="74" text-anchor="end">モーター</text><text x="340" y="112">発電機</text>
+<text x="160" y="150" text-anchor="end">電池</text><text x="178" y="196">充電</text>
+<text x="340" y="160">電熱線</text><text x="258" y="192">スピーカー</text></g>
+</svg><figcaption>電気エネルギーは、ほかのエネルギーに変換しやすく、送電線で遠くまで運べる。矢印の横は変換する器具・装置の例。</figcaption></figure>
+<p>ほかにも、光合成（光→化学）、燃料の燃焼（化学→熱・光）、マイクロホン（音→電気）などの変換があります。</p>
+
+<h2>3 エネルギーの保存と変換効率</h2>
+<p>エネルギーが変換されるとき、目的のエネルギー以外に、熱や音などのエネルギーにも変わります。しかし、それらをすべて合わせたエネルギーの総量は変わりません。これを{{エネルギーの保存}}（エネルギー保存の法則）といいます。</p>
+<p>はじめのエネルギーのうち、目的のエネルギーに変換された割合を{{変換効率}}といいます。</p>
+<div class="formula">変換効率〔%〕＝ 得られた目的のエネルギー〔J〕÷ はじめのエネルギー〔J〕× 100</div>
+<p>例：100Jの電気エネルギーで、20Jの光エネルギーが得られた → 変換効率20%。残りの80Jは主に{{熱}}エネルギーになっています。LED電球は白熱電球に比べて、熱に変わる割合が{{小さく}}、変換効率が高いので、同じ明るさでも消費電力が小さくてすみます。</p>
+<div class="box warn"><p>変換のたびに一部が利用しにくい熱として逃げるので、エネルギーを有効に使うには、変換効率を高めることが大切です。</p></div>
+
+<h2>4 熱の伝わり方</h2>
+<div class="scroll"><table>
+<thead><tr><th>伝わり方</th><th>しくみ</th><th>例</th></tr></thead>
+<tbody>
+<tr><td>{{伝導}}（熱伝導）</td><td>温度の高い部分から低い部分へ、物体の中を熱が移動する</td><td>なべの取っ手が熱くなる</td></tr>
+<tr><td>{{対流}}</td><td>あたためられた液体や気体が移動して、全体に熱が運ばれる</td><td>エアコンで部屋全体があたたまる、風呂の湯の上が熱い</td></tr>
+<tr><td>{{放射}}（熱放射）</td><td>光や赤外線などで、はなれた物体に熱が直接伝わる</td><td>ストーブの前があたたかい、日光で地面があたたまる</td></tr>
+</tbody></table></div>
+
+<h2>5 発電とエネルギー資源</h2>
+<div class="scroll"><table>
+<thead><tr><th>発電方法</th><th>エネルギーの移り変わり</th><th>特徴</th></tr></thead>
+<tbody>
+<tr><td>{{火力発電}}</td><td>化学 → 熱 → 運動 → 電気</td><td>石油・石炭・天然ガス（{{化石燃料}}）を燃やす。資源に限りがあり、二酸化炭素を出す</td></tr>
+<tr><td>{{水力発電}}</td><td>{{位置}} → 運動 → 電気</td><td>ダムの水を落としてタービンを回す。ダムをつくれる場所が限られる</td></tr>
+<tr><td>{{原子力発電}}</td><td>核 → 熱 → 運動 → 電気</td><td>ウランの核分裂の熱を使う。放射性廃棄物の処理や安全管理が課題</td></tr>
+<tr><td>{{太陽光発電}}</td><td>光 → 電気</td><td>光電池を使う。天候や時間帯で発電量が変わる</td></tr>
+<tr><td>風力発電</td><td>運動 → 電気</td><td>風で風車を回す。風の強さで発電量が変わる</td></tr>
+<tr><td>地熱発電</td><td>熱 → 運動 → 電気</td><td>地下のマグマの熱でできた水蒸気を使う</td></tr>
+<tr><td>バイオマス発電</td><td>化学 → 熱 → 運動 → 電気</td><td>木くずや家畜のふんなど生物由来の資源を燃やす</td></tr>
+</tbody></table></div>
+<p>太陽光・風力・水力・地熱・バイオマスのように、くり返し利用でき、なくなる心配のないエネルギーを{{再生可能エネルギー}}といいます。石油・石炭・天然ガスなどの化石燃料は、大昔の生物の死がいが変化してできたもので、埋蔵量に限りがあります。</p>
+
+<h2>6 過去の入試</h2>
+<ul class="past">
+<li><span class="tag">愛媛2024（一）2・2017（一）2</span>斜面を下る物体の位置エネルギーと運動エネルギー（P3-03）。摩擦があると力学的エネルギーの一部が熱などに変わる、という見方はこの単元とつながっています。</li>
+<li><span class="tag">愛媛2024（五）1</span>電熱線の発熱（電気エネルギー → 熱エネルギー、P2-02）。</li>
+</ul>
+<p class="cap">このアプリで確認した愛媛の物理の大問の中には、この単元が中心の問題はありませんでした。ただし、発電方法とエネルギーの移り変わりや、熱の伝わり方は、小問集合や他の単元と組み合わせて問われることがあるので、表で整理しておきましょう。</p>
+</template>
+<template id="tx-C1-01">
+<h2>1 物体と物質</h2>
+<p>使う目的や形に注目したときの「もの」を{{物体}}、何でできているか（材料）に注目したときの「もの」を{{物質}}といいます。例：コップ（物体）はガラスやプラスチック（物質）でできている。</p>
+
+<h2>2 有機物と無機物</h2>
+<p>{{炭素}}をふくむ物質を{{有機物}}といいます。有機物を燃やすと{{二酸化炭素}}が発生し、多くは水素もふくむので{{水}}もできます。砂糖・デンプン・ろう・エタノール・プラスチック・木・紙などが有機物です。</p>
+<p>有機物以外の物質を{{無機物}}といいます。食塩・ガラス・金属・水などです。炭素そのものや二酸化炭素は炭素をふくみますが、{{無機物}}に分類します。</p>
+<div class="box warn"><p><b>燃やして調べる</b>：集気びんの中で燃やしたあと、{{石灰水}}を入れてふると白くにごる → 二酸化炭素が発生した → 有機物。びんの内側がくもる → 水ができた。</p></div>
+<h3>白い粉末の見分け方（例）</h3>
+<div class="scroll"><table>
+<thead><tr><th></th><th>砂糖</th><th>食塩</th><th>デンプン</th></tr></thead>
+<tbody>
+<tr><td>水に入れる</td><td>溶ける</td><td>溶ける</td><td>{{溶けにくい}}（白くにごる）</td></tr>
+<tr><td>加熱する</td><td>とけてこげる（黒くなる）</td><td>変化しにくい</td><td>こげる</td></tr>
+<tr><td>分類</td><td>有機物</td><td>{{無機物}}</td><td>有機物</td></tr>
+</tbody></table></div>
+<p>デンプンは{{ヨウ素液}}で青紫色になることでも確かめられます。</p>
+
+<h2>3 金属と非金属</h2>
+<p>鉄・銅・アルミニウムなどの{{金属}}には、次の共通の性質があります。金属以外の物質を{{非金属}}といいます。</p>
+<ul>
+<li>みがくと光る（{{金属光沢}}）。</li>
+<li>{{電気}}をよく通し、{{熱}}をよく伝える。</li>
+<li>たたくとうすく広がり（{{展性}}）、引っぱるとのびる（{{延性}}）。</li>
+</ul>
+<div class="box warn"><p><b>注意</b>：「磁石につく」のは鉄など一部の金属だけで、金属に共通の性質ではありません（アルミニウムや銅は磁石につかない）。</p></div>
+
+<h2>4 密度</h2>
+<p>物質1cm³あたりの質量を{{密度}}といい、物質ごとに決まっているので、物質を見分ける手がかりになります。単位は{{g/cm³}}です。</p>
+<div class="formula">密度〔g/cm³〕＝ 質量〔g〕÷ 体積〔cm³〕</div>
+<div class="scroll"><table>
+<thead><tr><th>物質</th><th>密度〔g/cm³〕（約）</th></tr></thead>
+<tbody>
+<tr><td>鉄</td><td>7.87</td></tr><tr><td>アルミニウム</td><td>2.70</td></tr><tr><td>水（4℃）</td><td>1.00</td></tr><tr><td>氷（0℃）</td><td>0.92</td></tr><tr><td>エタノール</td><td>0.79</td></tr>
+</tbody></table></div>
+<p>液体に入れた物体は、物体の密度が液体の密度より{{小さい}}と浮き、{{大きい}}と沈みます。ポリエチレン（約0.92〜0.97）やポリプロピレン（約0.90）は水に浮き、ポリスチレン（約1.05）やポリエチレンテレフタラート（PET、約1.38）は水に沈みます。</p>
+<h3>メスシリンダーの使い方</h3>
+<figure class="fg" style="max-width:420px"><svg viewBox="0 0 400 200" role="img" aria-label="メスシリンダーの液面の読み方。液面の平らなところを真横から読む">
+<rect x="150" y="20" width="80" height="170" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<path class="water" d="M152,108 Q190,122.4 228,108 L228,188 L152,188z"/><path d="M152,108 Q190,122.4 228,108" stroke="var(--blue)" stroke-width="1.8" fill="none"/>
+<g class="thin"><line x1="150" y1="40" x2="185" y2="40"/><line x1="150" y1="56" x2="168" y2="56"/><line x1="150" y1="72" x2="168" y2="72"/><line x1="150" y1="88" x2="168" y2="88"/><line x1="150" y1="104" x2="168" y2="104"/><line x1="150" y1="120" x2="185" y2="120"/><line x1="150" y1="136" x2="168" y2="136"/><line x1="150" y1="152" x2="168" y2="152"/><line x1="150" y1="168" x2="168" y2="168"/></g>
+<text x="140" y="44" text-anchor="end" class="s">60</text><text x="140" y="124" text-anchor="end" class="s">55</text>
+<circle cx="330" cy="115.2" r="12" class="body"/><circle cx="324" cy="115.2" r="3" class="dot"/>
+<line class="dash" x1="318" y1="115.2" x2="232" y2="115.2"/>
+<text x="340" y="146" text-anchor="middle" class="s">目の高さ</text>
+<text x="60" y="100" class="r">液面の平らな</text><text x="60" y="116" class="r">ところを読む</text>
+</svg><figcaption>水平な台に置き、液面のへこんだ平らなところを真横から見て、1目盛りの10分の1まで目分量で読む。この図では約55.3cm³。</figcaption></figure>
+<p>物体の体積は、水を入れたメスシリンダーに物体を沈め、ふえた体積から求めます。例：水50.0cm³に金属を沈めると56.0cm³ → 金属の体積は{{6.0}}cm³。</p>
+
+<h2>5 ガスバーナーの使い方</h2>
+<figure class="fg" style="max-width:400px"><svg viewBox="0 0 330 260" role="img" aria-label="ガスバーナー。上のねじが空気調節ねじ、下のねじがガス調節ねじ">
+<rect x="135" y="40" width="30" height="130" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.8"/>
+<rect x="126" y="120" width="48" height="16" rx="3" class="body"/><rect x="122" y="160" width="56" height="18" rx="3" class="body"/>
+<path d="M110,178 L190,178 L215,230 L85,230 z" class="body"/><line class="ln" x1="200" y1="205" x2="275" y2="205"/>
+<path d="M150,40 C136,24 144,10 150,4 C156,10 164,24 150,40z" fill="color-mix(in srgb,var(--blue) 45%,var(--bg))" stroke="var(--blue)" stroke-width="1.5"/>
+<line class="thin" x1="174" y1="128" x2="215" y2="110"/><text x="218" y="108" class="s">空気調節ねじ（上）</text>
+<line class="thin" x1="178" y1="169" x2="215" y2="160"/><text x="218" y="158" class="s">ガス調節ねじ（下）</text>
+<text x="240" y="225" class="s" text-anchor="middle">ガス</text>
+</svg><figcaption>上のねじで空気、下のねじでガスの量を調節する。どちらのねじも、上から見て反時計回りに回すと開く。</figcaption></figure>
+<div class="box warn"><p><b>火のつけ方</b>：① 2つのねじが閉まっていることを確認 → ② ガスの元栓・コックを開く → ③ マッチの火を近づけてから{{ガス調節ねじ}}を開いて点火 → ④ ガス調節ねじで炎の大きさを調節 → ⑤ ガス調節ねじをおさえたまま{{空気調節ねじ}}を開き、{{青い}}炎にする。<br>炎がオレンジ色（赤い炎）のときは、空気が{{不足}}している。消すときは、空気調節ねじ → ガス調節ねじ → コック → 元栓の順に閉める。</p></div>
+
+<h3>他県の入試から（補足）</h3>
+<ul>
+<li>石灰石（主成分は{{炭酸カルシウム}}）は水に溶けず、うすい塩酸を加えると{{二酸化炭素}}が出る。</li>
+<li>{{炭酸水素ナトリウム}}（重曹）は水に少し溶け、水溶液は弱いアルカリ性。加熱すると分解する（C2-01）。</li>
+<li>片栗粉の主成分はデンプン。白い粉末の区別では、砂糖・食塩・デンプン・重曹・石灰石などが組み合わせて出される。</li>
+</ul>
+
+<h2>6 過去の入試</h2>
+<ul class="past">
+<li><span class="tag">愛媛2014（二）1</span>同じ質量の3種類のプラスチックを水に入れ、沈んだものは密度が水より大きい。メスシリンダーで体積を調べ、液面の目盛りを選ぶ問題や、浮き沈みから質量の範囲を考える問題。</li>
+<li><span class="tag">愛媛2024（五）4</span>プラスチックの密度と浮き沈み。</li>
+<li><span class="tag">愛媛2017（二）1</span>赤い炎を青い炎にするには、ガス調節ねじは動かさずに、空気調節ねじだけを回す。</li>
+</ul>
+<p class="cap">密度の計算と「浮く・沈む」の判断はセットで出ます。体積は「沈めてふえた分」で求めることも確認しましょう。</p>
+</template>
+<template id="tx-C1-02">
+<h2>1 空気の成分</h2>
+<p>空気は混合物で、体積の割合で約78%が{{窒素}}、約21%が{{酸素}}です。残りはアルゴンや二酸化炭素（約0.04%）などです。</p>
+
+<h2>2 気体の集め方</h2>
+<p>気体は、水への溶けやすさと、空気と比べた密度（重さ）によって集め方を選びます。</p>
+<figure class="fg"><svg viewBox="0 0 520 220" role="img" aria-label="気体の集め方。水上置換法、上方置換法、下方置換法">
+<rect x="20" y="110" width="140" height="70" class="water"/><path class="ln" d="M20,95 L20,180 L160,180 L160,95"/>
+<path d="M75,168 L75,45 Q90,33 105,45 L105,168" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.8"/><rect x="76" y="95" width="28" height="73" class="water"/>
+<polyline class="ln" points="0,60 40,60 40,172 88,172 88,160"/>
+<g fill="var(--bg)" stroke="var(--blue)" stroke-width="1.2"><circle cx="90" cy="150" r="3"/><circle cx="88" cy="135" r="2.5"/><circle cx="93" cy="124" r="2"/></g>
+<text x="90" y="210" text-anchor="middle">水上置換法</text>
+<path d="M245,170 L245,50 Q260,38 275,50 L275,170" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.8"/>
+<polyline class="ln" points="205,182 260,182 260,62"/>
+<line x1="230" y1="95" x2="230" y2="65" stroke="var(--blue)" stroke-width="2" marker-end="url(#ab)"/>
+<text x="260" y="210" text-anchor="middle">上方置換法</text>
+<path d="M405,50 L405,170 Q420,182 435,170 L435,50" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.8"/>
+<polyline class="ln" points="375,25 420,25 420,160"/>
+<line x1="450" y1="110" x2="450" y2="150" stroke="var(--blue)" stroke-width="2" marker-end="url(#ab)"/>
+<text x="420" y="210" text-anchor="middle">下方置換法</text>
+</svg><figcaption>水上置換法：水に溶けにくい気体（純粋な気体が集められ、集まった量も見やすい）。上方置換法：水に溶けやすく空気より密度が小さい気体。下方置換法：水に溶けやすく空気より密度が大きい気体。</figcaption></figure>
+<div class="box warn"><p>水上置換法では、はじめに出てくる気体は装置の中にあった{{空気}}を多くふくむので、しばらくしてから集めます。</p></div>
+
+<h2>3 おもな気体の発生方法と性質</h2>
+<div class="scroll"><table>
+<thead><tr><th>気体</th><th>発生方法</th><th>集め方</th><th>おもな性質</th></tr></thead>
+<tbody>
+<tr><td>酸素</td><td>{{二酸化マンガン}}に{{うすい過酸化水素水}}（オキシドール）を加える</td><td>水上置換</td><td>ものを燃やすはたらき（助燃性）がある。火のついた線香を入れると{{炎を上げて燃える}}。水に溶けにくい。空気より少し重い。</td></tr>
+<tr><td>二酸化炭素</td><td>{{石灰石}}（貝がら）に{{うすい塩酸}}を加える</td><td>水上置換・下方置換</td><td>{{石灰水}}を白くにごらせる。水に少し溶け、水溶液（炭酸水）は{{酸性}}。空気より重い。ものを燃やすはたらきはない。</td></tr>
+<tr><td>水素</td><td>{{亜鉛}}や鉄、マグネシウムに{{うすい塩酸}}を加える</td><td>水上置換</td><td>物質の中で最も密度が{{小さい}}。火を近づけると{{音を立てて燃え}}、{{水}}ができる。水に溶けにくい。</td></tr>
+<tr><td>アンモニア</td><td>{{塩化アンモニウム}}と{{水酸化カルシウム}}を混ぜて加熱する</td><td>{{上方置換}}</td><td>{{刺激臭}}がある。水に非常によく溶け、水溶液は{{アルカリ性}}。空気より軽い。</td></tr>
+<tr><td>窒素</td><td>（空気中に多い）</td><td>水上置換</td><td>空気の約78%。においも色もなく、ほかの物質と反応しにくい。</td></tr>
+<tr><td>塩素</td><td>（塩酸の電気分解の陽極など）</td><td>下方置換</td><td>{{黄緑色}}で刺激臭。{{漂白}}・殺菌作用がある。水に溶けやすい。</td></tr>
+</tbody></table></div>
+<p>石灰水に通すと白くにごる → 二酸化炭素、火のついた線香が激しく燃える → 酸素、火を近づけるとポンと音を立てて燃える → 水素、のように、性質の違いを使って気体を確かめます。</p>
+
+<h2>4 アンモニアの噴水実験</h2>
+<figure class="fg" style="max-width:340px"><svg viewBox="0 0 300 300" role="img" aria-label="アンモニアの噴水実験。フラスコに水が吸い上げられ、フェノールフタレインで赤くなって噴き上がる">
+<circle cx="150" cy="80" r="62" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><rect x="138" y="138" width="24" height="40" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+<rect x="134" y="170" width="32" height="20" rx="3" class="body"/>
+<line class="ln" x1="146" y1="40" x2="146" y2="270"/>
+<path d="M146,40 C120,60 110,80 112,100 M146,40 C172,60 182,80 180,100" stroke="var(--red)" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+<rect x="80" y="220" width="140" height="70" fill="none" stroke="var(--ink)" stroke-width="1.8"/><rect x="82" y="240" width="136" height="48" class="water"/>
+<rect x="162" y="185" width="10" height="26" rx="3" class="body"/>
+<text x="230" y="40" class="s">アンモニア</text><text x="230" y="205" class="s">水の入った</text><text x="230" y="219" class="s">スポイト</text><text x="230" y="270" class="s">フェノール</text><text x="230" y="284" class="s">フタレイン液入りの水</text>
+<text x="150" y="70" text-anchor="middle" class="r">赤い噴水</text>
+</svg><figcaption>スポイトの水を入れると、アンモニアが水に溶けてフラスコ内の気圧が下がり、ビーカーの水が吸い上げられる。水はアルカリ性になるので赤色に変わる。</figcaption></figure>
+<p>アンモニアが水に{{非常に溶けやすい}}こと、水溶液が{{アルカリ性}}であることがわかる実験です。フラスコの中の気圧が{{大気圧}}より小さくなるので、水が押し上げられます。</p>
+
+<h3>他県の入試から（補足）</h3>
+<ul>
+<li>アンモニアは{{肥料}}の原料などに使われる。</li>
+<li>気体が水に溶けると容器の中の気体の粒子が減り、中の気圧が下がる。まわりの大気圧に押されて、ペットボトルがへこんだり水が吸い上げられたりする（噴水実験と同じ考え方）。</li>
+</ul>
+
+<h2>5 過去の入試</h2>
+<ul class="past">
+<li><span class="tag">愛媛2016（二）1</span>酸素・二酸化炭素・アンモニア・水素の性質の表（におい・空気と比べた重さ・水への溶けやすさ）から気体を見分ける問題。酸素の発生に使う薬品、水素の集め方（水上置換法）、アンモニアの性質。</li>
+<li><span class="tag">愛媛2018（二）1</span>塩化アンモニウムと水酸化カルシウムによるアンモニアの発生（化学反応式）と噴水実験。噴き上がる理由を「大気圧」を使って説明する問題。アンモニアは二酸化炭素より水に溶けやすい。</li>
+<li><span class="tag">愛媛2024（二）2・2018（二）2</span>石灰石とうすい塩酸で発生する二酸化炭素の質量（C2-02）。</li>
+</ul>
+<p class="cap">「発生方法・集め方・確かめ方」を気体ごとにセットで覚えましょう。集め方は「水に溶けるか」→「空気より重いか」の順で決めます。</p>
+</template>
+<template id="tx-C1-03">
+<h2>1 水溶液とは</h2>
+<p>物質が液体に溶けているとき、溶けている物質を{{溶質}}、溶かしている液体を{{溶媒}}、溶質が溶媒に溶けた液全体を{{溶液}}といいます。溶媒が水のとき、{{水溶液}}といいます。</p>
+<ul>
+<li>水溶液は{{透明}}（色がついていてもすき通っている）で、濃さはどこも{{均一}}。</li>
+<li>時間がたっても、溶質が下にたまることはない。</li>
+<li>溶質の粒子は、目に見えないほど小さくなって、水の中に一様に広がっている。</li>
+</ul>
+<p>溶質の質量＋溶媒の質量＝{{溶液の質量}}です（溶かしても全体の質量は変わらない）。</p>
+
+<h2>2 質量パーセント濃度</h2>
+<div class="formula">質量パーセント濃度〔%〕＝ 溶質の質量〔g〕÷ 溶液の質量〔g〕× 100</div>
+<div class="box warn"><p><b>分母は「溶液」</b>：食塩20gを水80gに溶かすと、溶液は 20＋80＝100g なので 20÷100×100＝{{20}}%。「水の質量」で割らないように注意。</p>
+<p>溶質の質量を求めるときは、溶液の質量×濃度÷100。例：15%の砂糖水200g → 200×15÷100＝{{30}}g。</p></div>
+
+<h2>3 溶解度と飽和水溶液</h2>
+<p>物質をそれ以上溶けることができなくなるまで溶かした水溶液を{{飽和水溶液}}といいます。100gの水に溶ける物質の最大の質量を{{溶解度}}といい、物質の種類と{{温度}}によって決まります。</p>
+<figure class="fg" style="max-width:480px"><svg viewBox="0 0 420 260" role="img" aria-label="硝酸カリウム、ミョウバン、塩化ナトリウムの溶解度曲線">
+<g class="grid"><line x1="140" y1="40" x2="140" y2="220"/><line x1="220" y1="40" x2="220" y2="220"/><line x1="300" y1="40" x2="300" y2="220"/><line x1="380" y1="40" x2="380" y2="220"/><line x1="60" y1="180" x2="380" y2="180"/><line x1="60" y1="140" x2="380" y2="140"/><line x1="60" y1="100" x2="380" y2="100"/><line x1="60" y1="60" x2="380" y2="60"/></g>
+<line class="ln" x1="60" y1="220" x2="390" y2="220"/><line class="ln" x1="60" y1="220" x2="60" y2="30"/>
+<polyline class="ray" points="60.0,206.7 70.9,204.4 86.2,201.4 104.2,197.6 122.7,193.2 140.0,188.4 156.0,183.0 172.0,177.1 188.0,170.6 204.0,163.6 220.0,156.1 236.0,148.1 252.0,139.6 268.0,130.6 284.0,121.0 300.0,110.8 317.3,98.8 335.8,85.1 353.8,71.3 369.1,59.4 380.0,51.0"/>
+<polyline points="60.0,214.3 70.9,213.6 86.2,212.8 104.2,211.6 122.7,210.3 140.0,208.6 156.0,206.9 172.0,205.1 188.0,203.0 204.0,200.1 220.0,196.2 237.3,190.3 255.8,182.7 273.8,174.6 289.1,167.5 300.0,162.6" stroke="var(--blue)" stroke-width="2.5" fill="none"/>
+<line x1="60" y1="184.3" x2="380" y2="182" stroke="var(--ink)" stroke-width="2"/>
+<text x="330" y="70" class="r">硝酸カリウム</text><text x="306" y="160" class="b">ミョウバン</text><text x="300" y="200">塩化ナトリウム</text>
+<g text-anchor="middle"><text x="60" y="236" class="s">0</text><text x="140" y="236" class="s">20</text><text x="220" y="236" class="s">40</text><text x="300" y="236" class="s">60</text><text x="380" y="236" class="s">80</text></g>
+<g text-anchor="end"><text x="54" y="184" class="s">40</text><text x="54" y="144" class="s">80</text><text x="54" y="104" class="s">120</text><text x="54" y="64" class="s">160</text></g>
+<text x="220" y="254" text-anchor="middle">温度〔℃〕</text><text x="16" y="125" text-anchor="middle" transform="rotate(-90 16 125)">100gの水に溶ける質量〔g〕</text>
+</svg><figcaption>溶解度曲線。硝酸カリウム・ミョウバンは温度による変化が大きく、塩化ナトリウムはほとんど変わらない（数値は教科書等に示される一般的な値）。</figcaption></figure>
+<div class="scroll"><table>
+<thead><tr><th>温度</th><th>0℃</th><th>20℃</th><th>40℃</th><th>60℃</th><th>80℃</th></tr></thead>
+<tbody>
+<tr><td>硝酸カリウム</td><td>13.3</td><td>31.6</td><td>63.9</td><td>109.2</td><td>169</td></tr>
+<tr><td>ミョウバン</td><td>5.7</td><td>11.4</td><td>23.8</td><td>57.4</td><td>321</td></tr>
+<tr><td>塩化ナトリウム</td><td>35.7</td><td>35.8</td><td>36.3</td><td>37.1</td><td>38.0</td></tr>
+</tbody></table></div>
+<p>水の量が100gでないときは、比例で考えます。例：20℃の水50gに溶ける硝酸カリウムは 31.6÷2＝約{{15.8}}g。</p>
+
+<h2>4 再結晶</h2>
+<p>いくつかの平面で囲まれた規則正しい形の固体を{{結晶}}といいます。一度溶かした物質を、再び結晶として取り出すことを{{再結晶}}といい、不純物の少ない物質を得ることができます。</p>
+<div class="scroll"><table>
+<thead><tr><th>取り出し方</th><th>向いている物質</th><th>出てくる量</th></tr></thead>
+<tbody>
+<tr><td>水溶液を{{冷やす}}</td><td>温度によって溶解度が大きく変わる物質（硝酸カリウム・ミョウバン）</td><td>（はじめに溶かした量）－（冷やした温度での溶解度）</td></tr>
+<tr><td>水を{{蒸発}}させる</td><td>温度によって溶解度があまり変わらない物質（{{塩化ナトリウム}}）</td><td>蒸発させた水に溶けていた分</td></tr>
+</tbody></table></div>
+<p>例：60℃の水100gに硝酸カリウムを80g溶かし、20℃まで冷やすと、80－31.6＝約{{48}}gの結晶が出てきます。</p>
+<div class="box warn"><p><b>冷やすときの濃度</b>：結晶が出はじめるまでは、溶質も水も変わらないので、質量パーセント濃度は{{変わらない}}。結晶が出はじめると、溶けている溶質が減るので濃度は小さくなります。</p></div>
+
+<h2>5 ろ過</h2>
+<figure class="fg" style="max-width:320px"><svg viewBox="0 -12 270 282" role="img" aria-label="ろ過の装置。液をガラス棒に伝わらせて注ぎ、ろうとのあしの長い方をビーカーの壁につける">
+<path d="M70,60 L190,60 L140,130 L140,200 L132,212 L132,130 z" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.8"/>
+<path d="M80,62 L180,62 L136,124 z" fill="var(--bg)" stroke="var(--sub)" stroke-width="1.2"/>
+<line class="ln" x1="200" y1="10" x2="150" y2="85"/>
+<path class="ln" transform="rotate(-40 228 20)" d="M210,0 L210,40 L246,40 L246,0"/>
+<path class="ln" d="M133,160 L133,260 L253,260 L253,160"/><rect x="135" y="225" width="116" height="33" class="water"/>
+<text x="10" y="40" class="s">ガラス棒に伝わらせて注ぐ</text><text x="10" y="100" class="s">ろ紙</text><text x="10" y="200" class="s">ろうとのあしの</text><text x="10" y="214" class="s">長い方を壁につける</text>
+</svg><figcaption>ろ紙の穴より大きい粒子（結晶など）はろ紙に残り、溶けている粒子はろ紙を通りぬける。</figcaption></figure>
+
+<h3>他県の入試から（補足）</h3>
+<ul>
+<li>結晶の形は物質によって決まっている。塩化ナトリウムは{{立方体}}、ミョウバンは{{正八面体}}、硝酸カリウムは細長い柱状（針状）。</li>
+<li>気体は、水の温度が{{高い}}ほど水に溶けにくい（多くの固体とは逆）。</li>
+<li>溶解度が S g の物質の飽和水溶液では、溶質：水：溶液＝S：100：（100＋S）。飽和水溶液の一部から溶質や水の質量を求めるときに使う。例：溶解度38gの物質の飽和水溶液69gには、溶質が 69×38÷138＝19g、水が50gふくまれる。</li>
+<li>水溶液の体積と密度が与えられたら、溶液の質量＝体積×密度。</li>
+<li>食塩水は、濃いほど密度が大きい（濃い食塩水には卵が浮く）。</li>
+<li>水溶液を{{ゆっくり}}冷やすと大きな結晶が、急に冷やすと小さな結晶がたくさんできる（火成岩のつくりのちがいと同じ考え方）。</li>
+</ul>
+
+<h2>6 過去の入試</h2>
+<ul class="past">
+<li><span class="tag">愛媛2023（二）2</span>4種類の物質の溶解度曲線。溶媒の意味、溶け残りが最も多い物質、60℃の水25gに溶かした物質を20℃に冷やしたときに出てくる結晶の質量（およそ7g）、20℃での質量パーセント濃度（24%）。</li>
+<li><span class="tag">愛媛2019（二）2</span>溶解度の表からミョウバンを選ぶ問題。冷やして結晶が出はじめるまでは濃度が一定。40℃の硝酸カリウム飽和水溶液の濃度（39%）、水を10g蒸発させてから20℃に冷やしたときの結晶（約35g）、再結晶。</li>
+<li><span class="tag">愛媛2020（二）2</span>炭酸水素ナトリウムと炭酸ナトリウムの水への溶けやすさを、溶解度から考える問題（C2-01）。</li>
+<li><span class="tag">東京2024 大問5</span>硝酸カリウムと塩化ナトリウムを、温度を上げ下げしながら溶かして比べる問題。塩化ナトリウムは水を蒸発させて結晶を取り出す。</li>
+</ul>
+<p class="cap">愛媛では溶解度の計算が何度も出ています。「水が100gでないときは比例」「濃度の分母は溶液」の2点を確実に。</p>
+</template>
+<template id="tx-C1-04">
+<h2>1 状態変化</h2>
+<p>物質が温度によって、{{固体}}・{{液体}}・{{気体}}とすがたを変えることを{{状態変化}}といいます。状態変化では、物質そのものは別の物質に変わりません。</p>
+<figure class="fg"><svg viewBox="0 0 520 200" role="img" aria-label="固体・液体・気体の粒子のモデル。固体は規則正しく並び、液体は間隔が少し広がって動き、気体は間隔が大きく自由に飛び回る">
+<g class="body"><rect x="30" y="40" width="120" height="110" rx="8"/><rect x="200" y="40" width="120" height="110" rx="8"/><rect x="370" y="40" width="120" height="110" rx="8"/></g>
+<g fill="color-mix(in srgb,var(--blue) 40%,var(--bg))" stroke="var(--blue)" stroke-width="1.2">
+<circle cx="60" cy="70" r="9"/><circle cx="80" cy="70" r="9"/><circle cx="100" cy="70" r="9"/><circle cx="120" cy="70" r="9"/><circle cx="60" cy="90" r="9"/><circle cx="80" cy="90" r="9"/><circle cx="100" cy="90" r="9"/><circle cx="120" cy="90" r="9"/><circle cx="60" cy="110" r="9"/><circle cx="80" cy="110" r="9"/><circle cx="100" cy="110" r="9"/><circle cx="120" cy="110" r="9"/><circle cx="60" cy="130" r="9"/><circle cx="80" cy="130" r="9"/><circle cx="100" cy="130" r="9"/><circle cx="120" cy="130" r="9"/>
+<circle cx="222" cy="92" r="9"/><circle cx="246" cy="98" r="9"/><circle cx="275" cy="90" r="9"/><circle cx="300" cy="100" r="9"/><circle cx="218" cy="118" r="9"/><circle cx="242" cy="125" r="9"/><circle cx="268" cy="116" r="9"/><circle cx="296" cy="126" r="9"/><circle cx="228" cy="138" r="9"/><circle cx="256" cy="140" r="9"/><circle cx="282" cy="139" r="9"/><circle cx="305" cy="144" r="8"/><circle cx="260" cy="66" r="9"/><circle cx="288" cy="68" r="9"/>
+<circle cx="395" cy="60" r="9"/><circle cx="465" cy="75" r="9"/><circle cx="420" cy="120" r="9"/><circle cx="470" cy="135" r="9"/></g>
+<g stroke="var(--red)" stroke-width="1.5" marker-end="url(#ar)"><line x1="404" y1="64" x2="420" y2="72"/><line x1="458" y1="82" x2="448" y2="94"/><line x1="429" y1="116" x2="444" y2="106"/><line x1="462" y1="139" x2="450" y2="143"/></g>
+<text x="90" y="30" text-anchor="middle" font-weight="700">固体</text><text x="260" y="30" text-anchor="middle" font-weight="700">液体</text><text x="430" y="30" text-anchor="middle" font-weight="700">気体</text>
+<text x="90" y="172" text-anchor="middle" class="s">規則正しく並ぶ</text><text x="260" y="172" text-anchor="middle" class="s">間隔が少し広い・動く</text><text x="430" y="172" text-anchor="middle" class="s">間隔が大きい・飛び回る</text>
+<line class="ray" x1="155" y1="80" x2="195" y2="80" marker-end="url(#ar)"/><line class="ray" x1="325" y1="80" x2="365" y2="80" marker-end="url(#ar)"/>
+<text x="175" y="194" text-anchor="middle" class="r">加熱すると →</text><text x="345" y="194" text-anchor="middle" class="r">加熱すると →</text>
+</svg><figcaption>状態変化では、粒子の{{数}}や大きさは変わらず、粒子どうしの{{間隔}}と運動のようすが変わる。</figcaption></figure>
+<ul>
+<li>状態変化では、{{質量}}は変わりませんが、{{体積}}は変わります。</li>
+<li>多くの物質は、固体 → 液体 → 気体の順に体積が大きくなり、密度は{{小さく}}なります。固体のろうを液体のろうに入れると沈みます。</li>
+<li>{{水}}は例外で、液体（水）が固体（氷）になると体積が{{大きく}}なり、密度は小さくなります。そのため、氷は水に{{浮きます}}。</li>
+<li>液体が気体になると、体積は非常に大きくなります（水が水蒸気になると約1700倍）。</li>
+</ul>
+
+<h2>2 融点と沸点</h2>
+<p>固体がとけて液体になるときの温度を{{融点}}、液体が沸騰して気体になるときの温度を{{沸点}}といいます。純粋な物質では、融点や沸点は物質の種類によって決まっていて、物質の{{量}}には関係しません。</p>
+<figure class="fg" style="max-width:480px"><svg viewBox="0 0 420 240" role="img" aria-label="氷を加熱したときの温度変化。0℃と100℃で温度が一定になる">
+<line class="ln" x1="60" y1="215" x2="400" y2="215"/><line class="ln" x1="60" y1="215" x2="60" y2="20"/>
+<line class="dash" x1="60" y1="175" x2="400" y2="175"/><line class="dash" x1="60" y1="50" x2="400" y2="50"/>
+<polyline class="ray" points="62,200 100,175 180,175 260,50 370,50"/>
+<text x="54" y="179" text-anchor="end" class="s">0</text><text x="54" y="54" text-anchor="end" class="s">100</text>
+<text x="140" y="168" text-anchor="middle" class="s">固体と液体</text><text x="315" y="43" text-anchor="middle" class="s">液体と気体</text>
+<text x="140" y="195" text-anchor="middle" class="b">融点</text><text x="315" y="70" text-anchor="middle" class="b">沸点</text>
+<text x="74" y="215" class="s" dy="-22">固体</text><text x="228" y="120" class="s">液体</text>
+<text x="230" y="234" text-anchor="middle">加熱時間</text><text x="18" y="118" text-anchor="middle" transform="rotate(-90 18 118)">温度〔℃〕</text>
+</svg><figcaption>水（純粋な物質）を加熱したときの温度変化。とけている間・沸騰している間は、加えた熱が状態変化に使われるので温度が{{一定}}になる。</figcaption></figure>
+<div class="box warn"><p><b>量を変えると</b>：物質の質量を2倍にして同じ火力で加熱すると、温度が一定になる時間は{{長く}}なりますが、そのときの温度（融点・沸点）は{{変わらない}}。</p>
+<p><b>混合物では</b>：2種類以上の物質が混ざった{{混合物}}は、沸点や融点がはっきり決まらず、温度がゆるやかに変化します。</p></div>
+<h3>融点・沸点から状態を判断する</h3>
+<p>ある温度が「融点より低い → 固体」「融点と沸点の間 → 液体」「沸点より高い → 気体」です。例：エタノール（融点－115℃、沸点78℃）は、20℃では{{液体}}、100℃では{{気体}}。</p>
+
+<h2>3 蒸留</h2>
+<p>液体を沸騰させて出てくる気体を冷やし、再び液体として取り出すことを{{蒸留}}といいます。沸点のちがいを利用して、混合物からそれぞれの物質を分けることができます。</p>
+<figure class="fg" style="max-width:460px"><svg viewBox="0 0 420 270" role="img" aria-label="水とエタノールの混合物の蒸留装置">
+<circle cx="110" cy="150" r="45" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><path class="water" d="M68,165 A45,45 0 0,0 152,165 z"/>
+<rect x="100" y="62" width="20" height="50" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><line x1="96" y1="102" x2="124" y2="102" stroke="var(--bg)" stroke-width="4"/>
+<line class="ln" x1="120" y1="85" x2="270" y2="160"/>
+<line x1="110" y1="30" x2="110" y2="84" stroke="var(--red)" stroke-width="3"/><circle cx="110" cy="86" r="4" fill="var(--red)"/>
+<rect x="104" y="58" width="12" height="8" class="body"/>
+<g class="dot"><circle cx="95" cy="178" r="3"/><circle cx="112" cy="182" r="3"/><circle cx="128" cy="177" r="3"/></g>
+<path class="ln" d="M228,140 L228,250 L340,250 L340,140"/><rect x="230" y="170" width="108" height="78" class="water"/>
+<path d="M262,120 L262,232 Q272,242 282,232 L282,120" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.8"/><rect x="264" y="210" width="16" height="25" fill="color-mix(in srgb,var(--blue) 30%,var(--bg))"/>
+<path d="M96,232 C88,215 104,205 110,198 C116,205 132,215 124,232z" fill="color-mix(in srgb,var(--blue) 45%,var(--bg))" stroke="var(--blue)" stroke-width="1.2"/>
+<text x="130" y="40" class="s">温度計（球部は枝の高さ）</text><text x="160" y="214" class="s">沸騰石</text><line class="thin" x1="158" y1="210" x2="130" y2="180"/>
+<text x="350" y="160" class="s">冷水</text><text x="290" y="110" class="s">試験管</text><text x="20" y="130" class="s">混合物</text>
+</svg><figcaption>沸騰石を入れて急な沸騰を防ぐ。温度計の球部は、出ていく気体の温度をはかるため枝の付け根の高さにする。ガラス管の先が試験管の液体につかないようにする。</figcaption></figure>
+<p>水とエタノールの混合物を加熱すると、沸点の低い{{エタノール}}を多くふくむ気体が先に出てきます。はじめに集めた液体は、エタノールのにおいが強く、火をつけると{{燃えます}}。あとに集めた液体ほど水を多くふくみます。</p>
+<div class="box warn"><p>加熱をやめる前に、ガラス管の先が試験管の液体から出ていることを確かめます（液体が逆流するのを防ぐ）。</p></div>
+
+<h3>他県の入試から（補足）</h3>
+<ul>
+<li>沸騰している水の中から出てくる泡は{{水蒸気}}（空気ではない）。</li>
+<li>赤ワインを蒸留すると、はじめに出る液はエタノールを多くふくみ、火をつけると燃える。色のもとになる物質は出てこないので、集めた液は無色になる。</li>
+<li>混合物を加熱すると、沸点がはっきりせず、温度はゆるやかに上がり続ける。</li>
+</ul>
+
+<h2>4 過去の入試</h2>
+<ul class="past">
+<li><span class="tag">愛媛2021（二）1</span>固体の物質を加熱したときの温度変化のグラフ。温度が一定の間にとけ、とけ終わる時間を読む問題。質量を2倍にすると、一定の時間は長くなるが温度は変わらない。融点・沸点の表から、60℃で液体の物質を選び、理由を書く問題。</li>
+<li><span class="tag">愛媛2017（二）2</span>水がこおると体積がふえ、密度が小さくなる。状態変化では粒子どうしの間隔が変化する。氷は水に浮くがエタノールには沈む（水の方がエタノールより密度が大きい）。</li>
+</ul>
+<p class="cap">「質量は変わらない・体積は変わる」「水だけは固体の方が体積が大きい」「温度が一定の間は状態変化中」の3点がよく問われます。</p>
+</template>
+<template id="tx-C2-01">
+<h2>1 分解</h2>
+<p>もとの物質とは性質の異なる別の物質ができる変化を{{化学変化}}（化学反応）といいます。1種類の物質が2種類以上の物質に分かれる化学変化を{{分解}}といい、加熱による分解を{{熱分解}}、電流による分解を{{電気分解}}といいます。</p>
+<h3>炭酸水素ナトリウムの熱分解</h3>
+<figure class="fg" style="max-width:480px"><svg viewBox="0 0 440 230" role="img" aria-label="炭酸水素ナトリウムの加熱。試験管の口を少し下げ、発生した気体を水上置換で集める">
+<g transform="rotate(-8 150 90)"><path d="M60,75 L210,75 Q222,90 210,105 L60,105" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><rect x="160" y="88" width="48" height="15" fill="color-mix(in srgb,var(--sub) 25%,var(--bg))"/><rect x="48" y="78" width="14" height="24" class="body"/></g>
+<polyline class="ln" points="48,104 20,104 20,40 300,40 300,182 345,182 345,170"/>
+<path d="M330,175 L330,95 Q345,83 360,95 L360,175" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.8"/>
+<rect x="290" y="130" width="120" height="70" class="water"/><path class="ln" d="M290,120 L290,200 L410,200 L410,120"/><rect x="331" y="130" width="28" height="45" class="water"/>
+<path d="M175,200 C167,180 183,170 189,160 C195,170 211,180 203,200z" fill="color-mix(in srgb,var(--blue) 45%,var(--bg))" stroke="var(--blue)" stroke-width="1.2"/>
+<text x="140" y="140" class="s">炭酸水素ナトリウム</text><text x="40" y="128" class="s">口を少し下げる</text><text x="360" y="225" class="s" text-anchor="middle">水上置換で集める</text>
+</svg><figcaption>試験管の口を{{少し下げて}}加熱する。発生した水が加熱部分に流れこみ、試験管が割れるのを防ぐため。火を消す前に、ガラス管を水から出す（水の逆流を防ぐ）。</figcaption></figure>
+<div class="scroll"><table>
+<thead><tr><th>できた物質</th><th>確かめ方</th></tr></thead>
+<tbody>
+<tr><td>気体：{{二酸化炭素}}</td><td>石灰水が白くにごる</td></tr>
+<tr><td>液体：{{水}}</td><td>{{塩化コバルト紙}}が{{青色}}から{{赤色}}（桃色）に変わる</td></tr>
+<tr><td>固体：{{炭酸ナトリウム}}</td><td>炭酸水素ナトリウムより水に溶けやすく、フェノールフタレイン溶液で{{濃い赤色}}（強いアルカリ性）</td></tr>
+</tbody></table></div>
+<div class="formula">2NaHCO<sub>3</sub> → Na<sub>2</sub>CO<sub>3</sub> ＋ H<sub>2</sub>O ＋ CO<sub>2</sub></div>
+<p>ホットケーキがふくらむのは、ベーキングパウダーにふくまれる炭酸水素ナトリウムが分解して二酸化炭素が出るためです。</p>
+<h3>酸化銀の熱分解</h3>
+<p>黒色の酸化銀を加熱すると、{{酸素}}が発生し、白色の{{銀}}が残ります。残った物質は、こすると{{金属光沢}}が出て、電気を通し、たたくとうすく広がるので金属（銀）だとわかります。</p>
+<div class="formula">2Ag<sub>2</sub>O → 4Ag ＋ O<sub>2</sub></div>
+<h3>水の電気分解</h3>
+<p>水に少量の{{水酸化ナトリウム}}を溶かして電流を流すと、陰極から{{水素}}、陽極から{{酸素}}が、体積の比 {{2：1}} で発生します。純粋な水は電流がほとんど流れないので、電流を流れやすくするために水酸化ナトリウムを溶かします。</p>
+<div class="formula">2H<sub>2</sub>O → 2H<sub>2</sub> ＋ O<sub>2</sub></div>
+
+<h2>2 原子と分子</h2>
+<p>物質をつくっている、それ以上分けることができない最小の粒子を{{原子}}といいます。</p>
+<ul>
+<li>化学変化によって、それ以上{{分割}}できない。</li>
+<li>化学変化で、なくなったり、新しくできたり、ほかの種類の原子に{{変わったりしない}}。</li>
+<li>原子の種類によって、{{質量}}や大きさが決まっている。</li>
+</ul>
+<p>原子の種類を{{元素}}といい、アルファベット1文字か2文字の{{元素記号}}で表します（2文字目は小文字）。</p>
+<div class="scroll"><table>
+<thead><tr><th colspan="2">非金属</th><th colspan="2">金属</th></tr></thead>
+<tbody>
+<tr><td>水素</td><td>{{H}}</td><td>ナトリウム</td><td>{{Na}}</td></tr>
+<tr><td>炭素</td><td>{{C}}</td><td>マグネシウム</td><td>{{Mg}}</td></tr>
+<tr><td>窒素</td><td>{{N}}</td><td>アルミニウム</td><td>Al</td></tr>
+<tr><td>酸素</td><td>{{O}}</td><td>カリウム</td><td>K</td></tr>
+<tr><td>硫黄</td><td>{{S}}</td><td>カルシウム</td><td>Ca</td></tr>
+<tr><td>塩素</td><td>{{Cl}}</td><td>鉄</td><td>{{Fe}}</td></tr>
+<tr><td></td><td></td><td>銅</td><td>{{Cu}}</td></tr>
+<tr><td></td><td></td><td>亜鉛</td><td>Zn</td></tr>
+<tr><td></td><td></td><td>銀</td><td>{{Ag}}</td></tr>
+</tbody></table></div>
+<p>いくつかの原子が結びついてできた、物質の性質を示す最小の粒子を{{分子}}といいます。</p>
+<figure class="fg" style="max-width:480px"><svg viewBox="0 0 440 130" role="img" aria-label="分子のモデル。水素分子、酸素分子、水分子、二酸化炭素分子">
+<g stroke="var(--ink)" stroke-width="1.2"><circle cx="40" cy="55" r="14" fill="var(--bg)"/><circle cx="64" cy="55" r="14" fill="var(--bg)"/>
+<circle cx="140" cy="55" r="18" fill="color-mix(in srgb,var(--red) 30%,var(--bg))"/><circle cx="170" cy="55" r="18" fill="color-mix(in srgb,var(--red) 30%,var(--bg))"/>
+<circle cx="260" cy="50" r="18" fill="color-mix(in srgb,var(--red) 30%,var(--bg))"/><circle cx="240" cy="68" r="12" fill="var(--bg)"/><circle cx="280" cy="68" r="12" fill="var(--bg)"/>
+<circle cx="345" cy="55" r="18" fill="color-mix(in srgb,var(--red) 30%,var(--bg))"/><circle cx="375" cy="55" r="17" fill="color-mix(in srgb,var(--ink) 30%,var(--bg))"/><circle cx="405" cy="55" r="18" fill="color-mix(in srgb,var(--red) 30%,var(--bg))"/></g>
+<g text-anchor="middle" class="s"><text x="40" y="59">H</text><text x="64" y="59">H</text><text x="140" y="59">O</text><text x="170" y="59">O</text><text x="260" y="54">O</text><text x="240" y="72">H</text><text x="280" y="72">H</text><text x="345" y="59">O</text><text x="375" y="59">C</text><text x="405" y="59">O</text></g>
+<g text-anchor="middle"><text x="52" y="100">水素 H<tspan font-size="10" dy="3">2</tspan></text><text x="155" y="100">酸素 O<tspan font-size="10" dy="3">2</tspan></text><text x="260" y="100">水 H<tspan font-size="10" dy="3">2</tspan><tspan dy="-3">O</tspan></text><text x="375" y="100">二酸化炭素 CO<tspan font-size="10" dy="3">2</tspan></text></g>
+</svg><figcaption>分子のモデル。金属（鉄・銅など）や塩化ナトリウムのように、分子をつくらない物質もある。</figcaption></figure>
+
+<h2>3 化学式と物質の分類</h2>
+<p>物質を元素記号と数字で表したものを{{化学式}}といいます。原子の数は元素記号の右下に小さく書きます（1は書かない）。</p>
+<div class="scroll"><table>
+<thead><tr><th>分類</th><th>意味</th><th>例</th></tr></thead>
+<tbody>
+<tr><td>{{単体}}</td><td>1種類の元素だけでできている物質</td><td>水素 H<sub>2</sub>、酸素 O<sub>2</sub>、銅 Cu、鉄 Fe、銀 Ag</td></tr>
+<tr><td>{{化合物}}</td><td>2種類以上の元素でできている物質</td><td>水 H<sub>2</sub>O、二酸化炭素 CO<sub>2</sub>、アンモニア NH<sub>3</sub>、塩化ナトリウム NaCl、酸化銅 CuO</td></tr>
+</tbody></table></div>
+<p>単体も化合物も1種類の物質（{{純粋な物質}}）です。空気・海水・食塩水などは2種類以上の物質が混ざった{{混合物}}です。</p>
+
+<h2>4 化学反応式</h2>
+<p>化学変化を化学式で表したものを{{化学反応式}}といいます。</p>
+<div class="box warn"><p><b>書き方（水の電気分解の例）</b></p>
+<p>① 反応前の物質を左、反応後の物質を右に書き、→ で結ぶ：H<sub>2</sub>O → H<sub>2</sub> ＋ O<sub>2</sub></p>
+<p>② 矢印の左右で、原子の{{種類}}と{{数}}が等しくなるように、化学式の前に係数をつける：2H<sub>2</sub>O → 2H<sub>2</sub> ＋ O<sub>2</sub></p>
+<p>③ 化学式の中の小さな数字は変えてはいけない（変えると別の物質になる）。</p></div>
+
+<h3>他県の入試から（補足）</h3>
+<ul>
+<li>係数をそろえる練習：CaCO<sub>3</sub> ＋ 2HCl → CaCl<sub>2</sub> ＋ H<sub>2</sub>O ＋ CO<sub>2</sub>（石灰石と塩酸）、NaHCO<sub>3</sub> ＋ HCl → NaCl ＋ H<sub>2</sub>O ＋ CO<sub>2</sub>（重曹と塩酸）。</li>
+<li>化学反応式の係数は、まず原子の種類が多い物質から合わせ、最後に単体（O<sub>2</sub> など）の係数を決めると合わせやすい。式の一部が空らんの問題では、反応の前後で原子の種類と数が同じになることを使って残りの物質を組み立てる。</li>
+<li>分解でできた物質が単体か化合物かも問われる。水の電気分解でできる水素・酸素は単体、炭酸水素ナトリウムの分解でできる炭酸ナトリウム・水・二酸化炭素はすべて化合物。</li>
+</ul>
+
+<h2>5 過去の入試</h2>
+<ul class="past">
+<li><span class="tag">愛媛2020（二）2</span>炭酸水素ナトリウムの熱分解。火を消す前の操作（ガラス管を水から出す）、塩化コバルト紙の色の変化（青→赤）、化学反応式、炭酸ナトリウムの方が水に溶けやすくフェノールフタレイン溶液で濃い赤色になること。</li>
+<li><span class="tag">愛媛2019（二）1</span>水の電気分解。気体の体積が約2倍の電極は陰極で水素。水酸化ナトリウム水溶液を使う理由を説明する問題。化学反応式。</li>
+<li><span class="tag">愛媛2023（二）1</span>塩化銅水溶液やうすい塩酸の電気分解（C3-01）。</li>
+</ul>
+<p class="cap">化学反応式は「左右で原子の数をそろえる」練習をくり返すことが大切です。愛媛では毎年のように化学反応式を書かせる問題が出ています。</p>
+</template>
+<template id="tx-C2-02">
+<h2>1 物質どうしが結びつく化学変化</h2>
+<p>2種類以上の物質が結びついて別の物質ができる化学変化もあります（{{化合}}とよぶこともあります）。</p>
+<h3>鉄と硫黄の反応</h3>
+<p>鉄粉と硫黄の粉末の混合物の上部を加熱し、赤くなったら加熱をやめても、反応は{{続きます}}（反応で熱が出るため）。黒色の{{硫化鉄}}ができます。</p>
+<div class="formula">Fe ＋ S → FeS</div>
+<div class="scroll"><table>
+<thead><tr><th></th><th>加熱前（混合物）</th><th>加熱後（硫化鉄）</th></tr></thead>
+<tbody>
+<tr><td>磁石を近づける</td><td>{{引きつけられる}}（鉄がある）</td><td>{{引きつけられない}}</td></tr>
+<tr><td>うすい塩酸を加える</td><td>においのない気体（{{水素}}）</td><td>卵のくさったようなにおいの気体（{{硫化水素}}、有毒）</td></tr>
+</tbody></table></div>
+<p>同じように、銅と硫黄からは硫化銅（Cu ＋ S → CuS）ができます。</p>
+
+<h2>2 酸化と燃焼</h2>
+<p>物質が{{酸素}}と結びつく化学変化を{{酸化}}といい、できた物質を{{酸化物}}といいます。物質が熱や光を出しながら激しく酸化することを{{燃焼}}といいます。</p>
+<div class="scroll"><table>
+<thead><tr><th>物質</th><th>化学反応式</th><th>ようす</th></tr></thead>
+<tbody>
+<tr><td>銅</td><td>2Cu ＋ O<sub>2</sub> → 2CuO</td><td>赤色（赤茶色）→ {{黒色}}の酸化銅。おだやかな酸化</td></tr>
+<tr><td>マグネシウム</td><td>2Mg ＋ O<sub>2</sub> → 2MgO</td><td>{{強い光}}を出して燃え、{{白色}}の酸化マグネシウムになる</td></tr>
+<tr><td>炭素（木炭）</td><td>C ＋ O<sub>2</sub> → CO<sub>2</sub></td><td>燃えて二酸化炭素になる</td></tr>
+<tr><td>水素</td><td>2H<sub>2</sub> ＋ O<sub>2</sub> → 2H<sub>2</sub>O</td><td>燃えて水になる</td></tr>
+</tbody></table></div>
+<p>スチールウール（鉄）を燃やすと、結びついた酸素の分だけ質量が{{ふえ}}ます。できた酸化鉄は磁石につかず、塩酸に入れても気体は出ません。鉄がさびるのも、ゆっくりとした酸化です。</p>
+
+<h2>3 還元</h2>
+<p>酸化物から{{酸素}}をうばう化学変化を{{還元}}といいます。還元が起こるとき、酸素をうばった物質は酸化されるので、還元と酸化は{{同時}}に起こります。</p>
+<div class="formula">2CuO ＋ C → 2Cu ＋ CO<sub>2</sub></div>
+<p>酸化銅と炭素の粉末の混合物を加熱すると、酸化銅は還元されて{{赤色}}の銅になり、炭素は酸化されて{{二酸化炭素}}になります（石灰水が白くにごる）。銅はこすると金属光沢が出て、電気をよく通します。水素を使っても還元できます（CuO ＋ H<sub>2</sub> → Cu ＋ H<sub>2</sub>O）。</p>
+<div class="box warn"><p><b>実験の注意</b>：加熱をやめる前にガラス管を石灰水から出す（逆流を防ぐ）。加熱をやめたら{{ピンチコック}}でゴム管を閉じる（できた銅に空気が触れて、再び酸化されるのを防ぐ）。</p></div>
+
+<h2>4 質量保存の法則</h2>
+<p>化学変化の前後で、物質全体の質量は変わりません。これを{{質量保存の法則}}といいます。化学変化では原子の組み合わせが変わるだけで、原子の種類と数は変わらないからです。</p>
+<ul>
+<li>うすい塩酸と炭酸水素ナトリウムを{{密閉した容器}}で反応させると、反応の前後で全体の質量は変わらない。ふたを開けると、発生した{{二酸化炭素}}が空気中に出ていくので、質量は減る。</li>
+<li>うすい硫酸とうすい水酸化バリウム水溶液を混ぜると、白い沈殿（硫酸バリウム）ができるが、全体の質量は変わらない。</li>
+<li>金属を空気中で加熱すると質量がふえるのは、空気中の酸素が結びついたから（結びついた酸素の質量も合わせれば保存されている）。</li>
+</ul>
+
+<h2>5 反応する物質の質量の比</h2>
+<p>2種類の物質が結びつくとき、それぞれの質量の比はいつも{{一定}}です。</p>
+<div class="scroll"><table>
+<thead><tr><th>反応</th><th>金属：酸素</th><th>金属：酸化物</th></tr></thead>
+<tbody>
+<tr><td>銅 → 酸化銅</td><td>{{4：1}}</td><td>{{4：5}}</td></tr>
+<tr><td>マグネシウム → 酸化マグネシウム</td><td>{{3：2}}</td><td>{{3：5}}</td></tr>
+</tbody></table></div>
+<figure class="fg" style="max-width:480px"><svg viewBox="0 0 420 250" role="img" aria-label="金属の質量とできた酸化物の質量のグラフ。マグネシウムの方が傾きが大きい">
+<g class="grid"><line x1="135" y1="35" x2="135" y2="210"/><line x1="210" y1="35" x2="210" y2="210"/><line x1="285" y1="35" x2="285" y2="210"/><line x1="360" y1="35" x2="360" y2="210"/><line x1="60" y1="160" x2="360" y2="160"/><line x1="60" y1="110" x2="360" y2="110"/><line x1="60" y1="60" x2="360" y2="60"/></g>
+<line class="ln" x1="60" y1="210" x2="370" y2="210"/><line class="ln" x1="60" y1="210" x2="60" y2="30"/>
+<line class="ray" x1="60" y1="210" x2="360" y2="43.3"/><line x1="60" y1="210" x2="360" y2="85" stroke="var(--blue)" stroke-width="2.5"/>
+<g class="dot"><circle cx="285" cy="85" r="3.5"/><circle cx="360" cy="85" r="3.5"/></g>
+<text x="250" y="70" class="r" text-anchor="end">マグネシウム</text><text x="300" y="120" class="b">銅</text>
+<g text-anchor="middle"><text x="60" y="226" class="s">0</text><text x="135" y="226" class="s">0.5</text><text x="210" y="226" class="s">1.0</text><text x="285" y="226" class="s">1.5</text><text x="360" y="226" class="s">2.0</text></g>
+<g text-anchor="end"><text x="54" y="164" class="s">1.0</text><text x="54" y="114" class="s">2.0</text><text x="54" y="64" class="s">3.0</text></g>
+<text x="210" y="244" text-anchor="middle">金属の質量〔g〕</text><text x="16" y="120" text-anchor="middle" transform="rotate(-90 16 120)">酸化物の質量〔g〕</text>
+</svg><figcaption>銅2.0g → 酸化銅2.5g、マグネシウム1.5g → 酸化マグネシウム2.5g。どちらも原点を通る直線（比例）。</figcaption></figure>
+<div class="box warn"><p><b>計算のコツ</b></p>
+<p>・結びついた酸素の質量 ＝ 加熱後の質量 － 加熱前の金属の質量。</p>
+<p>・一部しか反応していないとき：ふえた質量（酸素）から、反応した金属の質量を比で求め、全体から引く。例：銅2.0gを加熱して2.3gになった → 酸素0.3g → 反応した銅 0.3×4＝1.2g → 反応していない銅は {{0.8}}g。</p>
+<p>・同じ質量の金属と結びつく酸素は、マグネシウムの方が銅より多い（1gあたり 2/3g と 1/4g で、{{8/3}}倍）。</p></div>
+
+<h2>6 気体が発生する反応と質量</h2>
+<p>石灰石（炭酸カルシウム）にうすい塩酸を加えると、二酸化炭素が発生して空気中に出ていくので、反応後の質量は減ります。減った質量＝発生した二酸化炭素の質量です。</p>
+<figure class="fg" style="max-width:480px"><svg viewBox="0 0 420 250" role="img" aria-label="一定量の塩酸に加えた炭酸カルシウムの質量と発生した二酸化炭素の質量。途中から一定になる">
+<g class="grid"><line x1="120" y1="40" x2="120" y2="210"/><line x1="180" y1="40" x2="180" y2="210"/><line x1="240" y1="40" x2="240" y2="210"/><line x1="300" y1="40" x2="300" y2="210"/><line x1="360" y1="40" x2="360" y2="210"/><line x1="60" y1="170" x2="360" y2="170"/><line x1="60" y1="130" x2="360" y2="130"/><line x1="60" y1="90" x2="360" y2="90"/><line x1="60" y1="50" x2="360" y2="50"/></g>
+<line class="ln" x1="60" y1="210" x2="370" y2="210"/><line class="ln" x1="60" y1="210" x2="60" y2="35"/>
+<polyline class="ray" points="60,210 210,122 360,122"/>
+<g class="dot"><circle cx="120" cy="174.8" r="3.5"/><circle cx="180" cy="139.6" r="3.5"/><circle cx="240" cy="122" r="3.5"/><circle cx="300" cy="122" r="3.5"/><circle cx="360" cy="122" r="3.5"/></g>
+<line class="dash" x1="210" y1="122" x2="210" y2="210"/>
+<g text-anchor="middle"><text x="60" y="226" class="s">0</text><text x="120" y="226" class="s">1.0</text><text x="180" y="226" class="s">2.0</text><text x="240" y="226" class="s">3.0</text><text x="300" y="226" class="s">4.0</text><text x="360" y="226" class="s">5.0</text><text x="206" y="207" text-anchor="end" class="s r">2.5</text></g>
+<g text-anchor="end"><text x="54" y="174" class="s">0.5</text><text x="54" y="134" class="s">1.0</text><text x="54" y="94" class="s">1.5</text><text x="54" y="54" class="s">2.0</text></g>
+<text x="230" y="246" text-anchor="middle">加えた炭酸カルシウムの質量〔g〕</text><text x="16" y="125" text-anchor="middle" transform="rotate(-90 16 125)">発生した二酸化炭素〔g〕</text>
+</svg><figcaption>例：炭酸カルシウム1.0gあたり二酸化炭素0.44gが発生し、2.5gで塩酸がすべて反応して1.10gで一定になった。2.5gより多く加えた分は溶け残る。</figcaption></figure>
+<p>この例では、塩酸を2倍にすると、5.0gまで反応できます。溶け残った炭酸カルシウムを溶かすのに必要な塩酸の量も、比で求められます。</p>
+
+<h3>他県の入試から（補足）</h3>
+<ul>
+<li>酸素との結びつきやすさ：{{マグネシウム ＞ 炭素 ＞ 銅}}。炭素が酸化銅を還元できるのは、炭素が銅より酸素と結びつきやすいから。水素も銅より酸素と結びつきやすい（CuO ＋ H<sub>2</sub> → Cu ＋ H<sub>2</sub>O）。</li>
+<li>マグネシウムは炭素より酸素と結びつきやすいので、二酸化炭素の中でも燃える（2Mg ＋ CO<sub>2</sub> → 2MgO ＋ C）。マグネシウムは酸化され、二酸化炭素は還元される。</li>
+<li>製鉄：鉄鉱石（酸化鉄）をコークス（炭素）とともに加熱し、一酸化炭素などで酸化鉄を還元して鉄を取り出す（Fe<sub>2</sub>O<sub>3</sub> ＋ 3CO → 2Fe ＋ 3CO<sub>2</sub>）。</li>
+<li>酸化銅と炭素の反応で、片方が余ったときに残る物質：酸化銅が余れば「銅と酸化銅」、炭素が余れば「銅と炭素」。</li>
+<li>鉄と硫黄は、質量の比が {{7：4}} で過不足なく反応して硫化鉄になる（鉄7gと硫黄4gで硫化鉄11g）。片方が多いとその分が余る。</li>
+</ul>
+
+<h2>7 過去の入試</h2>
+<ul class="past">
+<li><span class="tag">愛媛2024（二）2</span>うすい塩酸に石灰石を1.0gずつ加えて質量をはかる。2回目に発生した気体（0.4g）、合計の質量の表を完成させてグラフをかく、残った石灰石を溶かすのに必要な塩酸の体積。</li>
+<li><span class="tag">愛媛2022（二）2</span>マグネシウムと銅の酸化（銅：酸素＝4：1）。グラフから金属を見分け、酸素1.0gと反応するマグネシウムの質量や、同じ質量の金属と反応する酸素の比（8/3倍）を求める問題。化学反応式。</li>
+<li><span class="tag">愛媛2021（二）2</span>酸化銅と炭素の還元。赤色の物質が銅であることの確認（電気をよく通す）、石灰水、化学反応式、発生した二酸化炭素と残った酸化銅の質量の計算。</li>
+<li><span class="tag">愛媛2018（二）2</span>うすい塩酸と炭酸カルシウムの質量の表から、塩酸と反応できる最大量、溶け残りを溶かすのに必要な塩酸の量、貝殻にふくまれる炭酸カルシウムの質量を求める問題。</li>
+<li><span class="tag">愛媛2017（二）1</span>銅粉の加熱（0.40g→0.50g）。化学反応式、銅と結びついた酸素の質量のグラフ、酸化物1.60gのもとの銅の質量、マグネシウムと結びつく酸素との比。</li>
+<li><span class="tag">愛媛2014（二）2</span>銅粉の加熱回数と質量。質量が一定になる理由、一部が反応したときの残った銅の質量。</li>
+</ul>
+<p class="cap">愛媛の大問（二）では、この単元の計算がほぼ毎年出ています。「比」と「一部だけ反応」「気体が出ていく」の3パターンを練習しましょう。</p>
+</template>
+<template id="tx-C2-03">
+<h2>1 発熱反応と吸熱反応</h2>
+<p>化学変化では、熱の出入りがあります。熱を{{発生}}してまわりの温度が上がる化学変化を{{発熱反応}}、熱を{{吸収}}してまわりの温度が下がる化学変化を{{吸熱反応}}といいます。</p>
+<figure class="fg" style="max-width:480px"><svg viewBox="0 0 420 240" role="img" aria-label="発熱反応では温度が上がり、吸熱反応では温度が下がるグラフ">
+<line class="ln" x1="60" y1="210" x2="390" y2="210"/><line class="ln" x1="60" y1="210" x2="60" y2="25"/>
+<line class="dash" x1="60" y1="120" x2="390" y2="120"/><text x="54" y="124" text-anchor="end" class="s">室温</text>
+<polyline class="ray" points="60,120 100,120 120,90 150,62 190,48 240,46 300,55 380,70"/>
+<polyline points="60,120 100,120 120,150 150,172 190,182 240,183 300,176 380,165" stroke="var(--blue)" stroke-width="2.5" fill="none"/>
+<line class="thin" x1="100" y1="196" x2="100" y2="128"/><text x="100" y="226" text-anchor="middle" class="s">混ぜる</text>
+<text x="250" y="38" class="r">発熱反応（温度が上がる）</text><text x="230" y="200" class="b">吸熱反応（温度が下がる）</text>
+<text x="300" y="232" text-anchor="middle">時間</text><text x="16" y="70" text-anchor="middle" transform="rotate(-90 16 70)">温度</text>
+</svg><figcaption>反応が終わると、まわりとの熱のやりとりで、温度はしだいに室温にもどっていく（グラフは説明用の模式図）。</figcaption></figure>
+
+<h2>2 発熱反応の例</h2>
+<div class="scroll"><table>
+<thead><tr><th>反応</th><th>説明・利用</th></tr></thead>
+<tbody>
+<tr><td>鉄粉の酸化</td><td>鉄粉と活性炭に食塩水を少し加えると、鉄が空気中の{{酸素}}と結びついて温度が上がる。{{化学かいろ}}に利用。</td></tr>
+<tr><td>燃焼</td><td>ガス・木炭・ろうなどの燃焼。熱と光を出す（P3-04 化学エネルギー → 熱エネルギー）。</td></tr>
+<tr><td>鉄と硫黄の反応</td><td>加熱をやめても、反応で出る熱で反応が続く（C2-02）。</td></tr>
+<tr><td>酸化カルシウムと水</td><td>水を加えると発熱する。加熱式の弁当などに利用。</td></tr>
+<tr><td>中和</td><td>酸とアルカリの水溶液を混ぜると温度が上がる（C3-03）。</td></tr>
+</tbody></table></div>
+<div class="box warn"><p>化学かいろの袋は、使う直前に開けます。袋（外袋）は空気を通さないので、開ける前は{{酸素}}が入らず反応が進みません。</p></div>
+
+<h2>3 吸熱反応の例</h2>
+<div class="scroll"><table>
+<thead><tr><th>反応</th><th>説明・利用</th></tr></thead>
+<tbody>
+<tr><td>炭酸水素ナトリウムとクエン酸</td><td>水を加えて混ぜると、{{二酸化炭素}}が発生し、温度が下がる。</td></tr>
+<tr><td>塩化アンモニウムと水酸化バリウム</td><td>混ぜると{{アンモニア}}が発生し、温度が下がる（ぬれたろ紙をかぶせてアンモニアを吸収させる）。</td></tr>
+</tbody></table></div>
+<p>ほかに、物質を水に溶かしたときに温度が下がるものもあります（硝酸アンモニウムを使った冷却パックなど）。これは化学変化ではなく「溶解」で、教科書によって扱いが異なります。</p>
+
+<h2>4 化学変化とエネルギー</h2>
+<p>物質は{{化学エネルギー}}をもっています。発熱反応では、物質がもつ化学エネルギーの一部が{{熱エネルギー}}として外に出ていきます。吸熱反応では、まわりから熱エネルギーを取り入れて、化学エネルギーの大きい物質ができます。</p>
+
+<h2>5 過去の入試</h2>
+<p class="cap">このアプリで確認した愛媛の化学の大問（二）（2014・2016〜2024）には、発熱反応・吸熱反応が中心の問題はありませんでした。ただし、鉄と硫黄の反応や中和・燃焼など、ほかの単元の実験の中で「熱が出る」ことが問われることがあります。化学かいろ（鉄の酸化）と、炭酸水素ナトリウム＋クエン酸（吸熱）を代表例として覚えておきましょう。</p>
+</template>
+<template id="tx-C3-01">
+<h2>1 電解質と非電解質</h2>
+<p>水に溶かしたとき、水溶液に電流が流れる物質を{{電解質}}、流れない物質を{{非電解質}}といいます。</p>
+<div class="scroll"><table>
+<thead><tr><th>電解質（電流が流れる）</th><th>非電解質（電流が流れない）</th></tr></thead>
+<tbody>
+<tr><td>塩化ナトリウム（食塩）、塩化銅、塩化水素（塩酸）、水酸化ナトリウム、硫酸 など</td><td>{{砂糖}}、{{エタノール}}、ブドウ糖 など</td></tr>
+</tbody></table></div>
+<p>精製水（蒸留水）にはほとんど電流が流れません。1回はかるごとに電極を精製水で洗うのは、前の水溶液が混ざらないようにするためです。</p>
+
+<h2>2 原子の構造</h2>
+<figure class="fg" style="max-width:400px"><svg viewBox="0 0 330 220" role="img" aria-label="ヘリウム原子の構造。中心の原子核に陽子2個と中性子2個、まわりに電子2個">
+<circle cx="150" cy="110" r="85" fill="none" stroke="var(--sub)" stroke-width="1.2" stroke-dasharray="4 4"/>
+<circle cx="150" cy="110" r="22" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<g stroke="var(--ink)" stroke-width="1"><circle cx="142" cy="103" r="8" fill="color-mix(in srgb,var(--red) 40%,var(--bg))"/><circle cx="158" cy="117" r="8" fill="color-mix(in srgb,var(--red) 40%,var(--bg))"/><circle cx="158" cy="103" r="8" fill="var(--bg)"/><circle cx="142" cy="117" r="8" fill="var(--bg)"/></g>
+<g text-anchor="middle" font-size="10"><text x="142" y="107">＋</text><text x="158" y="121">＋</text></g>
+<g fill="color-mix(in srgb,var(--blue) 40%,var(--bg))" stroke="var(--blue)"><circle cx="150" cy="25" r="7"/><circle cx="150" cy="195" r="7"/></g>
+<g text-anchor="middle" font-size="10"><text x="150" y="29">－</text><text x="150" y="199">－</text></g>
+<text x="190" y="80" class="s">原子核</text><text x="168" y="22" class="b">電子（－）</text><text x="200" y="150" class="r">陽子（＋）</text><text x="200" y="166" class="s">中性子（電気をもたない）</text>
+</svg><figcaption>ヘリウム原子の模式図。陽子の数と電子の数は等しいので、原子全体では電気を帯びていない。</figcaption></figure>
+<ul>
+<li>原子の中心には＋の電気をもつ{{原子核}}があり、そのまわりに－の電気をもつ{{電子}}がある。</li>
+<li>原子核は、＋の電気をもつ{{陽子}}と、電気をもたない{{中性子}}からできている。</li>
+<li>陽子1個と電子1個の電気の量は同じ大きさなので、原子全体は電気的に{{中性}}。</li>
+<li>同じ元素で中性子の数が異なる原子を{{同位体}}という。</li>
+</ul>
+
+<h2>3 イオン</h2>
+<p>原子が電子を失ったり受け取ったりして、電気を帯びたものを{{イオン}}といいます。</p>
+<ul>
+<li>電子を{{失って}}＋の電気を帯びたもの → {{陽イオン}}</li>
+<li>電子を{{受け取って}}－の電気を帯びたもの → {{陰イオン}}</li>
+</ul>
+<div class="scroll"><table>
+<thead><tr><th colspan="2">陽イオン</th><th colspan="2">陰イオン</th></tr></thead>
+<tbody>
+<tr><td>水素イオン</td><td>H<sup>＋</sup></td><td>塩化物イオン</td><td>Cl<sup>－</sup></td></tr>
+<tr><td>ナトリウムイオン</td><td>Na<sup>＋</sup></td><td>水酸化物イオン</td><td>OH<sup>－</sup></td></tr>
+<tr><td>銅イオン</td><td>Cu<sup>2＋</sup></td><td>硫酸イオン</td><td>SO<sub>4</sub><sup>2－</sup></td></tr>
+<tr><td>亜鉛イオン</td><td>Zn<sup>2＋</sup></td><td>硝酸イオン</td><td>NO<sub>3</sub><sup>－</sup></td></tr>
+<tr><td>マグネシウムイオン</td><td>Mg<sup>2＋</sup></td><td>炭酸イオン</td><td>CO<sub>3</sub><sup>2－</sup></td></tr>
+<tr><td>アンモニウムイオン</td><td>NH<sub>4</sub><sup>＋</sup></td><td></td><td></td></tr>
+</tbody></table></div>
+<p>Cu<sup>2＋</sup> は、銅原子が電子を{{2}}個失ってできたイオンです。</p>
+
+<h2>4 電離</h2>
+<p>電解質が水に溶けて陽イオンと陰イオンに分かれることを{{電離}}といいます。電解質の水溶液に電流が流れるのは、水溶液中にイオンがあるからです。非電解質は水に溶けても電離しません。</p>
+<div class="scroll"><table>
+<thead><tr><th>物質</th><th>電離のようす（電離式）</th></tr></thead>
+<tbody>
+<tr><td>塩化ナトリウム</td><td>NaCl → Na<sup>＋</sup> ＋ Cl<sup>－</sup></td></tr>
+<tr><td>塩化水素</td><td>HCl → H<sup>＋</sup> ＋ Cl<sup>－</sup></td></tr>
+<tr><td>塩化銅</td><td>CuCl<sub>2</sub> → Cu<sup>2＋</sup> ＋ {{2}}Cl<sup>－</sup></td></tr>
+<tr><td>水酸化ナトリウム</td><td>NaOH → Na<sup>＋</sup> ＋ OH<sup>－</sup></td></tr>
+<tr><td>硫酸</td><td>H<sub>2</sub>SO<sub>4</sub> → 2H<sup>＋</sup> ＋ SO<sub>4</sub><sup>2－</sup></td></tr>
+</tbody></table></div>
+<p>電離式でも、左右で原子の数と、＋と－の電気の量がつり合います（塩化銅では Cu<sup>2＋</sup> 1個に対して Cl<sup>－</sup> 2個）。</p>
+
+<h2>5 電気分解とイオン</h2>
+<h3>塩化銅水溶液の電気分解</h3>
+<figure class="fg" style="max-width:460px"><svg viewBox="0 0 420 260" role="img" aria-label="塩化銅水溶液の電気分解。陰極に銅が付着し、陽極から塩素が発生する">
+<path class="ln" d="M80,90 L80,240 L340,240 L340,90"/><rect x="82" y="110" width="256" height="128" fill="color-mix(in srgb,var(--blue) 22%,var(--bg))"/>
+<rect x="135" y="60" width="14" height="150" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/><rect x="271" y="60" width="14" height="150" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<rect x="133" y="160" width="18" height="50" fill="color-mix(in srgb,var(--red) 45%,var(--bg))"/>
+<polyline class="ln" points="142,60 142,25 190,25"/><polyline class="ln" points="278,60 278,25 230,25"/>
+<line x1="206" y1="11" x2="206" y2="39" stroke="var(--ink)" stroke-width="2"/><line x1="190" y1="18" x2="190" y2="32" stroke="var(--ink)" stroke-width="5"/>
+<text x="183" y="16" class="s" text-anchor="end">－</text><text x="214" y="12" class="s">＋</text>
+<g fill="var(--bg)" stroke="var(--sub)"><circle cx="295" cy="150" r="3"/><circle cx="292" cy="132" r="3.5"/><circle cx="297" cy="116" r="3"/></g>
+<g font-size="12" font-weight="700"><text x="185" y="150" class="b">Cu²⁺</text><text x="210" y="195" class="b">Cu²⁺</text><text x="230" y="140">Cl⁻</text><text x="245" y="175">Cl⁻</text><text x="175" y="215">Cl⁻</text><text x="225" y="222">Cl⁻</text></g>
+<line x1="182" y1="160" x2="160" y2="170" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#ab)"/><line x1="250" y1="145" x2="265" y2="135" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ak)"/>
+<text x="100" y="255" class="s">陰極（－）：銅が付着</text><text x="250" y="255" class="s">陽極（＋）：塩素が発生</text>
+</svg><figcaption>陽イオンの Cu<sup>2＋</sup> は陰極に引かれて電子を受け取り銅になる。陰イオンの Cl<sup>－</sup> は陽極に引かれて電子を渡し、塩素になる。</figcaption></figure>
+<div class="formula">CuCl<sub>2</sub> → Cu ＋ Cl<sub>2</sub></div>
+<ul>
+<li>{{陰極}}には赤色の{{銅}}が付着する（こすると金属光沢）。</li>
+<li>{{陽極}}からは{{塩素}}が発生する（刺激臭、赤インクの色が消える＝漂白作用）。</li>
+<li>銅イオンが減るので、水溶液の{{青色}}はしだいにうすくなる。</li>
+<li>電源の向きを逆にすると、銅が付着する電極も逆になる（つねに{{陰極}}に付着）。</li>
+</ul>
+<h3>塩酸の電気分解</h3>
+<p>うすい塩酸を電気分解すると、陰極から{{水素}}、陽極から{{塩素}}が発生します（2HCl → H<sub>2</sub> ＋ Cl<sub>2</sub>）。発生する量は同じですが、塩素は水に溶けやすいので、集まる量は水素より少なくなります。水素はマッチの火を近づけると音を立てて燃えることで確かめます。</p>
+
+<h3>他県の入試から（補足）</h3>
+<ul>
+<li>水酸化ナトリウム水溶液の電気分解では、実際に分解されるのは{{水}}で、陰極から水素、陽極から酸素が出る。ナトリウムイオンは変化しないので、その数は変わらない（水が減るので濃度は少し上がる）。</li>
+<li>塩酸の電気分解では、陰極から{{水素}}、陽極から{{塩素}}が出る。塩素は水に溶けやすく、漂白作用がある。</li>
+</ul>
+
+<h2>6 過去の入試</h2>
+<ul class="past">
+<li><span class="tag">愛媛2023（二）1</span>塩化銅水溶液の電気分解。電離の式、陽極付近から発生する刺激臭の気体（塩素）、電源とのつなぎ方を逆にしたときに銅が付着する電極（陰極）。うすい塩酸の電気分解で、もう一方の極から発生する気体の確かめ方（火のついたマッチ）。</li>
+<li><span class="tag">愛媛2020（二）1</span>水酸化ナトリウム水溶液をしみこませた糸とリトマス紙に電圧を加える実験。「電離」の用語、アルカリ性を示すものは陽極側に移動する陰イオン（水酸化物イオン）。酸性の水溶液にかえたときに色が変わるリトマス紙（C3-03）。</li>
+<li><span class="tag">東京2024 大問5</span>蒸留水・食塩水・砂糖水に電圧を加え、電流が流れるかを調べる。溶けて電離するかどうかの組み合わせを選ぶ問題。</li>
+<li><span class="tag">東京2023 大問5</span>塩化銅水溶液の電気分解（陰極に赤い銅、陽極付近から刺激臭の気体）。塩化銅が電離したようすを表すモデル（陽イオン1個に対して陰イオン2個）を選ぶ問題。水酸化ナトリウム水溶液の電気分解。</li>
+</ul>
+<p class="cap">「陽イオンは陰極へ、陰イオンは陽極へ」。電気分解で何がどこにできるかは、このルールから考えられます。</p>
+</template>
+<template id="tx-C3-02">
+<h2>1 金属のイオンへのなりやすさ</h2>
+<p>金属の種類によって、陽イオンへのなりやすさにちがいがあります。金属板を、別の金属のイオンをふくむ水溶液に入れると、イオンになりやすい方の金属が溶け出し、なりにくい方の金属が{{付着}}します。</p>
+<div class="scroll"><table>
+<thead><tr><th>水溶液＼金属板</th><th>マグネシウム</th><th>亜鉛</th><th>銅</th></tr></thead>
+<tbody>
+<tr><td>硫酸マグネシウム水溶液</td><td>―</td><td>変化なし</td><td>変化なし</td></tr>
+<tr><td>硫酸亜鉛水溶液</td><td>亜鉛が付着</td><td>―</td><td>変化なし</td></tr>
+<tr><td>硫酸銅水溶液</td><td>銅が付着</td><td>{{銅}}が付着</td><td>―</td></tr>
+</tbody></table></div>
+<p>この結果から、イオンへのなりやすさは {{マグネシウム ＞ 亜鉛 ＞ 銅}} の順です。</p>
+<div class="box warn"><p><b>硫酸銅水溶液に亜鉛板を入れると</b>：亜鉛原子が電子を失って亜鉛イオンになり（Zn → Zn<sup>2＋</sup> ＋ 2e<sup>－</sup>）、水溶液中の銅イオンがその電子を受け取って銅になる（Cu<sup>2＋</sup> ＋ 2e<sup>－</sup> → Cu）。亜鉛板の表面に{{赤色}}の銅が付着し、銅イオンが減るので水溶液の{{青色}}がうすくなる。</p>
+<p>（e<sup>－</sup> は電子1個を表す。）</p></div>
+
+<h2>2 電池（化学電池）</h2>
+<p>物質がもつ{{化学エネルギー}}を、化学変化によって{{電気エネルギー}}に変えて取り出す装置を{{電池}}（化学電池）といいます。電解質の水溶液に2種類の金属を入れて導線でつなぐと、電池ができます。</p>
+<ul>
+<li>イオンになりやすい方の金属が{{－極}}になる。</li>
+<li>電解質ではない砂糖水やエタノールの水溶液、同じ種類の金属2枚では、電池はできない。</li>
+</ul>
+
+<h2>3 ダニエル電池</h2>
+<figure class="fg" style="max-width:480px"><svg viewBox="0 0 440 280" role="img" aria-label="ダニエル電池。亜鉛板が－極、銅板が＋極。電子は亜鉛板から導線を通って銅板へ移動する">
+<path class="ln" d="M60,110 L60,260 L380,260 L380,110"/>
+<rect x="62" y="130" width="158" height="128" fill="color-mix(in srgb,var(--sub) 12%,var(--bg))"/><rect x="220" y="130" width="158" height="128" fill="color-mix(in srgb,var(--blue) 25%,var(--bg))"/>
+<line x1="220" y1="115" x2="220" y2="258" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 3"/>
+<rect x="110" y="70" width="16" height="160" fill="color-mix(in srgb,var(--sub) 35%,var(--bg))" stroke="var(--ink)" stroke-width="1.5"/><rect x="314" y="70" width="16" height="160" fill="color-mix(in srgb,var(--red) 35%,var(--bg))" stroke="var(--ink)" stroke-width="1.5"/>
+<polyline class="ln" points="118,70 118,35 200,35"/><polyline class="ln" points="322,70 322,35 240,35"/><circle cx="220" cy="35" r="18" class="body"/><text x="220" y="40" text-anchor="middle" font-weight="700">M</text>
+<line x1="135" y1="20" x2="190" y2="20" stroke="var(--blue)" stroke-width="2" marker-end="url(#ab)"/><text x="160" y="14" text-anchor="middle" class="b">電子</text>
+<line x1="305" y1="20" x2="250" y2="20" class="ray" marker-end="url(#ar)"/><text x="278" y="14" text-anchor="middle" class="r">電流</text>
+<g font-size="12" font-weight="700"><text x="150" y="170">Zn²⁺</text><text x="80" y="210">SO₄²⁻</text><text x="260" y="170" class="b">Cu²⁺</text><text x="340" y="215">SO₄²⁻</text></g>
+<line x1="132" y1="190" x2="160" y2="182" stroke="var(--sub)" stroke-width="1.5" marker-end="url(#ak)"/><line x1="268" y1="182" x2="306" y2="196" stroke="var(--blue)" stroke-width="1.5" marker-end="url(#ab)"/>
+<text x="118" y="62" text-anchor="middle">－極</text><text x="322" y="62" text-anchor="middle">＋極</text>
+<text x="118" y="276" text-anchor="middle" class="s">亜鉛板・硫酸亜鉛水溶液</text><text x="322" y="276" text-anchor="middle" class="s">銅板・硫酸銅水溶液</text><text x="220" y="108" text-anchor="middle" class="s">セロハン</text>
+</svg><figcaption>M はモーター。亜鉛が溶けて亜鉛イオンになり、そのとき出た電子が導線を通って銅板へ移動し、銅イオンが電子を受け取って銅になる。</figcaption></figure>
+<div class="scroll"><table>
+<thead><tr><th></th><th>－極（亜鉛板）</th><th>＋極（銅板）</th></tr></thead>
+<tbody>
+<tr><td>起こる変化</td><td>Zn → Zn<sup>2＋</sup> ＋ 2e<sup>－</sup><br>亜鉛が溶けて{{亜鉛イオン}}になる</td><td>Cu<sup>2＋</sup> ＋ 2e<sup>－</sup> → Cu<br>銅イオンが電子を受け取って{{銅}}になる</td></tr>
+<tr><td>長時間使うと</td><td>亜鉛板がうすく（軽く）なる</td><td>銅板に銅が付着する。硫酸銅水溶液の青色がうすくなる</td></tr>
+</tbody></table></div>
+<ul>
+<li>電子は導線の中を{{亜鉛板から銅板}}へ移動する。電流の向きはその逆で、銅板（＋極）から亜鉛板（－極）へ流れる。</li>
+<li>{{セロハン}}（または素焼きの容器）は、2つの水溶液がすぐに混ざらないようにしながら、イオンを少しずつ通す。もし2つの水溶液が混ざると、亜鉛板に直接銅が付着してしまい、電流が長く取り出せなくなる。</li>
+<li>水溶液中の＋と－のバランスを保つため、Zn<sup>2＋</sup> は銅板側へ、SO<sub>4</sub><sup>2－</sup> は亜鉛板側へ、セロハンを通って移動する。</li>
+</ul>
+<div class="box warn"><p><b>金属を変えると</b>：イオンへのなりやすさの差が大きい組み合わせほど、電圧が大きくなる傾向があります。亜鉛とマグネシウムの組み合わせでは、マグネシウムの方がイオンになりやすいので{{マグネシウム}}が－極、亜鉛が＋極になり、モーターの回る向きが逆になります。</p></div>
+<p>（参考）亜鉛板と銅板をうすい塩酸に入れた電池（ボルタ電池）では、亜鉛が溶け、銅板の表面から水素が発生します。</p>
+
+<h2>4 いろいろな電池</h2>
+<div class="scroll"><table>
+<thead><tr><th>種類</th><th>特徴</th><th>例</th></tr></thead>
+<tbody>
+<tr><td>{{一次電池}}</td><td>使うと電圧が下がり、もとにもどせない</td><td>マンガン乾電池、アルカリマンガン乾電池</td></tr>
+<tr><td>{{二次電池}}</td><td>外部から電流を流すと（{{充電}}すると）くり返し使える</td><td>リチウムイオン電池、鉛蓄電池、ニッケル水素電池</td></tr>
+<tr><td>{{燃料電池}}</td><td>水素と酸素が反応して水ができる化学変化を利用する</td><td>燃料電池自動車、家庭用燃料電池</td></tr>
+</tbody></table></div>
+<div class="formula">燃料電池：2H<sub>2</sub> ＋ O<sub>2</sub> → 2H<sub>2</sub>O</div>
+<p>燃料電池は、水の電気分解と逆の化学変化で電気エネルギーを取り出します。反応で出るのは{{水}}だけなので、使うときに二酸化炭素などを出さない点が、環境への影響が少ないとされる理由です。</p>
+
+<h3>他県の入試から（補足）</h3>
+<ul>
+<li>鉄は亜鉛と銅の間：イオンへのなりやすさは マグネシウム ＞ 亜鉛 ＞ {{鉄}} ＞ 銅。</li>
+<li>亜鉛板と銅板をうすい塩酸に入れても電池になる。亜鉛が溶けて亜鉛イオンになり、銅板の表面では水溶液中の水素イオンが電子を受け取って{{水素}}が発生する。</li>
+<li>電池の電圧は、2種類の金属のイオンへのなりやすさの差が大きいほど大きくなる（マグネシウムと銅の組み合わせは、亜鉛と銅より電圧が大きい）。</li>
+<li>セロハンをガラス板などに変えると、イオンが通れないので電流は流れ続けない。</li>
+</ul>
+
+<h2>5 過去の入試</h2>
+<ul class="past">
+<li><span class="tag">愛媛2022（二）1</span>マグネシウム・亜鉛・銅の板と3種類の水溶液の組み合わせの結果から、イオンへのなりやすさの順を答える問題。マグネシウム板に亜鉛が付着する反応の説明。ダニエル電池のモデル図で、－極（亜鉛板）と電流の向き、セロハンを通るイオンの移動。銅板側をマグネシウムにかえたときに付着する金属とモーターの回る向き。</li>
+<li><span class="tag">京都2023</span>金属のイオンへのなりやすさを調べる問題。</li>
+<li><span class="tag">大阪2024</span>電池とイオンの問題。</li>
+</ul>
+<p class="cap">ダニエル電池は「イオンになりやすい亜鉛が－極」「電子は－極から＋極へ」「セロハンの役割」の3点が問われます。</p>
+</template>
+<template id="tx-C3-03">
+<h2>1 酸性・中性・アルカリ性</h2>
+<p>水溶液は、指示薬の色の変化などによって、{{酸性}}・{{中性}}・{{アルカリ性}}に分けられます。</p>
+<div class="scroll"><table>
+<thead><tr><th>調べ方</th><th>酸性</th><th>中性</th><th>アルカリ性</th></tr></thead>
+<tbody>
+<tr><td>リトマス紙</td><td>{{青色}}→赤色</td><td>変化なし</td><td>{{赤色}}→青色</td></tr>
+<tr><td>BTB溶液</td><td>{{黄色}}</td><td>{{緑色}}</td><td>{{青色}}</td></tr>
+<tr><td>フェノールフタレイン溶液</td><td>無色</td><td>無色</td><td>{{赤色}}</td></tr>
+<tr><td>マグネシウムリボン</td><td>{{水素}}が発生</td><td>変化なし</td><td>変化なし</td></tr>
+<tr><td>pH</td><td>7より{{小さい}}</td><td>{{7}}</td><td>7より{{大きい}}</td></tr>
+</tbody></table></div>
+<p>{{pH}}は酸性・アルカリ性の強さを表す数値で、7から離れるほど性質が強くなります。pH試験紙やpHメーターで調べます。</p>
+<ul>
+<li>酸性の例：塩酸、硫酸、酢酸（食酢）、炭酸水、レモン汁</li>
+<li>中性の例：食塩水、砂糖水、精製水</li>
+<li>アルカリ性の例：水酸化ナトリウム水溶液、石灰水（水酸化カルシウム水溶液）、アンモニア水、セッケン水</li>
+</ul>
+
+<h2>2 酸・アルカリとイオン</h2>
+<p>水溶液中で電離して{{水素イオン}}（H<sup>＋</sup>）を生じる化合物を{{酸}}、{{水酸化物イオン}}（OH<sup>－</sup>）を生じる化合物を{{アルカリ}}といいます。酸性を示すもとは H<sup>＋</sup>、アルカリ性を示すもとは OH<sup>－</sup> です。</p>
+<div class="scroll"><table>
+<thead><tr><th>酸</th><th>アルカリ</th></tr></thead>
+<tbody>
+<tr><td>HCl → H<sup>＋</sup> ＋ Cl<sup>－</sup><br>H<sub>2</sub>SO<sub>4</sub> → 2H<sup>＋</sup> ＋ SO<sub>4</sub><sup>2－</sup></td><td>NaOH → Na<sup>＋</sup> ＋ OH<sup>－</sup><br>Ba(OH)<sub>2</sub> → Ba<sup>2＋</sup> ＋ 2OH<sup>－</sup></td></tr>
+</tbody></table></div>
+<h3>イオンの移動を調べる実験</h3>
+<figure class="fg"><svg viewBox="0 0 500 170" role="img" aria-label="食塩水でしめらせたろ紙にリトマス紙を置き、塩酸をしみこませた糸を置いて電圧を加えると、陰極側の青色リトマス紙が赤くなる">
+<rect x="40" y="50" width="420" height="80" rx="6" fill="color-mix(in srgb,var(--sky) 60%,var(--bg))" stroke="var(--ink)" stroke-width="1.5"/>
+<rect x="20" y="70" width="20" height="40" fill="var(--panel)" stroke="var(--ink)"/><rect x="460" y="70" width="20" height="40" fill="var(--panel)" stroke="var(--ink)"/>
+<rect x="110" y="70" width="60" height="40" fill="color-mix(in srgb,var(--red) 45%,var(--bg))" stroke="var(--ink)"/><rect x="330" y="70" width="60" height="40" fill="color-mix(in srgb,var(--blue) 40%,var(--bg))" stroke="var(--ink)"/>
+<line x1="250" y1="60" x2="250" y2="120" stroke="var(--red)" stroke-width="4"/>
+<line x1="236" y1="140" x2="180" y2="140" class="ray" marker-end="url(#ar)"/><text x="208" y="160" text-anchor="middle" class="r">H⁺ が陰極へ</text>
+<text x="30" y="40" text-anchor="middle">陰極（－）</text><text x="470" y="40" text-anchor="middle">陽極（＋）</text>
+<text x="140" y="94" text-anchor="middle" class="s">青→赤</text><text x="360" y="94" text-anchor="middle" class="s">青のまま</text>
+<text x="250" y="40" text-anchor="middle" class="s">塩酸をしみこませた糸</text>
+</svg><figcaption>中性の水溶液（食塩水など）でしめらせたろ紙に青色リトマス紙を置き、中央に塩酸をつけた糸を置いて電圧を加えると、<b>陰極側</b>の青色リトマス紙が赤くなる。酸性を示すもとは陽イオンの H<sup>＋</sup>。水酸化ナトリウム水溶液を使うと、<b>陽極側</b>の赤色リトマス紙が青くなる（陰イオンの OH<sup>－</sup>）。</figcaption></figure>
+
+<h2>3 中和と塩</h2>
+<p>酸の水溶液とアルカリの水溶液を混ぜると、たがいの性質を打ち消し合います。この化学変化を{{中和}}といいます。中和では、H<sup>＋</sup> と OH<sup>－</sup> が結びついて{{水}}ができ、同時に酸の陰イオンとアルカリの陽イオンが結びついた{{塩}}ができます。中和は発熱反応です（C2-03）。</p>
+<div class="formula">H<sup>＋</sup> ＋ OH<sup>－</sup> → H<sub>2</sub>O</div>
+<div class="scroll"><table>
+<thead><tr><th>組み合わせ</th><th>化学反応式</th><th>塩</th></tr></thead>
+<tbody>
+<tr><td>塩酸＋水酸化ナトリウム水溶液</td><td>HCl ＋ NaOH → NaCl ＋ H<sub>2</sub>O</td><td>{{塩化ナトリウム}}（水に溶ける。水を蒸発させると白い結晶）</td></tr>
+<tr><td>硫酸＋水酸化バリウム水溶液</td><td>H<sub>2</sub>SO<sub>4</sub> ＋ Ba(OH)<sub>2</sub> → BaSO<sub>4</sub> ＋ 2H<sub>2</sub>O</td><td>{{硫酸バリウム}}（水に溶けにくく、白い{{沈殿}}になる）</td></tr>
+</tbody></table></div>
+<div class="box warn"><p><b>硫酸と水酸化バリウム</b>：硫酸バリウムは水に溶けにくいので、中和が進むと水溶液中のイオンが減り、電流が流れにくくなる。ちょうど中和したとき、電流はほとんど流れない。</p></div>
+
+<h2>4 中和とイオンの数の変化</h2>
+<p>うすい塩酸にうすい水酸化ナトリウム水溶液を少しずつ加えていくときのイオンの数の変化です。</p>
+<figure class="fg" style="max-width:480px"><svg viewBox="0 0 420 250" role="img" aria-label="塩酸に水酸化ナトリウム水溶液を加えたときのイオンの数の変化">
+<line class="ln" x1="60" y1="210" x2="380" y2="210"/><line class="ln" x1="60" y1="210" x2="60" y2="20"/>
+<line class="dash" x1="210" y1="20" x2="210" y2="210"/><text x="210" y="226" text-anchor="middle" class="s">ちょうど中和</text>
+<line x1="60" y1="122" x2="360" y2="122" stroke="var(--ink)" stroke-width="2.5"/>
+<line class="ray" x1="60" y1="118" x2="210" y2="208"/>
+<line x1="60" y1="208" x2="360" y2="30" stroke="var(--blue)" stroke-width="2.5"/>
+<polyline points="60,206 210,206 360,120" stroke="var(--blue)" stroke-width="2.5" stroke-dasharray="7 4" fill="none"/>
+<text x="366" y="126">Cl⁻</text><text x="100" y="110" class="r">H⁺</text><text x="366" y="34" class="b">Na⁺</text><text x="300" y="178" class="b">OH⁻</text>
+<text x="220" y="244" text-anchor="middle">加えた水酸化ナトリウム水溶液の体積</text><text x="20" y="115" text-anchor="middle" transform="rotate(-90 20 115)">イオンの数</text>
+</svg><figcaption>H<sup>＋</sup> は OH<sup>－</sup> と結びついて水になるので減り、中和した点で0になる。Cl<sup>－</sup> は変わらない。Na<sup>＋</sup> は加えた分だけふえ続ける。OH<sup>－</sup> は中和した点を過ぎてからふえる。</figcaption></figure>
+<ul>
+<li>水溶液中のイオンの総数は、ちょうど中和するまでは{{変わらない}}（H<sup>＋</sup> が減った分だけ Na<sup>＋</sup> がふえる）。中和したあとは{{ふえる}}。</li>
+<li>中和でできる水分子の数は、ちょうど中和するまでふえ続け、そのあとは変わらない。</li>
+<li>BTB溶液を加えておくと、黄色 → {{緑色}}（中性）→ 青色と変化する。</li>
+</ul>
+<div class="box warn"><p><b>体積の比で考える</b>：うすい塩酸10cm³とうすい水酸化ナトリウム水溶液8cm³でちょうど中性になるとき、塩酸15cm³を中性にするには、水酸化ナトリウム水溶液は 15×8/10＝{{12}}cm³ 必要。</p></div>
+
+<h3>他県の入試から（補足）</h3>
+<ul>
+<li>水酸化カリウム KOH もアルカリ（KOH → K<sup>＋</sup> ＋ OH<sup>－</sup>）。塩酸との中和：KOH ＋ HCl → KCl ＋ H<sub>2</sub>O。</li>
+<li>塩酸と水酸化ナトリウム水溶液がちょうど中和した水溶液には、Na<sup>＋</sup> と Cl<sup>－</sup> が同じ数ずつある（水は分子なのでイオンに数えない）。</li>
+<li>pH試験紙を使ったイオンの移動の実験でも同じ：塩酸をつけた部分の色の変化（酸性の色）は陰極側へ広がる。</li>
+<li>水酸化ナトリウム水溶液や酸が手についたら、すぐに多量の水で洗い流す。目を守るため保護めがねをかけて実験する。</li>
+</ul>
+
+<h2>5 過去の入試</h2>
+<ul class="past">
+<li><span class="tag">愛媛2024（二）1</span>塩酸と水酸化ナトリウム水溶液を4つのビーカーで混ぜる実験。中和の化学反応式、蒸発させたときに何も残らない水溶液から塩酸を見分ける問題、BTB溶液の色、水溶液中のイオンの総数や水分子の数についての正しい説明を選ぶ問題。</li>
+<li><span class="tag">愛媛2016（二）2</span>うすい塩酸10cm³にうすい水酸化ナトリウム水溶液を加え、BTB溶液の色の変化を調べる（8cm³で緑色）。中和でできる物質（水）、水素イオンが最も多いビーカー、中性にするのに必要な液の量、蒸発後の白い物質（塩化ナトリウム）。うすい硫酸と水酸化バリウム水溶液で豆電球がしだいに暗くなる理由を、塩の性質とイオンにふれて書く問題。</li>
+<li><span class="tag">愛媛2020（二）1</span>リトマス紙と電圧を使って、アルカリ性を示すもとが陰イオン（水酸化物イオン）であることを確かめる実験。酸性の水溶液にかえたときに色が変わるリトマス紙を選ぶ問題。</li>
+</ul>
+<p class="cap">愛媛では中和が何度も出ています。イオンの数のグラフ（どのイオンが減る・変わらない・ふえる）と、体積の比の計算を練習しておきましょう。</p>
+</template>
+<template id="tx-B1-01">
+<h2>1 ルーペの使い方</h2>
+<p>ルーペは{{目に近づけて}}持ちます。観察するものが動かせるときは、{{観察するもの}}を前後に動かしてピントを合わせます。観察するものが動かせないとき（木の幹など）は、ルーペを目に近づけたまま{{顔}}を前後に動かします。</p>
+<div class="box warn"><p><b>注意</b>：ルーペで{{太陽}}を見てはいけません（目をいためる）。</p></div>
+
+<h2>2 顕微鏡のつくりと使い方</h2>
+<figure class="fg" style="max-width:420px"><svg viewBox="0 0 400 330" role="img" aria-label="顕微鏡の各部の名前">
+<rect x="150" y="300" width="150" height="16" rx="4" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<path d="M260 300 L260 130 Q260 100 200 100" fill="none" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/>
+<rect x="170" y="30" width="34" height="26" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<rect x="176" y="56" width="22" height="110" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<path d="M168 166 L206 166 L200 178 L174 178 Z" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<rect x="176" y="178" width="10" height="26" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="190" y="178" width="8" height="16" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<rect x="130" y="216" width="135" height="8" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<rect x="160" y="210" width="50" height="6" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
+<ellipse cx="187" cy="268" rx="20" ry="8" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<circle cx="262" cy="150" r="13" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<line class="thin" x1="204" y1="43" x2="300" y2="43"/><text x="304" y="47">接眼レンズ</text>
+<line class="thin" x1="176" y1="110" x2="90" y2="110"/><text x="86" y="114" text-anchor="end">鏡筒</text>
+<line class="thin" x1="170" y1="171" x2="90" y2="160"/><text x="86" y="164" text-anchor="end">レボルバー</text>
+<line class="thin" x1="178" y1="196" x2="90" y2="196"/><text x="86" y="200" text-anchor="end">対物レンズ</text>
+<line class="thin" x1="165" y1="213" x2="90" y2="232"/><text x="86" y="236" text-anchor="end">プレパラート</text>
+<line class="thin" x1="262" y1="220" x2="300" y2="220"/><text x="304" y="224">ステージ</text>
+<line class="thin" x1="275" y1="150" x2="300" y2="150"/><text x="304" y="154">調節ねじ</text>
+<line class="thin" x1="167" y1="268" x2="90" y2="270"/><text x="86" y="274" text-anchor="end">反射鏡</text>
+<line class="thin" x1="258" y1="105" x2="300" y2="100"/><text x="304" y="104">アーム</text>
+</svg><figcaption>ステージ上下式の顕微鏡の例（模式図）。鏡筒上下式もある。</figcaption></figure>
+<h3>使う手順</h3>
+<ol>
+<li>{{直射日光}}の当たらない、明るく水平な場所に置く。</li>
+<li>レンズは{{接眼レンズ}}→{{対物レンズ}}の順にとりつける（鏡筒にほこりが入らないように）。</li>
+<li>はじめは{{低倍率}}の対物レンズにする（広い範囲が見えて、観察するものを見つけやすい）。</li>
+<li>接眼レンズをのぞきながら、{{反射鏡}}と{{しぼり}}で視野を明るくする。</li>
+<li>{{横から}}見ながら調節ねじを回し、プレパラートと対物レンズをできるだけ{{近づける}}。</li>
+<li>接眼レンズをのぞきながら、調節ねじを回してプレパラートと対物レンズを{{遠ざけ}}ながらピントを合わせる（近づけながら合わせると、レンズとプレパラートがぶつかるおそれがある）。</li>
+<li>倍率を上げるときは、{{レボルバー}}を回して対物レンズをかえる。</li>
+</ol>
+<h3>倍率と見え方</h3>
+<ul>
+<li>顕微鏡の倍率＝{{接眼レンズの倍率×対物レンズの倍率}}。例：10倍×40倍＝400倍。</li>
+<li>倍率を上げると、見える範囲（視野）は{{せまく}}なり、視野は{{暗く}}なる。見えるもの（細胞など）の数は{{減る}}。</li>
+<li>対物レンズは、倍率が高いものほど{{長い}}。高倍率にするほど、ピントが合ったときのプレパラートとの距離は{{短く}}なる。接眼レンズは、倍率が高いものほど短い。</li>
+<li>多くの顕微鏡では、像は上下左右が{{逆}}に見える。視野の右上にあるものを中央に動かしたいときは、プレパラートを{{右上}}に動かす（見えている方向と同じ向き）。</li>
+</ul>
+
+<h2>3 プレパラートのつくり方とスケッチ</h2>
+<p>観察するものをスライドガラスにのせ、水を1滴落とし、カバーガラスを{{端から静かに}}下ろします。こうすると、{{空気の泡}}が入りにくくなります。細胞の核を見やすくするには、{{酢酸カーミン}}液（または酢酸オルセイン液）で{{赤く}}染めます。</p>
+<h3>スケッチのしかた</h3>
+<ul>
+<li>{{細い線と点}}ではっきりかく。{{影}}をつけたり、線を{{重ねがき}}したりしない。</li>
+<li>観察する{{対象のものだけ}}をかき、まわりの背景はかかない。</li>
+<li>気づいたこと（色・大きさ・倍率など）を言葉でも書きそえる。</li>
+</ul>
+
+<h2>4 双眼実体顕微鏡</h2>
+<p>プレパラートをつくらずに、観察するものを{{立体的}}に観察できます（倍率は20〜40倍程度）。</p>
+<ol>
+<li>両目の間隔に合うように{{鏡筒}}を調節し、左右の視野が重なって1つに見えるようにする。</li>
+<li>{{粗動ねじ}}をゆるめて鏡筒を上下させ、だいたいのピントを合わせる。</li>
+<li>{{右目}}でのぞきながら、{{微動ねじ}}を回してピントを合わせる。</li>
+<li>{{左目}}でのぞきながら、{{視度調節リング}}を回してピントを合わせる。</li>
+</ol>
+
+<h2>5 細胞のつくり</h2>
+<p>生物の体は{{細胞}}からできています。</p>
+<figure class="fg" style="max-width:480px"><svg viewBox="0 0 440 210" role="img" aria-label="植物の細胞と動物の細胞のつくり">
+<rect x="20" y="30" width="180" height="130" rx="6" fill="none" stroke="var(--green, #3a8a3a)" stroke-width="5"/>
+<rect x="27" y="37" width="166" height="116" rx="4" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+<ellipse cx="115" cy="95" rx="50" ry="35" fill="none" stroke="var(--blue)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="60" cy="70" r="14" fill="var(--red)" opacity=".75"/>
+<g fill="#5aa05a"><ellipse cx="45" cy="120" rx="8" ry="5"/><ellipse cx="170" cy="60" rx="8" ry="5"/><ellipse cx="175" cy="130" rx="8" ry="5"/><ellipse cx="80" cy="140" rx="8" ry="5"/><ellipse cx="150" cy="140" rx="8" ry="5"/></g>
+<text x="110" y="185" text-anchor="middle">植物の細胞</text>
+<ellipse cx="330" cy="95" rx="85" ry="60" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+<circle cx="330" cy="95" r="15" fill="var(--red)" opacity=".75"/>
+<text x="330" y="185" text-anchor="middle">動物の細胞</text>
+<text x="20" y="20" class="s">細胞壁（太い線）</text><text x="115" y="100" text-anchor="middle" class="s">液胞</text>
+<text x="70" y="52" class="s">核</text><text x="35" y="105" class="s">葉緑体</text>
+<text x="345" y="83" class="s">核</text><text x="352" y="150" class="s">細胞膜</text>
+</svg><figcaption>核は酢酸カーミン液などで赤く染まる。細胞膜は両方にある（植物では細胞壁の内側）。模式図。</figcaption></figure>
+<div class="scroll"><table>
+<thead><tr><th>つくり</th><th>はたらき</th><th>植物</th><th>動物</th></tr></thead>
+<tbody>
+<tr><td>{{核}}</td><td>ふつう1個。染色液でよく染まる</td><td>○</td><td>○</td></tr>
+<tr><td>{{細胞膜}}</td><td>細胞の内側と外側を仕切るうすい膜</td><td>○</td><td>○</td></tr>
+<tr><td>{{細胞壁}}</td><td>細胞膜の外側にあるじょうぶなしきり。体の形を保つ</td><td>○</td><td>×</td></tr>
+<tr><td>{{葉緑体}}</td><td>緑色の粒。{{光合成}}を行う</td><td>○（緑色の部分）</td><td>×</td></tr>
+<tr><td>{{液胞}}</td><td>水や物質をふくむ袋。成長した細胞で大きい</td><td>○</td><td>△（目立たない）</td></tr>
+</tbody></table></div>
+<p>核と細胞壁以外の部分を{{細胞質}}といいます（細胞膜もふくむ）。</p>
+<h3>単細胞生物と多細胞生物</h3>
+<ul>
+<li>体が1つの細胞でできている生物を{{単細胞生物}}という（ゾウリムシ・ミカヅキモ・アメーバなど）。</li>
+<li>体がたくさんの細胞でできている生物を{{多細胞生物}}という。</li>
+<li>多細胞生物では、形やはたらきが同じ細胞が集まって{{組織}}をつくり、いくつかの組織が集まって{{器官}}（葉・心臓・胃など）をつくり、器官が集まって{{個体}}となる。</li>
+</ul>
+<p>水中の小さな生物の例：ミカヅキモ・アオミドロ・ハネケイソウ（緑色で光合成をする）、ゾウリムシ・アメーバ（動き回る）、ミジンコ（多細胞で、あしを動かす）。</p>
+
+<h2>6 過去の入試</h2>
+<ul class="past">
+<li><span class="tag">愛媛2024（三）2</span>イヌワラビの胞子のうの観察。スケッチの正しい方法を選ぶ問題、接眼レンズはそのままでレボルバーを回して100倍→400倍にすると、見える胞子のうの数は減ることを選ぶ問題。</li>
+<li><span class="tag">愛媛2022（三）1</span>ブロッコリーの茎のプレパラート。カバーガラスを端から静かに置く理由を「空気の泡」を使って書く問題。</li>
+<li><span class="tag">愛媛2021（三）1</span>アブラナの花をルーペで観察する方法を選ぶ問題（ルーペを目に近づけ、花を前後に動かす）。</li>
+<li><span class="tag">愛媛2019（三）1</span>カエルの受精卵を双眼実体顕微鏡で観察。ピントを合わせる手順（右目で微動ねじ→左目で視度調節リング）を選ぶ問題。オオカナダモの細胞で、植物の細胞だけにあり体の形を保つつくり（細胞壁）を選ぶ問題。</li>
+<li><span class="tag">愛媛2019（三）2</span>「同じ形やはたらきの細胞が集まって組織、組織が集まって〇〇」の〇〇（器官）を書く問題。</li>
+<li><span class="tag">愛媛2016（三）1</span>メダカの尾びれの毛細血管を顕微鏡で観察する問題（B2-02）。</li>
+</ul>
+</template>
+<template id="tx-B1-02">
+<h2>1 花のつくり</h2>
+<p>アブラナやサクラの花は、中心から外側に向かって、{{めしべ}}→{{おしべ}}→{{花弁}}→{{がく}}の順についています。</p>
+<figure class="fg" style="max-width:440px"><svg viewBox="0 0 420 250" role="img" aria-label="被子植物の花のつくり（めしべの断面）">
+<path d="M150 210 Q150 150 195 140 Q240 150 240 210 Z" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<line x1="195" y1="140" x2="195" y2="60" stroke="var(--ink)" stroke-width="2"/><line x1="185" y1="140" x2="190" y2="62" stroke="var(--ink)" stroke-width="2"/><line x1="205" y1="140" x2="200" y2="62" stroke="var(--ink)" stroke-width="2"/>
+<ellipse cx="195" cy="55" rx="16" ry="7" fill="none" stroke="var(--red)" stroke-width="2.5"/>
+<ellipse cx="180" cy="190" rx="8" ry="10" fill="none" stroke="var(--blue)" stroke-width="2"/><ellipse cx="210" cy="190" rx="8" ry="10" fill="none" stroke="var(--blue)" stroke-width="2"/><ellipse cx="195" cy="170" rx="8" ry="10" fill="none" stroke="var(--blue)" stroke-width="2"/>
+<line x1="120" y1="210" x2="110" y2="110" stroke="var(--ink)" stroke-width="1.5"/><rect x="100" y="92" width="18" height="22" rx="7" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<line x1="270" y1="210" x2="280" y2="110" stroke="var(--ink)" stroke-width="1.5"/><rect x="272" y="92" width="18" height="22" rx="7" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<path d="M140 212 Q60 180 40 120 Q100 150 145 205" fill="none" stroke="var(--ink)" stroke-width="1.5"/><path d="M250 212 Q330 180 350 120 Q290 150 245 205" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+<path d="M150 214 Q110 240 80 230 Q120 220 150 214" fill="none" stroke="var(--ink)" stroke-width="1.5"/><path d="M240 214 Q280 240 310 230 Q270 220 240 214" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+<line class="thin" x1="211" y1="55" x2="300" y2="40"/><text x="304" y="44" class="r">柱頭</text>
+<line class="thin" x1="200" y1="100" x2="300" y2="75"/><text x="304" y="79">めしべ</text>
+<line class="thin" x1="230" y1="180" x2="330" y2="180"/><text x="334" y="184">子房</text>
+<line class="thin" x1="218" y1="195" x2="330" y2="205"/><text x="334" y="209" class="b">胚珠</text>
+<line class="thin" x1="100" y1="100" x2="40" y2="70"/><text x="10" y="64">やく</text>
+<line class="thin" x1="114" y1="140" x2="30" y2="160"/><text x="6" y="176">おしべ</text>
+<text x="40" y="112" class="s">花弁</text><text x="62" y="246" class="s">がく</text>
+</svg><figcaption>模式図。やくの中で花粉がつくられる。</figcaption></figure>
+<ul>
+<li>{{おしべ}}の先の{{やく}}で{{花粉}}がつくられる。</li>
+<li>{{めしべ}}の先を{{柱頭}}、もとのふくらんだ部分を{{子房}}といい、子房の中に{{胚珠}}がある。</li>
+<li>花粉が柱頭につくことを{{受粉}}という。</li>
+<li>受粉すると、子房は{{果実}}に、胚珠は{{種子}}になる。</li>
+<li>胚珠が子房の中にある植物を{{被子植物}}、子房がなく胚珠がむき出しの植物を{{裸子植物}}という（B1-04）。</li>
+</ul>
+<h3>マツの花（裸子植物）</h3>
+<p>マツには{{雌花}}と{{雄花}}があります。雌花は枝の{{先端}}につき、雌花のりん片には{{胚珠}}がむき出しでついています。雄花のりん片には{{花粉のう}}があり、花粉が入っています。マツの花粉は風で運ばれ、胚珠に{{直接}}つきます。受粉後、胚珠は種子になり、雌花は{{まつかさ}}になります（子房がないので果実はできない）。</p>
+<div class="box warn"><p><b>注意</b>：アブラナでは花粉は柱頭につき、マツでは花粉は胚珠に直接つきます。「受粉が起こる部分」を選ぶ問題では、この違いに気をつけます。</p></div>
+
+<h2>2 根のつくり</h2>
+<div class="scroll"><table>
+<thead><tr><th></th><th>双子葉類</th><th>単子葉類</th></tr></thead>
+<tbody>
+<tr><td>根</td><td>太い{{主根}}とそこから出る{{側根}}</td><td>たくさんの細い{{ひげ根}}</td></tr>
+<tr><td>例</td><td>アブラナ・タンポポ・ホウセンカ</td><td>イネ・トウモロコシ・ユリ・ツユクサ</td></tr>
+</tbody></table></div>
+<p>根の先端近くには、細い毛のような{{根毛}}がたくさんあります。根毛があると、根と土がふれる面積（表面積）が{{大きく}}なり、水や水にとけた養分（肥料分）を効率よく吸収できます。根は、植物の体を{{支える}}はたらきもあります。</p>
+
+<h2>3 茎のつくり（維管束）</h2>
+<ul>
+<li>根から吸収した水や養分が通る管を{{道管}}という。</li>
+<li>葉でつくられた栄養分（デンプンが水にとけやすい物質に変わったもの）が通る管を{{師管}}という。</li>
+<li>道管と師管が集まって束になったものを{{維管束}}という。</li>
+<li>茎では、道管は{{内側}}（中心側）、師管は{{外側}}にある。</li>
+</ul>
+<figure class="fg" style="max-width:440px"><svg viewBox="0 0 420 200" role="img" aria-label="双子葉類と単子葉類の茎の断面">
+<circle cx="100" cy="90" r="70" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<g fill="var(--red)" opacity=".8"><ellipse cx="100" cy="45" rx="9" ry="6"/><ellipse cx="139" cy="68" rx="9" ry="6"/><ellipse cx="139" cy="112" rx="9" ry="6"/><ellipse cx="100" cy="135" rx="9" ry="6"/><ellipse cx="61" cy="112" rx="9" ry="6"/><ellipse cx="61" cy="68" rx="9" ry="6"/></g>
+<circle cx="100" cy="90" r="45" fill="none" stroke="var(--sub)" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="100" y="185" text-anchor="middle">双子葉類（輪状に並ぶ）</text>
+<circle cx="310" cy="90" r="70" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<g fill="var(--red)" opacity=".8"><circle cx="290" cy="60" r="5"/><circle cx="330" cy="55" r="5"/><circle cx="350" cy="90" r="5"/><circle cx="310" cy="90" r="5"/><circle cx="275" cy="100" r="5"/><circle cx="300" cy="130" r="5"/><circle cx="340" cy="125" r="5"/><circle cx="265" cy="70" r="5"/><circle cx="320" cy="110" r="5"/><circle cx="355" cy="62" r="5"/></g>
+<text x="310" y="185" text-anchor="middle">単子葉類（散らばる）</text>
+</svg><figcaption>赤い部分が維管束（模式図）。赤インクを溶かした水にさすと、道管が染まる。</figcaption></figure>
+<p>植物を{{赤インク}}を溶かした水にさしておくと、水が通る{{道管}}が赤く染まります。</p>
+
+<h2>4 葉のつくり</h2>
+<ul>
+<li>葉の維管束を{{葉脈}}という。葉では、道管は葉の{{表側}}、師管は{{裏側}}にある。</li>
+<li>葉の表皮には、2つの三日月形の細胞（{{孔辺細胞}}）に囲まれたすき間の{{気孔}}がある。気孔は、ふつう葉の{{裏側}}に多い。</li>
+<li>気孔は、酸素・二酸化炭素の出入り口、水蒸気の出口（蒸散）になる（B1-03）。</li>
+<li>葉の内部の細胞には{{葉緑体}}が多くあり、ここで光合成が行われる。表皮の細胞には、孔辺細胞以外は葉緑体がほとんどない。</li>
+</ul>
+<div class="scroll"><table>
+<thead><tr><th></th><th>双子葉類</th><th>単子葉類</th></tr></thead>
+<tbody>
+<tr><td>子葉の数</td><td>{{2枚}}</td><td>{{1枚}}</td></tr>
+<tr><td>葉脈</td><td>{{網状脈}}（網目状）</td><td>{{平行脈}}（平行）</td></tr>
+<tr><td>茎の維管束</td><td>{{輪状}}に並ぶ</td><td>{{散らばって}}いる</td></tr>
+<tr><td>根</td><td>主根と側根</td><td>ひげ根</td></tr>
+</tbody></table></div>
+
+<h2>5 過去の入試</h2>
+<ul class="past">
+<li><span class="tag">愛媛2022（三）1</span>ユリとブロッコリーの茎を赤インクの水につけ、断面を観察。維管束の名前、道管は茎の中心側にあること、染まるのは道管であること。断面の染まり方（散らばる／輪状）から、ユリは単子葉類でひげ根、ブロッコリーは双子葉類で主根と側根を選ぶ問題。</li>
+<li><span class="tag">愛媛2021（三）1</span>アブラナとマツの花。めしべから外側への順（おしべ→花弁→がく）を答える問題、アブラナの柱頭とマツの雌花のりん片（胚珠）が受粉の起こる部分であることを選ぶ問題、被子植物の胚珠は子房の中にあること。</li>
+<li><span class="tag">愛媛2017（三）1</span>アジサイを赤インクの水にさし、茎と葉の断面で赤く染まる部分（道管）の組み合わせを選ぶ問題（茎では内側、葉では表側）。</li>
+<li><span class="tag">愛媛2016（三）2</span>植物を特徴で分類する図で、ユリとアブラナを分ける特徴を選ぶ問題（選択肢のうち3つは単子葉類の特徴で、双子葉類の特徴は「主根と側根をもつ」）、分解したアブラナの花の部分から受精が行われる部分を選ぶ問題。</li>
+<li><span class="tag">愛媛2024（三）2</span>子房をもたない種子植物（イチョウ）を選ぶ問題（B1-04）。</li>
+</ul>
+</template>
+<template id="tx-B1-03">
+<h2>1 光合成</h2>
+<p>植物が光を受けて、{{水}}と{{二酸化炭素}}から{{デンプン}}などの栄養分をつくるはたらきを{{光合成}}といいます。このとき{{酸素}}もできます。光合成は、細胞の中の{{葉緑体}}で行われます。</p>
+<div class="box"><p style="text-align:center"><b>水 ＋ 二酸化炭素 →（光のエネルギー・葉緑体）→ デンプンなど ＋ 酸素</b></p></div>
+<ul>
+<li>水は{{根}}から吸収され、{{道管}}を通って葉に運ばれる。二酸化炭素は{{気孔}}から取り入れる。</li>
+<li>できたデンプンは、水にとけやすい物質（{{糖}}）に変えられ、{{師管}}を通って体全体に運ばれる。</li>
+<li>光合成は、無機物（水・二酸化炭素）から{{有機物}}（デンプン）をつくるはたらきである。</li>
+</ul>
+<h3>光合成でデンプンができることを確かめる実験</h3>
+<ol>
+<li>前日から葉にアルミニウムはくをかぶせるなどして暗い所に置き、葉のデンプンをなくしておく。</li>
+<li>葉の一部をアルミニウムはくでおおい、光を十分に当てる。</li>
+<li>葉を{{熱湯}}につけてやわらかくし、あたためた{{エタノール}}につけて{{脱色}}する（葉の緑色をぬいて、色の変化を見やすくするため）。エタノールは火を使わず{{湯せん}}であたためる（引火しやすいため）。</li>
+<li>水洗いしてから{{ヨウ素液}}につける。</li>
+</ol>
+<p>結果：光が当たった緑色の部分だけが{{青紫色}}になる。おおった部分（光なし）や、ふ（葉緑体がない白い部分）は変化しない。<br>→ 光合成には{{光}}と{{葉緑体}}が必要。比べるときは、条件を1つだけ変えた2つを選ぶ（{{対照実験}}）。</p>
+
+<h3>光合成で二酸化炭素が使われることを確かめる実験</h3>
+<p>BTB溶液に息をふきこんで緑色（中性）〜黄色にし、オオカナダモを入れた試験管と、入れない試験管を用意して光を当てる。オオカナダモを入れたほうだけ{{青色}}に変わる → 二酸化炭素が減った（使われた）。入れない試験管は、光だけでは色が変わらないことを確かめるためのもの（対照実験）。</p>
+
+<h2>2 呼吸</h2>
+<p>植物も動物と同じように、{{酸素}}を取り入れて{{二酸化炭素}}を出す{{呼吸}}を、昼も夜も{{一日中}}行っています。</p>
+<figure class="fg" style="max-width:460px"><svg viewBox="0 0 440 200" role="img" aria-label="昼と夜の植物の気体の出入り">
+<text x="110" y="22" text-anchor="middle">光が当たっているとき（昼）</text>
+<text x="330" y="22" text-anchor="middle">光が当たらないとき（夜）</text>
+<path d="M110 60 Q150 100 110 170 Q70 100 110 60 Z" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<path d="M330 60 Q370 100 330 170 Q290 100 330 60 Z" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<line x1="20" y1="80" x2="72" y2="80" stroke="var(--ink)" stroke-width="7"/><polygon points="72,72 88,80 72,88" fill="var(--ink)"/><text x="20" y="62" class="s">二酸化炭素</text>
+<line x1="135" y1="80" x2="187" y2="80" stroke="var(--ink)" stroke-width="7"/><polygon points="187,72 203,80 187,88" fill="var(--ink)"/><text x="150" y="62" class="s">酸素</text>
+<line x1="85" y1="140" x2="20" y2="140" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar)"/><text x="20" y="160" class="s">二酸化炭素</text>
+<line x1="200" y1="140" x2="135" y2="140" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar)"/><text x="150" y="160" class="s">酸素</text>
+<text x="110" y="192" text-anchor="middle" class="s">太い矢印＝光合成、細い矢印＝呼吸</text>
+<line x1="305" y1="110" x2="240" y2="110" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar)"/><text x="240" y="100" class="s">二酸化炭素</text>
+<line x1="420" y1="110" x2="355" y2="110" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar)"/><text x="380" y="100" class="s">酸素</text>
+<text x="330" y="192" text-anchor="middle" class="s">呼吸だけ</text>
+</svg><figcaption>光が十分に当たると、光合成で出入りする気体の量が呼吸より多いので、全体としては二酸化炭素を取り入れて酸素を出す（模式図）。</figcaption></figure>
+<ul>
+<li>光が十分に当たっているとき：光合成と呼吸の両方を行うが、光合成のほうがさかんなので、全体として二酸化炭素を{{取り入れ}}、酸素を{{出す}}。</li>
+<li>暗いとき：{{呼吸}}だけを行うので、酸素を取り入れ、二酸化炭素を出す。</li>
+</ul>
+<h3>実験の組み立て方（例）</h3>
+<p>透明な容器に息をふきこみ、葉のついた枝を入れたもの（A）、Aに光を通さない箱をかぶせたもの（B）、枝を入れないもの（C・D）に光を当てて、気体の割合の変化を調べる。</p>
+<ul>
+<li>Aでは二酸化炭素が減り酸素が増える（光合成のほうがさかん）。</li>
+<li>Bでは二酸化炭素が増え酸素が減る（呼吸だけ）。</li>
+<li>植物の{{呼吸}}を確かめるには、植物の有無だけがちがう<b>B（枝あり・暗い）とD（枝なし・暗い）</b>を比べる。光合成を確かめるには、AとC（枝なし・明るい）を比べる。</li>
+</ul>
+
+<h2>3 蒸散</h2>
+<p>植物の体の中の水が、{{水蒸気}}となって体の外へ出ていくことを{{蒸散}}といいます。蒸散は主に{{気孔}}で行われます。</p>
+<ul>
+<li>蒸散がさかんに行われると、根からの{{水の吸収}}がさかんになる（水や養分を体全体に運ぶ）。</li>
+<li>気孔は、ふつう葉の{{裏側}}に多いので、蒸散も裏側のほうが多い。</li>
+<li>気孔は、ふつう昼に開き、夜は閉じている。</li>
+</ul>
+<h3>蒸散量の計算</h3>
+<p>葉の大きさや枚数がそろった枝で、ワセリンをぬって気孔をふさぎ、水の減少量を比べます。水面には少量の{{油}}を注ぎます（水面からの{{蒸発}}を防ぐため。油を注がないと、水の減少量は{{大きく}}なる）。</p>
+<div class="scroll"><table>
+<thead><tr><th>枝</th><th>ワセリンをぬった所</th><th>蒸散する所</th><th>水の減少量（例）</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>なし</td><td>表＋裏＋茎</td><td>5.0g</td></tr>
+<tr><td>B</td><td>葉の表側</td><td>裏＋茎</td><td>3.8g</td></tr>
+<tr><td>C</td><td>葉の裏側</td><td>表＋茎</td><td>1.4g</td></tr>
+<tr><td>D</td><td>葉の表と裏</td><td>茎だけ</td><td>0.2g</td></tr>
+</tbody></table></div>
+<ul>
+<li>葉の裏側からの蒸散量＝A－C＝5.0－1.4＝{{3.6g}}</li>
+<li>葉の表側からの蒸散量＝A－B＝5.0－3.8＝{{1.2g}}</li>
+<li>茎からの蒸散量＝B＋C－A＝3.8＋1.4－5.0＝{{0.2g}}（Dがなくても求められる）</li>
+<li>葉全体からの蒸散量＝A－D＝5.0－0.2＝4.8g</li>
+</ul>
+<div class="box warn"><p><b>計算のこつ</b>：表・裏・茎のどこから蒸散しているかを、枝ごとに書き出してから引き算する。「Bの減少量がCより大きい」→ 裏側からの蒸散のほうが多い。（表の数値は説明用の例です）</p></div>
+
+<h2>4 葉のつき方と光</h2>
+<p>植物を上から見ると、葉がたがいに{{重なり合わない}}ようについていることが多い。これは、多くの葉に{{日光}}が当たり、{{光合成}}を効率よく行えるという利点がある。</p>
+
+<h2>5 過去の入試</h2>
+<ul class="past">
+<li><span class="tag">愛媛2024（三）1</span>ツバキの枝3本（何もしない・表側にワセリン・裏側にワセリン）で蒸散を調べる実験。気孔の名前、裏側の蒸散が多いことの判断、表の値から葉以外からの蒸散量を計算する問題、葉が重ならないつき方の利点を書く問題。</li>
+<li><span class="tag">愛媛2020（三）1</span>息をふきこんだ容器にツバキの枝を入れ、光を当てるか箱をかぶせて、酸素と二酸化炭素の割合の増減を調べる実験。葉緑体の名前、呼吸を確かめるために比べる2つを選ぶ問題、光が当たっているときの気体の出入り（光合成の矢印が太い）を選ぶ問題。</li>
+<li><span class="tag">愛媛2017（三）1</span>アジサイの枝3本（表側・裏側・両面にワセリン）で蒸散の実験。気孔の名前と裏側に多いこと、ワセリンをぬらない枝の水の減少量を計算する問題、水面に油を注がないと減少量が大きくなる理由を書く問題、赤インクで染まる部分を選ぶ問題。</li>
+<li><span class="tag">愛媛2016（三）2</span>アブラナの葉が重なり合わないようについていることの利点を書く問題。</li>
+<li><span class="tag">愛媛2022（三）2</span>炭素の循環の図で、光合成による炭素の流れ（大気中の二酸化炭素→植物）を選ぶ問題（B4-01）。</li>
+</ul>
+</template>
+<template id="tx-B1-04">
+<h2>1 植物の分類の全体図</h2>
+<div class="box"><ul>
+<li><b class="r">種子植物</b>（種子をつくる）
+ <ul><li><b>被子植物</b>（胚珠が子房の中）
+  <ul><li>双子葉類（子葉2枚）：アブラナ・サクラ・タンポポ</li><li>単子葉類（子葉1枚）：イネ・ユリ・トウモロコシ</li></ul></li>
+ <li><b>裸子植物</b>（子房がない）：マツ・スギ・イチョウ・ソテツ</li></ul></li>
+<li><b class="b">種子をつくらない植物</b>（胞子でふえる）
+ <ul><li><b>シダ植物</b>（根・茎・葉の区別あり、維管束あり）：イヌワラビ・ゼンマイ</li>
+ <li><b>コケ植物</b>（根・茎・葉の区別なし、維管束なし）：ゼニゴケ・スギゴケ</li></ul></li>
+</ul>
+<p class="cap">分類の観点：種子をつくるか → 子房があるか → 子葉の数。シダとコケは、根・茎・葉の区別と維管束の有無で分ける。</p></div>
+
+<h2>2 種子植物</h2>
+<ul>
+<li>花をさかせ、{{種子}}でふえる植物を{{種子植物}}という。</li>
+<li>胚珠が子房の中にある：{{被子植物}}（アブラナ・サクラ・イネ・ユリなど）。</li>
+<li>子房がなく胚珠がむき出し：{{裸子植物}}（{{マツ}}・{{スギ}}・{{イチョウ}}・ソテツなど）。花粉は胚珠に{{直接}}つく。果実はできない。</li>
+</ul>
+<div class="box warn"><p><b>注意</b>：イチョウの「ぎんなん」は果実のように見えますが、子房がないので果実ではなく{{種子}}です。</p></div>
+<h3>被子植物の分け方</h3>
+<div class="scroll"><table>
+<thead><tr><th></th><th>双子葉類</th><th>単子葉類</th></tr></thead>
+<tbody>
+<tr><td>子葉</td><td>2枚</td><td>1枚</td></tr>
+<tr><td>葉脈</td><td>網状脈</td><td>平行脈</td></tr>
+<tr><td>茎の維管束</td><td>輪状</td><td>散らばっている</td></tr>
+<tr><td>根</td><td>主根と側根</td><td>ひげ根</td></tr>
+<tr><td>例</td><td>アブラナ・サクラ・タンポポ・アサガオ・エンドウ</td><td>イネ・トウモロコシ・ユリ・ツユクサ・ムギ</td></tr>
+</tbody></table></div>
+<p>双子葉類は、花弁のようすで、さらに{{合弁花類}}（花弁がくっついている：アサガオ・タンポポ・ツツジ）と{{離弁花類}}（花弁が1枚1枚離れている：アブラナ・サクラ・エンドウ）に分けることがあります。</p>
+
+<h2>3 種子をつくらない植物</h2>
+<p>シダ植物とコケ植物は、種子をつくらず、{{胞子のう}}の中でつくられる{{胞子}}でふえます。</p>
+<div class="scroll"><table>
+<thead><tr><th></th><th>シダ植物</th><th>コケ植物</th></tr></thead>
+<tbody>
+<tr><td>例</td><td>イヌワラビ・ゼンマイ・スギナ</td><td>ゼニゴケ・スギゴケ</td></tr>
+<tr><td>根・茎・葉の区別</td><td>{{ある}}（茎は地下にあることが多い）</td><td>{{ない}}</td></tr>
+<tr><td>維管束</td><td>{{ある}}</td><td>{{ない}}</td></tr>
+<tr><td>水の取り入れ方</td><td>根から吸収</td><td>体の{{表面}}全体から吸収</td></tr>
+<tr><td>胞子のうの位置</td><td>葉の{{裏側}}</td><td>{{雌株}}（ゼニゴケ）</td></tr>
+<tr><td>光合成</td><td>する（葉緑体あり）</td><td>する（葉緑体あり）</td></tr>
+</tbody></table></div>
+<ul>
+<li>コケ植物には、根のように見える{{仮根}}があるが、主に体を地面などに{{固定}}するためのもので、水の吸収は主に体の表面で行う。</li>
+<li>ゼニゴケには{{雄株}}と{{雌株}}があり、胞子のうは雌株にできる。</li>
+<li>イヌワラビは、地上に出ているのは葉で、茎は{{地下}}にある（地下茎）。</li>
+</ul>
+<div class="box warn"><p><b>注意</b>：シダ植物やコケ植物も葉緑体をもち、光合成を行います。「光合成をしない」という選択肢は誤りです。</p></div>
+
+<h2>4 藻類について</h2>
+<p>ワカメ・コンブ・アオミドロなどの{{藻類}}も光合成を行いますが、教科書では植物とは別のなかまとして扱うことが多いです（教科書によって扱いが異なります）。</p>
+
+<h2>5 過去の入試</h2>
+<ul class="past">
+<li><span class="tag">愛媛2024（三）2</span>イヌワラビの胞子のうの観察。胞子でふえる植物（シダ植物・コケ植物）で、イヌワラビの胞子のうは葉の裏側、ゼニゴケの胞子のうは雌株に見られることを選ぶ問題。子房をもたない種子植物（イチョウ）を選ぶ問題。</li>
+<li><span class="tag">愛媛2017（三）2</span>花粉が胚珠に直接つく植物を選ぶ問題（ゼニゴケ・エンドウ・スギ・ゼンマイの中からスギ）。</li>
+<li><span class="tag">愛媛2016（三）2</span>ゼニゴケ・イヌワラビ・マツ・ユリ・アブラナを「種子をつくるか」「維管束があるか」「胚珠が子房に包まれるか」などで分類する図。胞子のうと胞子を答える問題、ゼニゴケの特徴（必要な水分などを体の表面から吸収する）を選ぶ問題、マツの雄花には花粉のうがあることを選ぶ問題。</li>
+<li><span class="tag">愛媛2021（三）1</span>アブラナとマツのうち被子植物はアブラナで、被子植物の胚珠は子房の中にあることを選ぶ問題（B1-02）。</li>
+</ul>
+</template>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -609,8 +2308,8 @@ const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(PFX+k));return
 /* ---------- 単元一覧（出題範囲.md） ---------- */
 const PLAN=[
 ['P1-01','光の性質'],['P1-02','音の性質'],['P1-03','力の働き'],
-['P2-01','電流・電圧・抵抗とオームの法則'],['P2-02','直列回路・並列回路'],['P2-03','電流と磁界'],['P2-04','静電気・電流と電子'],
-['P3-01','力のつり合いと合力・分力'],['P3-02','物体の運動'],['P3-03','仕事とエネルギー'],['P3-04','エネルギーの変換と保存'],
+['P2-01','電流・電圧・抵抗とオームの法則'],['P2-02','直列回路・並列回路と電力'],['P2-03','電流と磁界'],['P2-04','静電気・電流と電子'],
+['P3-01','力のつり合いと合力・分力・圧力'],['P3-02','物体の運動'],['P3-03','仕事とエネルギー'],['P3-04','エネルギーの変換と保存'],
 ['C1-01','物質の区別'],['C1-02','気体の性質と発生法'],['C1-03','水溶液の性質'],['C1-04','状態変化と熱'],
 ['C2-01','物質の成り立ち'],['C2-02','化学変化と物質の質量'],['C2-03','化学変化と熱'],
 ['C3-01','水溶液とイオン'],['C3-02','電池の仕組み'],['C3-03','酸・アルカリと中和'],
@@ -681,7 +2380,305 @@ const U={
  {q:'図は、抵抗器P、Qに加えた電圧と流れた電流の関係を表したグラフである。抵抗器Pの抵抗の値は何Ωか。',k:'term',acc:['30','30Ω'],a:'30Ω',e:'Pは6Vで0.2A（3Vで0.1A）なので 6÷0.2＝30Ω。Qは6Vで0.4Aなので15Ωで、傾きの大きいQの方が抵抗は小さいです。',
   fig:`<svg viewBox="0 0 400 240" role="img" aria-label="抵抗器PとQの電圧と電流のグラフ"><g class="grid"><line x1="100" y1="40" x2="100" y2="190"/><line x1="150" y1="40" x2="150" y2="190"/><line x1="200" y1="40" x2="200" y2="190"/><line x1="250" y1="40" x2="250" y2="190"/><line x1="300" y1="40" x2="300" y2="190"/><line x1="350" y1="40" x2="350" y2="190"/><line x1="50" y1="160" x2="350" y2="160"/><line x1="50" y1="130" x2="350" y2="130"/><line x1="50" y1="100" x2="350" y2="100"/><line x1="50" y1="70" x2="350" y2="70"/><line x1="50" y1="40" x2="350" y2="40"/></g><line class="ln" x1="50" y1="190" x2="360" y2="190"/><line class="ln" x1="50" y1="190" x2="50" y2="30"/><line class="ln" x1="50" y1="190" x2="350" y2="130"/><line class="ln" x1="50" y1="190" x2="350" y2="70"/><g class="dot"><circle cx="200" cy="160" r="3.5"/><circle cx="350" cy="130" r="3.5"/><circle cx="200" cy="130" r="3.5"/><circle cx="350" cy="70" r="3.5"/></g><text x="356" y="134">P</text><text x="356" y="74">Q</text><g text-anchor="middle"><text x="50" y="206" class="s">0</text><text x="100" y="206" class="s">1</text><text x="150" y="206" class="s">2</text><text x="200" y="206" class="s">3</text><text x="250" y="206" class="s">4</text><text x="300" y="206" class="s">5</text><text x="350" y="206" class="s">6</text></g><g text-anchor="end"><text x="44" y="164" class="s">0.1</text><text x="44" y="134" class="s">0.2</text><text x="44" y="104" class="s">0.3</text><text x="44" y="74" class="s">0.4</text><text x="44" y="44" class="s">0.5</text></g><text x="200" y="230" text-anchor="middle">電圧〔V〕</text><text x="12" y="115" text-anchor="middle" transform="rotate(-90 12 115)">電流〔A〕</text></svg>`},
  {q:'電流をほとんど通さない物質の組み合わせとして正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　銅・アルミニウム','イ　ガラス・ゴム','ウ　鉄・ニクロム','エ　銀・ケイ素'],ans:1,a:'イ',e:'ガラスやゴムは不導体（絶縁体）です。金属は導体、ケイ素は半導体です。'},
- {q:'電圧の大きさが予想できないとき、電圧計の－端子をまず300Vの端子につなぐのはなぜか。簡単に書け。',k:'essay',a:'（例）予想より大きな電圧が加わると、針が振り切れて電圧計がこわれるおそれがあるから。',e:'「針が振り切れる」「電圧計がこわれる」のどちらかの内容があれば○です。'}]}
+ {q:'電圧の大きさが予想できないとき、電圧計の－端子をまず300Vの端子につなぐのはなぜか。簡単に書け。',k:'essay',a:'（例）予想より大きな電圧が加わると、針が振り切れて電圧計がこわれるおそれがあるから。',e:'「針が振り切れる」「電圧計がこわれる」のどちらかの内容があれば○です。'}]},
+'P2-02':{t:'直列回路・並列回路と電力',src:'東京都教育委員会 公立高校入試問題（リセマム掲載、2023年度）',
+ exLead:'直列回路・並列回路と電力について、次の1〜10の問いに答えなさい。',
+ qa:[['直列回路の電流の大きさは？','どこでも同じ'],['直列回路の各部分の電圧の和は？','電源の電圧に等しい'],['並列回路の各部分の電圧は？','どこも電源の電圧と同じ'],['並列回路の枝分かれした電流の和は？','全体の電流（枝分かれ前の電流）に等しい'],['10Ωと20Ωを直列にしたときの全体の抵抗は？','30Ω'],['並列回路の全体の抵抗は、各抵抗と比べてどうなる？','どの抵抗よりも小さい'],['6Ωと12Ωを並列にしたときの全体の抵抗は？','4Ω'],['直列で抵抗が大きい方の抵抗器にかかる電圧は大きい？小さい？','大きい'],['1秒間あたりに使う電気エネルギーの大きさを何という？','電力'],['電力の単位は？','ワット（W）'],['電力を求める式は？','電力＝電圧×電流'],['100Vで2Aが流れる器具の電力は？','200W'],['「100V－600W」の器具を100Vで使うときの電流は？','6A'],['電力量を求める式は？','電力量＝電力×時間（秒）'],['電力量や熱量の単位は？','ジュール（J）'],['1Whは何J？','3600J'],['10Wで1分間電流を流したときの電力量は？','600J'],['水1gを1℃上げるのに必要な熱量は約何J？','約4.2J'],['水の上昇温度は電力とどんな関係？','比例する'],['並列の電熱線で発熱が大きいのは抵抗が大きい方？小さい方？','小さい方']],
+ ex:[
+ {q:'10Ωと20Ωの抵抗器を直列につなぎ、6.0Vの電源につないだ。回路に流れる電流は何Aか。',k:'term',acc:['0.2','0.2A','0.20','0.20A'],a:'0.20A',e:'全体の抵抗は 10＋20＝30Ω。電流＝6.0÷30＝0.20A です。直列なので、どこでもこの大きさです。'},
+ {q:'1の回路で、20Ωの抵抗器に加わっている電圧は何Vか。',k:'term',acc:['4','4V','4.0','4.0V'],a:'4.0V',e:'20×0.20＝4.0V。10Ωの方は2.0Vで、合計が電源の6.0Vになります。'},
+ {q:'10Ωと15Ωの抵抗器を並列につなぎ、6.0Vの電源につないだ。枝分かれする前の部分に流れる電流は何Aか。',k:'term',acc:['1','1A','1.0','1.0A'],a:'1.0A',e:'どちらにも6.0Vが加わるので、6.0÷10＝0.6A、6.0÷15＝0.4A。合計 1.0A です。'},
+ {q:'3の回路全体の抵抗は何Ωか。',k:'term',acc:['6','6Ω','6.0','6.0Ω'],a:'6Ω',e:'全体の抵抗＝電源の電圧÷全体の電流＝6.0÷1.0＝6Ω。どちらの抵抗よりも小さくなっています。'},
+ {q:'図の回路で、電流計が示す値は何Aか。電源の電圧は12Vとする。',k:'term',acc:['1.5','1.5A','1.50','1.50A'],a:'1.5A',e:'まず並列部分をまとめます。たとえば並列部分に6Vを加えると、6Ωに1A・12Ωに0.5Aで計1.5Aなので、並列部分は 6÷1.5＝4Ω。全体は 4＋4＝8Ω で、電流＝12÷8＝1.5A です（このとき並列部分の電圧は 4×1.5＝6V、R1も6V）。',
+  fig:`<svg viewBox="0 0 360 230" role="img" aria-label="4Ωの抵抗器R1と、6ΩのR2・12ΩのR3の並列部分を直列につないだ回路。電源12V、電流計は右側"><g class="ln"><polyline points="162,40 30,40 30,75"/><polyline points="30,115 30,150 110,150 180,150"/><polyline points="178,40 330,40 330,79"/><polyline points="330,111 330,150 290,150 220,150"/><polyline points="110,150 110,200 180,200"/><polyline points="220,200 290,200 290,150"/><rect x="23" y="75" width="14" height="40"/><rect x="180" y="143" width="40" height="14"/><rect x="180" y="193" width="40" height="14"/><circle cx="330" cy="95" r="16"/></g><line x1="162" y1="26" x2="162" y2="54" stroke="var(--ink)" stroke-width="2"/><line x1="178" y1="33" x2="178" y2="47" stroke="var(--ink)" stroke-width="5"/><circle class="dot" cx="110" cy="150" r="4.5"/><circle class="dot" cx="290" cy="150" r="4.5"/><text x="330" y="100" text-anchor="middle" font-weight="700">A</text><text x="170" y="20" text-anchor="middle">12V</text><text x="44" y="92">R1</text><text x="44" y="108" class="s">4Ω</text><text x="200" y="136" text-anchor="middle">R2　6Ω</text><text x="200" y="224" text-anchor="middle">R3　12Ω</text></svg>`},
+ {q:'「100V－1200W」と表示されたドライヤーを100Vのコンセントにつないで使ったとき、流れる電流は何Aか。',k:'term',acc:['12','12A'],a:'12A',e:'電流＝電力÷電圧＝1200÷100＝12A です。'},
+ {q:'6の器具を5分間使ったときの電力量は何Jか。',k:'term',acc:['360000','360000J','36万J','36万'],a:'360000J',e:'5分＝300秒。1200×300＝360000J です。'},
+ {q:'「6V－9W」の電熱線に6Vの電圧を加え、水の中で5分間電流を流した。電熱線から発生した熱量は何Jか。',k:'term',acc:['2700','2700J'],a:'2700J',e:'熱量＝9W×300秒＝2700J です。'},
+ {q:'抵抗が2Ωの電熱線aと4Ωの電熱線bを直列につないで電流を流した。発熱量について正しいものを、ア〜ウから一つ選べ。',k:'choice',o:['ア　aの方が大きい','イ　bの方が大きい','ウ　aとbは同じ'],ans:1,a:'イ',e:'直列では電流が同じなので、抵抗が大きいbの方が電圧が大きく、電力（電圧×電流）も大きくなります。並列なら逆に、抵抗の小さいaの方が大きくなります。'},
+ {q:'電熱線で水をあたためる実験で、実際の水の上昇温度は、電熱線の発熱量から計算した値よりも小さくなった。その理由を簡単に書け。',k:'essay',a:'（例）発生した熱の一部が、水以外（空気や容器など）に逃げたから。',e:'「熱がまわり（空気・容器）に逃げた」という内容があれば○です。'}]},
+'P2-03':{t:'電流と磁界',
+ exLead:'電流と磁界について、次の1〜10の問いに答えなさい。',
+ qa:[['磁石の力がはたらく空間を何という？','磁界'],['磁界の向きは、方位磁針の何極がさす向き？','N極'],['磁力線は何極から出て何極に入る？','N極から出てS極に入る'],['磁力線の間隔がせまいところほど磁界は？','強い'],['まっすぐな導線のまわりにできる磁界の形は？','導線を中心とした同心円状'],['電流の向きと磁界の向きの関係を表す法則は？','右ねじの法則'],['導線に近いほど磁界は強い？弱い？','強い'],['コイルの磁界を強くする方法を3つ','電流を大きくする・巻数を多くする・鉄心を入れる'],['電流が磁界から受ける力の向きを逆にするには？','電流か磁界のどちらか一方の向きを逆にする'],['電流と磁界の向きを両方とも逆にすると、力の向きは？','変わらない'],['電流が磁界から受ける力を利用して回転させる装置は？','モーター'],['モーターで、半回転ごとに電流の向きを切りかえる部分は？','整流子（とブラシ）'],['コイルの中の磁界が変化すると電流が流れる現象は？','電磁誘導'],['電磁誘導で流れる電流を何という？','誘導電流'],['誘導電流を大きくする方法を3つ','磁石を速く動かす・強い磁石にする・巻数を多くする'],['磁石をコイルの中で止めておくと誘導電流は？','流れない'],['向きが一定の電流を何という？','直流'],['向きが周期的に変わる電流を何という？','交流'],['1秒間にくり返す変化の回数を何という？','周波数（単位はHz）'],['西日本の家庭の交流の周波数は？','60Hz']],
+ ex:[
+ {q:'磁界の向きについて正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　方位磁針のN極がさす向き','イ　方位磁針のS極がさす向き','ウ　磁力線のS極から出る向き','エ　電流の流れる向き'],ans:0,a:'ア',e:'磁界の中に置いた方位磁針のN極がさす向きを磁界の向きとします。磁力線はN極から出てS極に入ります。'},
+ {q:'鉛直に立てた導線に下から上へ電流を流した。導線のまわりの磁界の向きは、上から見てどう回る向きか。',k:'choice',o:['ア　時計回り','イ　反時計回り','ウ　導線から外向き'],ans:1,a:'イ',e:'右ねじの法則。ねじが上へ進むように回すと、上から見て反時計回りになります。'},
+ {q:'コイルがつくる磁界を強くする方法として正しくないものを、ア〜エから一つ選べ。',k:'choice',o:['ア　流す電流を大きくする','イ　コイルの巻数を多くする','ウ　コイルに鉄心を入れる','エ　電流の向きを逆にする'],ans:3,a:'エ',e:'電流の向きを逆にすると、磁界の向きが逆になるだけで、強さは変わりません。'},
+ {q:'磁石の間にある導線に電流を流すと、導線は右向きの力を受けた。電流の向きと磁石のN極・S極の向きを両方とも逆にすると、導線が受ける力はどうなるか。',k:'choice',o:['ア　右向き','イ　左向き','ウ　力を受けなくなる'],ans:0,a:'ア',e:'どちらか一方を逆にすると力は逆向きになりますが、両方を逆にすると元と同じ右向きになります。'},
+ {q:'モーターで、コイルが半回転するごとにコイルに流れる電流の向きを切りかえ、同じ向きに回転し続けるようにしている部分を何というか。',k:'term',acc:['整流子','せいりゅうし'],a:'整流子',e:'整流子とブラシのはたらきで、コイルの電流の向きが半回転ごとに入れかわります。'},
+ {q:'コイルに棒磁石を出し入れしてコイルの中の磁界を変化させたとき、コイルに電流が流れる現象を何というか。',k:'term',acc:['電磁誘導','でんじゆうどう'],a:'電磁誘導',e:'このとき流れる電流を誘導電流といいます。発電機はこのしくみを利用しています。'},
+ {q:'コイルに棒磁石のN極を近づけると、検流計の針が右に振れた。検流計の針が右に振れるのはどれか。ア〜ウから一つ選べ。',k:'choice',o:['ア　N極を遠ざける','イ　S極を近づける','ウ　S極を遠ざける'],ans:2,a:'ウ',e:'「N極を近づける」と比べて、極を逆（S極）にし、動かし方も逆（遠ざける）にしているので、向きは元と同じ右になります。'},
+ {q:'電磁誘導で流れる電流を大きくする方法として正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　磁石をゆっくり動かす','イ　巻数の少ないコイルにする','ウ　磁石を速く動かす','エ　磁石をコイルの中で止める'],ans:2,a:'ウ',e:'磁界の変化が速いほど誘導電流は大きくなります。強い磁石・巻数の多いコイルでも大きくなります。'},
+ {q:'向きを逆にした2個の発光ダイオードを並列につなぎ、家庭用のコンセントにつながる電源（交流）につないだ。発光ダイオードのようすとして正しいものを、ア〜ウから一つ選べ。',k:'choice',o:['ア　片方だけが点灯し続ける','イ　2個が交互に点灯する','ウ　どちらも点灯しない'],ans:1,a:'イ',e:'交流は電流の向きが周期的に変わるので、向きの合った方が交互に光ります。直流なら片方だけが点灯し続けます。'},
+ {q:'棒磁石をコイルの中に入れたまま静止させると、検流計の針は振れなかった。その理由を「磁界」という語を使って簡単に書け。',k:'essay',a:'（例）コイルの中の磁界が変化しないから。',e:'誘導電流は、コイルの中の磁界が変化しているときだけ流れます。「磁界が変化しない」という内容があれば○です。'}]},
+'P2-04':{t:'静電気・電流と電子',
+ exLead:'静電気と電流の正体について、次の1〜10の問いに答えなさい。',
+ qa:[['異なる物質をこすり合わせたときに物体にたまる電気は？','静電気'],['こすり合わせたとき物体の間を移動するものは？','電子'],['電子がもつ電気は＋？－？','－'],['電子を受け取った物体は何の電気を帯びる？','－の電気'],['同じ種類の電気を帯びた物体どうしは？','しりぞけ合う'],['異なる種類の電気を帯びた物体どうしは？','引き合う'],['たまった電気が流れ出したり空間を移動したりする現象は？','放電'],['自然界で起こる大規模な放電の例は？','雷'],['気圧を低くした空間に電流が流れる現象は？','真空放電'],['真空放電管の－極から出るものは？','陰極線（電子線）'],['陰極線の正体は？','電子の流れ'],['陰極線の通り道に十字形の金属板を置くとどうなる？','影ができる（陰極線は直進する）'],['電圧を加えた電極板の間で、陰極線はどちら側に曲がる？','＋極側'],['電流の正体は何の移動？','電子'],['導線の中で電子は何極から何極へ移動する？','－極から＋極へ'],['電子の移動の向きと電流の向きの関係は？','逆向き'],['X線・α線・β線・γ線などをまとめて何という？','放射線'],['放射線が物質を通りぬける性質を何という？','透過性'],['放射線が人体に与える影響を表す単位は？','シーベルト（Sv）'],['放射性物質が放射線を出す能力の強さを表す単位は？','ベクレル（Bq）']],
+ ex:[
+ {q:'ストローをティッシュペーパーでこすると、ストローは－の電気を帯びた。このとき、ティッシュペーパーからストローへ移動したものは何か。',k:'term',acc:['電子','でんし'],a:'電子',e:'－の電気をもつ電子が、ティッシュペーパーからストローへ移動しました。'},
+ {q:'1のとき、ティッシュペーパーはどのような電気を帯びるか。ア〜ウから一つ選べ。',k:'choice',o:['ア　＋の電気','イ　－の電気','ウ　電気を帯びない'],ans:0,a:'ア',e:'電子（－）を失ったので、＋の電気の方が多くなり、＋の電気を帯びます。'},
+ {q:'1のストローを2本用意し、1本を糸でつるして、もう1本を近づけた。つるしたストローのようすとして正しいものを、ア〜ウから一つ選べ。',k:'choice',o:['ア　近づけたストローに引き寄せられる','イ　近づけたストローからしりぞく','ウ　動かない'],ans:1,a:'イ',e:'どちらも－の電気を帯びているので、しりぞけ合います。'},
+ {q:'冬にドアノブにさわったときに「パチッ」となるように、たまっていた電気が流れ出したり空間を移動したりする現象を何というか。',k:'term',acc:['放電','ほうでん'],a:'放電',e:'雷も大規模な放電です。'},
+ {q:'真空放電管の－極から出て、蛍光板を光らせる線を何というか。',k:'term',acc:['陰極線','いんきょくせん','電子線'],a:'陰極線（電子線）',e:'陰極線の正体は電子の流れです。'},
+ {q:'図のように、上下の電極板に電圧を加えた。陰極線の曲がり方として正しいものを、ア〜ウから一つ選べ。',k:'choice',o:['ア　上（電極板の＋側）に曲がる','イ　下（電極板の－側）に曲がる','ウ　曲がらずに直進する'],ans:0,a:'ア',e:'陰極線は－の電気をもつ電子の流れなので、＋の電極板に引かれます。',
+  fig:`<svg viewBox="0 0 500 200" role="img" aria-label="真空放電管。左が－極、右が＋極、上の電極板が＋、下の電極板が－"><rect x="40" y="50" width="420" height="120" rx="55" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><line x1="70" y1="85" x2="70" y2="135" stroke="var(--ink)" stroke-width="5"/><line x1="440" y1="90" x2="440" y2="130" stroke="var(--ink)" stroke-width="5"/><rect x="200" y="64" width="110" height="7" fill="var(--ink)"/><rect x="200" y="149" width="110" height="7" fill="var(--ink)"/><line class="ray" x1="76" y1="110" x2="190" y2="110"/><text x="84" y="90">－極</text><text x="428" y="94" text-anchor="end">＋極</text><text x="255" y="40" text-anchor="middle">電極板（＋）</text><text x="255" y="188" text-anchor="middle">電極板（－）</text></svg>`},
+ {q:'導線に電流が流れているとき、導線の中の電子の移動について正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　電源の＋極から－極へ、電流と同じ向きに移動する','イ　電源の－極から＋極へ、電流と逆向きに移動する','ウ　電源の＋極から－極へ、電流と逆向きに移動する','エ　電子は移動しない'],ans:1,a:'イ',e:'電子は－極から＋極へ移動します。電流の向き（＋極→－極）とは逆です。'},
+ {q:'放射線の性質や利用について正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　放射線は人工的にしかつくられない','イ　X線は物質を通りぬける性質を利用して体の内部の検査に使われる','ウ　放射線は目に見える光である','エ　放射線を受けても人体にはまったく影響がない'],ans:1,a:'イ',e:'放射線は自然界にもあり（自然放射線）、目には見えません。たくさん受けると人体に影響が出るおそれがあります。'},
+ {q:'放射線を受けたときの人体への影響の大きさを表す単位を何というか。カタカナで書け。',k:'term',acc:['シーベルト','Sv','sv'],a:'シーベルト（Sv）',e:'放射性物質が放射線を出す能力の強さはベクレル（Bq）で表します。'},
+ {q:'6の実験で陰極線が曲がったことから、陰極線についてどのようなことがわかるか。簡単に書け。',k:'essay',a:'（例）陰極線は－の電気をもつ粒子（電子）の流れであること。',e:'「－の電気をもっている」という内容があれば○です。'}]},
+'P3-01':{t:'力のつり合いと合力・分力・圧力',src:'京都府教育委員会 公立高校入試問題（リセマム掲載、2024年度）',
+ exLead:'力の合成・分解と圧力・浮力について、次の1〜10の問いに答えなさい。',
+ qa:[['2つの力と同じはたらきをする1つの力を何という？','合力'],['一直線上で同じ向きの3Nと4Nの合力は？','7N'],['一直線上で反対向きの5Nと3Nの合力は？','5Nの向きに2N'],['角度のある2力の合力の求め方は？','2力を2辺とする平行四辺形の対角線'],['2力の間の角度を大きくすると合力は？','小さくなる'],['1つの力を2つの力に分けることを何という？','力の分解'],['分けた力を何という？','分力'],['斜面の傾きを大きくすると、斜面に平行な重力の分力は？','大きくなる'],['斜面の傾きを大きくすると、垂直抗力は？','小さくなる'],['斜面に垂直な重力の分力とつり合う力は？','垂直抗力'],['3力がつり合うとき、2力の合力と残りの1力の関係は？','つり合う（大きさが等しく反対向き）'],['2本の糸の間の角度を大きくすると、糸が引く力は？','大きくなる'],['2本の糸の間の角度が120°のとき、糸の力はおもりの重さと比べて？','等しい'],['圧力の単位は？','パスカル（Pa）'],['圧力を求める式は？','面を垂直におす力÷面積'],['1m²は何cm²？','10000cm²'],['水の深さが深いほど水圧は？','大きい'],['浮力が生じる理由は？','物体の下面の水圧が上面より大きいから'],['空気中で2.0N、水中で1.5Nの物体の浮力は？','0.5N'],['物体全体が水中に入った後、深さを変えると浮力は？','変わらない']],
+ ex:[
+ {q:'一直線上で同じ向きにはたらく3.0Nと4.5Nの力の合力は何Nか。',k:'term',acc:['7.5','7.5N'],a:'7.5N',e:'同じ向きなので和をとります。3.0＋4.5＝7.5N。'},
+ {q:'一直線上で反対向きにはたらく6Nと2Nの力の合力の大きさは何Nか。',k:'term',acc:['4','4N'],a:'4N（6Nの力の向き）',e:'反対向きなので差をとり、向きは大きい方の力と同じです。'},
+ {q:'大きさが一定の2つの力の間の角度を大きくしていくと、合力の大きさはどうなるか。ア〜ウから一つ選べ。',k:'choice',o:['ア　大きくなる','イ　小さくなる','ウ　変わらない'],ans:1,a:'イ',e:'平行四辺形をかくと、2力の間の角度が大きいほど対角線は短くなります。'},
+ {q:'斜面上に台車を置き、斜面の傾きを大きくした。台車にはたらく力の変化として正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　斜面に平行な分力は大きくなり、垂直抗力も大きくなる','イ　斜面に平行な分力は大きくなり、垂直抗力は小さくなる','ウ　斜面に平行な分力は小さくなり、垂直抗力は大きくなる','エ　どちらも変わらない'],ans:1,a:'イ',e:'傾きが大きいほど、重力のうち斜面に平行な分力が大きく、斜面に垂直な分力（＝垂直抗力）が小さくなります。重力そのものは変わりません。'},
+ {q:'図のように、おもりを2本の糸A・Bでつるした。糸Aと糸Bの間の角度を大きくすると、糸A・Bがおもりを引く力はそれぞれどうなるか。ア〜ウから一つ選べ。',k:'choice',o:['ア　大きくなる','イ　小さくなる','ウ　変わらない'],ans:0,a:'ア',e:'2本の糸の合力はおもりの重さとつり合うので一定です。合力が同じで2力の間の角度が大きくなると、平行四辺形の2辺（各糸の力）は長くなります。',
+  fig:`<svg viewBox="0 0 400 220" role="img" aria-label="天井から2本の糸AとBでおもりをつるしている"><line class="ln" x1="60" y1="30" x2="340" y2="30"/><g class="hatch"><line x1="80" y1="30" x2="70" y2="20"/><line x1="130" y1="30" x2="120" y2="20"/><line x1="180" y1="30" x2="170" y2="20"/><line x1="230" y1="30" x2="220" y2="20"/><line x1="280" y1="30" x2="270" y2="20"/><line x1="330" y1="30" x2="320" y2="20"/></g><line class="ln" x1="200" y1="130" x2="120" y2="30"/><line class="ln" x1="200" y1="130" x2="280" y2="30"/><line class="ln" x1="200" y1="130" x2="200" y2="160"/><rect x="180" y="160" width="40" height="36" class="body"/><circle class="dot" cx="200" cy="130" r="3.5"/><text x="140" y="90">A</text><text x="252" y="90">B</text><text x="200" y="183" text-anchor="middle" class="s">おもり</text></svg>`},
+ {q:'重さ4.0Nのおもりを2本の糸でつるし、2本の糸の間の角度を120°にした。1本の糸がおもりを引く力は何Nか。',k:'term',acc:['4','4N','4.0','4.0N'],a:'4.0N',e:'角度が120°のとき、2本の糸の力とおもりの重さを表す矢印は、ひし形を2つの正三角形に分けた形になり、すべて同じ長さになります。'},
+ {q:'重さ12Nの直方体を、面積0.04m²の面を下にして床に置いた。床が受ける圧力は何Paか。',k:'term',acc:['300','300Pa'],a:'300Pa',e:'圧力＝12÷0.04＝300Pa です。'},
+ {q:'ばねばかりにつるした物体の値は、空気中で1.6N、物体全体を水中に入れたときに1.1Nだった。物体にはたらく浮力は何Nか。',k:'term',acc:['0.5','0.5N','0.50','0.50N'],a:'0.5N',e:'浮力＝1.6－1.1＝0.5N です。'},
+ {q:'8の物体全体を水中に入れたまま、さらに深く沈めた（底にはつけない）。ばねばかりの値はどうなるか。ア〜ウから一つ選べ。',k:'choice',o:['ア　大きくなる','イ　小さくなる','ウ　変わらない'],ans:2,a:'ウ',e:'浮力の大きさは水中にある部分の体積で決まり、全体が水中に入ったあとは深さに関係しません。'},
+ {q:'水中の物体に上向きの浮力がはたらくのはなぜか。「水圧」という語を使って簡単に書け。',k:'essay',a:'（例）物体の下の面にはたらく水圧が、上の面にはたらく水圧よりも大きいから。',e:'水圧は深いほど大きいので、下面を上におす力が上面を下におす力より大きくなります。'}]},
+'P3-02':{t:'物体の運動',src:'京都府・東京都の公立高校入試問題（リセマム掲載、京都2024・東京2022・2024年度）',
+ exLead:'物体の運動について、次の1〜10の問いに答えなさい。',
+ qa:[['速さを求める式は？','速さ＝移動距離÷時間'],['全体を一定の速さで動いたと考えて求めた速さは？','平均の速さ'],['ごく短い時間の移動距離から求めた速さは？','瞬間の速さ'],['1秒間に60回打点する記録タイマーで、6打点は何秒？','0.1秒'],['1秒間に50回打点する記録タイマーで、0.1秒は何打点？','5打点'],['0.1秒間に4.5cm進んだときの平均の速さは？','45cm/s'],['記録テープの打点の間隔が広いほど速さは？','速い'],['一定の速さで一直線上を進む運動は？','等速直線運動'],['等速直線運動で、移動距離と時間の関係は？','比例'],['20cm/sの等速直線運動で5秒間に進む距離は？','100cm'],['斜面を下る物体の速さはどう変わる？','一定の割合で増える'],['斜面の傾きを大きくすると、速さの増え方は？','大きくなる'],['斜面の傾きが90°のときの運動は？','自由落下'],['斜面を上る物体の速さはどう変わる？','だんだん小さくなる'],['力がはたらかないとき、運動している物体はどうなる？','等速直線運動を続ける'],['物体が運動の状態を続けようとする性質は？','慣性'],['急発進したバスの乗客はどちらに倒れそうになる？','後ろ'],['作用と反作用の大きさと向きの関係は？','大きさが等しく向きが反対（一直線上）'],['作用・反作用は1つの物体にはたらく？2つの物体？','2つの物体（たがいに）'],['「手が壁をおす力」の反作用は？','壁が手をおす力']],
+ ex:[
+ {q:'台車が3.0秒間に180cm移動した。この間の台車の平均の速さは何cm/sか。',k:'term',acc:['60','60cm/s'],a:'60cm/s',e:'速さ＝180÷3.0＝60cm/s です。'},
+ {q:'1秒間に60回打点する記録タイマーで台車の運動を記録した。6打点ごとに区切ったテープの1本の長さが4.2cmだった。この0.1秒間の平均の速さは何cm/sか。',k:'term',acc:['42','42cm/s'],a:'42cm/s',e:'6打点＝0.1秒。4.2÷0.1＝42cm/s です。'},
+ {q:'30cm/sで等速直線運動をしている物体は、4.0秒間に何cm進むか。',k:'term',acc:['120','120cm'],a:'120cm',e:'移動距離＝速さ×時間＝30×4.0＝120cm です。'},
+ {q:'斜面を下る台車の速さと時間の関係を表したグラフとして最も適当なものを、ア〜エから一つ選べ。',k:'choice',o:['ア　横軸に平行な直線','イ　原点を通り右上がりの直線','ウ　右下がりの直線','エ　縦軸に平行な直線'],ans:1,a:'イ',e:'斜面を下る間は、斜面に平行な一定の力がはたらき続けるので、速さは時間に比例して増えます。'},
+ {q:'斜面を下る小球を0.1秒ごとに記録した。0.1秒ごとの区間の移動距離は、3cm、7cm、11cm、15cmと増えた。次の0.1秒間の移動距離は何cmと考えられるか。',k:'term',acc:['19','19cm'],a:'19cm',e:'区間の移動距離は4cmずつ増えています（速さが一定の割合で増えるため）。15＋4＝19cm です。'},
+ {q:'斜面の傾きを大きくして、同じ台車を同じように下らせた。結果として正しいものを、ア〜ウから一つ選べ。',k:'choice',o:['ア　速さの増え方が大きくなる','イ　速さの増え方が小さくなる','ウ　速さの増え方は変わらない'],ans:0,a:'ア',e:'傾きが大きいほど、重力の斜面に平行な分力が大きくなるので、速さの増え方も大きくなります。'},
+ {q:'斜面を上っている小球にはたらく、斜面に平行な力について正しいものを、ア〜エから一つ選べ（摩擦は考えない）。',k:'choice',o:['ア　斜面に平行で上向きの、だんだん小さくなる力','イ　斜面に平行で上向きの一定の力','ウ　斜面に平行で下向きの一定の力','エ　斜面に平行な力ははたらいていない'],ans:2,a:'ウ',e:'上っているときも下っているときも、重力の斜面に平行な分力（斜面に平行で下向きの一定の力）がはたらいています。そのため上る小球の速さはだんだん小さくなります。'},
+ {q:'走っているバスが急に止まると、乗客は前に倒れそうになる。これは物体のもつ何という性質によるものか。',k:'term',acc:['慣性','かんせい'],a:'慣性',e:'乗客の体は、そのまま進み続けようとします（慣性の法則）。'},
+ {q:'ばねばかりで糸を引いて物体を持ち上げた。「ばねばかりが糸を引く力」の反作用はどれか。ア〜エから一つ選べ。',k:'choice',o:['ア　糸がばねばかりを引く力','イ　糸が物体を引く力','ウ　物体にはたらく重力','エ　物体が糸を引く力'],ans:0,a:'ア',e:'作用・反作用は、2つの物体の間で「AがBに」「BがAに」の関係になる力です。ばねばかりと糸の間の力を選びます。'},
+ {q:'なめらかな水平面上で、手ではなした台車は速さが変わらずに進み続けた。その理由を「力」という語を使って簡単に書け。',k:'essay',a:'（例）台車の運動の向きに力がはたらいていないので、慣性によって等速直線運動を続けるから。',e:'「運動の向きに力がはたらいていない（力がつり合っている）」という内容があれば○です。'}]},
+'P3-03':{t:'仕事とエネルギー',src:'東京都教育委員会 公立高校入試問題（リセマム掲載、2022・2024年度）',
+ exLead:'仕事とエネルギーについて、次の1〜10の問いに答えなさい。ただし、100gの物体にはたらく重力の大きさを1Nとし、摩擦や空気の抵抗、滑車やひもの重さは考えないものとする。',
+ qa:[['仕事を求める式は？','仕事＝力の大きさ×力の向きに動いた距離'],['仕事の単位は？','ジュール（J）'],['10Nの物体を2m持ち上げる仕事は？','20J'],['物を持ったまま静止しているときの仕事は？','0J'],['道具を使っても仕事の大きさは変わらないことを何という？','仕事の原理'],['動滑車1個を使うと、引く力は何倍？','2分の1'],['動滑車1個を使うと、ひもを引く距離は何倍？','2倍'],['定滑車のはたらきは？','力の向きを変える（力の大きさは変わらない）'],['1秒間あたりにする仕事を何という？','仕事率'],['仕事率の単位は？','ワット（W）'],['100Jの仕事を20秒でしたときの仕事率は？','5W'],['ほかの物体に仕事をすることができる能力を何という？','エネルギー'],['高いところにある物体がもつエネルギーは？','位置エネルギー'],['位置エネルギーを大きくするには？','高さを高くする・質量を大きくする'],['運動している物体がもつエネルギーは？','運動エネルギー'],['運動エネルギーを大きくするには？','速さを速くする・質量を大きくする'],['位置エネルギーと運動エネルギーの和を何という？','力学的エネルギー'],['摩擦がないとき力学的エネルギーはどうなる？','一定に保たれる（保存される）'],['振り子で運動エネルギーが最大になる位置は？','最も低い位置'],['摩擦のないレールで放した小球はどこまで上がる？','放した高さと同じ高さ']],
+ ex:[
+ {q:'重さ20Nの物体を、真上に1.5m持ち上げた。このときの仕事は何Jか。',k:'term',acc:['30','30J'],a:'30J',e:'仕事＝20N×1.5m＝30J です。'},
+ {q:'質量600gの物体を、真上に50cm持ち上げた。このときの仕事は何Jか。',k:'term',acc:['3','3J','3.0','3.0J'],a:'3.0J',e:'600g→6N、50cm→0.5m に直して、6×0.5＝3.0J です。'},
+ {q:'理科でいう「仕事」をしているものを、ア〜エから一つ選べ。',k:'choice',o:['ア　重い荷物を持ったまま立ち止まっている','イ　かべを強くおしたが、かべは動かなかった','ウ　かばんを床から机の上まで持ち上げた','エ　ひもでつるした物体を、手で持ったまま静止させている'],ans:2,a:'ウ',e:'力の向きに物体が動いたときだけ仕事をしたことになります。ア・イ・エは物体が動いていないので仕事は0Jです。'},
+ {q:'図のように動滑車を使って、重さ8Nの物体を30cm持ち上げた。ひもを引いた距離は何cmか。',k:'term',acc:['60','60cm'],a:'60cm',e:'動滑車では引く力が半分（4N）になるかわりに、引く距離は2倍の60cmになります。仕事は 4×0.6＝2.4J で、直接持ち上げる 8×0.3＝2.4J と同じです。',
+  fig:`<svg viewBox="0 0 300 250" role="img" aria-label="天井につけたひもを動滑車にかけ、物体をつるして手でひもを引き上げる"><line class="ln" x1="60" y1="20" x2="240" y2="20"/><g class="hatch"><line x1="80" y1="20" x2="70" y2="10"/><line x1="120" y1="20" x2="110" y2="10"/><line x1="160" y1="20" x2="150" y2="10"/><line x1="200" y1="20" x2="190" y2="10"/><line x1="240" y1="20" x2="230" y2="10"/></g><polyline class="ln" points="130,20 130,150"/><path class="ln" d="M130,150 A20,20 0 0,0 170,150"/><line class="ln" x1="170" y1="150" x2="170" y2="60"/><circle cx="150" cy="150" r="20" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><circle class="dot" cx="150" cy="150" r="3"/><line class="ln" x1="150" y1="150" x2="150" y2="190"/><rect x="126" y="190" width="48" height="40" class="body"/><text x="150" y="215" text-anchor="middle" class="s">8N</text><line class="force" x1="170" y1="75" x2="170" y2="35" marker-end="url(#ar)"/><text x="180" y="52" class="r">引く</text></svg>`},
+ {q:'重さ10Nの物体を、長さ1.2mの斜面にそって高さ0.3mまで引き上げた。斜面にそって引く力は何Nか。',k:'term',acc:['2.5','2.5N'],a:'2.5N',e:'仕事の原理より、10×0.3＝3J。斜面にそって1.2m引くので、力＝3÷1.2＝2.5N です。'},
+ {q:'ある仕事を12秒間でしたところ、仕事の大きさは60Jだった。このときの仕事率は何Wか。',k:'term',acc:['5','5W'],a:'5W',e:'仕事率＝60÷12＝5W です。'},
+ {q:'振り子のおもりをAの位置から静かに放したところ、最も低い位置Bを通り、反対側のCまで上がった。運動エネルギーが最も大きい位置と、Cの高さの組み合わせとして正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　A、Aより低い','イ　B、Aと同じ','ウ　B、Aより高い','エ　C、Aと同じ'],ans:1,a:'イ',e:'最も低いBで位置エネルギーが最小、運動エネルギーが最大になります。力学的エネルギーが保存されるので、CはAと同じ高さです。'},
+ {q:'同じ高さから、質量が異なる2つの小球を同じ斜面に放した。斜面を下りきったときの速さについて正しいものを、ア〜ウから一つ選べ。',k:'choice',o:['ア　質量が大きい小球の方が速い','イ　質量が小さい小球の方が速い','ウ　どちらも同じ'],ans:2,a:'ウ',e:'下りきったときの速さは、放した高さで決まり、質量には関係しません。ただし、質量が大きい方が運動エネルギーは大きくなります。'},
+ {q:'摩擦のないレールの上で、高さ9cmの位置から小球を静かに放した。レールの反対側で、小球はどの高さまで上がるか。',k:'term',acc:['9','9cm'],a:'9cm',e:'力学的エネルギーが保存されるので、レールの形にかかわらず、放した高さと同じ9cmまで上がります。'},
+ {q:'実際の振り子では、おもりが上がる高さがしだいに低くなっていく。その理由を「力学的エネルギー」という語を使って簡単に書け。',k:'essay',a:'（例）空気の抵抗や摩擦によって、力学的エネルギーの一部が熱や音などのエネルギーに変わるから。',e:'「力学的エネルギーの一部がほかのエネルギー（熱・音など）に変わる（減る）」という内容があれば○です。'}]},
+'P3-04':{t:'エネルギーの変換と保存',
+ exLead:'エネルギーの変換と発電について、次の1〜10の問いに答えなさい。',
+ qa:[['化学変化によって取り出せるエネルギーは？','化学エネルギー'],['変形したばねやゴムがもつエネルギーは？','弾性エネルギー'],['光電池は何エネルギーを何エネルギーに変える？','光エネルギーを電気エネルギー'],['モーターは何エネルギーを何エネルギーに変える？','電気エネルギーを運動エネルギー'],['発電機は何エネルギーを何エネルギーに変える？','運動エネルギーを電気エネルギー'],['乾電池は何エネルギーを電気エネルギーに変える？','化学エネルギー'],['光合成は光エネルギーを何エネルギーに変える？','化学エネルギー'],['エネルギーの総量が変わらないことを何という？','エネルギーの保存（エネルギー保存の法則）'],['目的のエネルギーに変換された割合を何という？','変換効率'],['100Jの電気で25Jの光が得られたときの変換効率は？','25%'],['白熱電球とLED電球で、熱に変わる割合が小さいのは？','LED電球'],['物体の中を高温部から低温部へ熱が移動する伝わり方は？','伝導（熱伝導）'],['あたためられた液体や気体が移動して熱が運ばれる伝わり方は？','対流'],['はなれた物体に光や赤外線で熱が伝わる伝わり方は？','放射（熱放射）'],['火力発電のエネルギーの移り変わりは？','化学→熱→運動→電気'],['水力発電はダムの水の何エネルギーを利用する？','位置エネルギー'],['原子力発電で利用するエネルギーは？','核エネルギー'],['石油・石炭・天然ガスをまとめて何という？','化石燃料'],['くり返し利用でき、なくなる心配のないエネルギーは？','再生可能エネルギー'],['再生可能エネルギーの例を3つ','太陽光・風力・水力（地熱・バイオマスなど）']],
+ ex:[
+ {q:'光電池（太陽電池）でのエネルギーの変換として正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　電気エネルギー → 光エネルギー','イ　光エネルギー → 電気エネルギー','ウ　化学エネルギー → 電気エネルギー','エ　光エネルギー → 化学エネルギー'],ans:1,a:'イ',e:'光電池は光エネルギーを電気エネルギーに変えます。アはLEDや電灯、ウは乾電池、エは光合成です。'},
+ {q:'コイルや磁石を回転させ、電磁誘導を利用して運動エネルギーを電気エネルギーに変える装置を何というか。',k:'term',acc:['発電機','はつでんき'],a:'発電機',e:'モーターは逆に、電気エネルギーを運動エネルギーに変えます。'},
+ {q:'火力発電でのエネルギーの移り変わりとして正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　化学 → 熱 → 運動 → 電気','イ　熱 → 化学 → 運動 → 電気','ウ　位置 → 運動 → 電気','エ　核 → 熱 → 運動 → 電気'],ans:0,a:'ア',e:'燃料の化学エネルギーを燃焼で熱に変え、水蒸気でタービンを回し（運動）、発電機で電気に変えます。ウは水力、エは原子力です。'},
+ {q:'水力発電では、ダムにためた水がもつ何エネルギーを利用しているか。',k:'term',acc:['位置エネルギー','位置','いちエネルギー'],a:'位置エネルギー',e:'高いところの水を落として、位置エネルギー → 運動エネルギー → 電気エネルギーと変換します。'},
+ {q:'ある電球に100Jの電気エネルギーを与えたところ、15Jの光エネルギーが得られた。この電球の変換効率は何%か。',k:'term',acc:['15','15%'],a:'15%',e:'15÷100×100＝15%。残りの85Jは主に熱エネルギーになります。'},
+ {q:'同じ明るさの白熱電球とLED電球を比べた。LED電球の方が消費電力が小さい理由として最も適当なものを、ア〜ウから一つ選べ。',k:'choice',o:['ア　電気エネルギーのうち熱に変わる割合が小さく、変換効率が高いから','イ　エネルギーの総量が減るから','ウ　光エネルギーを電気エネルギーに変えているから'],ans:0,a:'ア',e:'どちらもエネルギーの総量は保存されますが、LEDは熱として逃げる割合が小さく、少ない電気エネルギーで同じ光が得られます。'},
+ {q:'ストーブの前に立つと、空気があたたまる前でも顔があたたかく感じる。このような熱の伝わり方を何というか。',k:'term',acc:['放射','熱放射','ほうしゃ'],a:'放射（熱放射）',e:'赤外線などで熱が直接伝わります。なべの取っ手が熱くなるのは伝導、部屋全体があたたまるのは対流です。'},
+ {q:'再生可能エネルギーにあてはまらないものを、ア〜エから一つ選べ。',k:'choice',o:['ア　太陽光','イ　風力','ウ　地熱','エ　天然ガス'],ans:3,a:'エ',e:'天然ガスは化石燃料で、埋蔵量に限りがあります。'},
+ {q:'エネルギーが変換されるとき、熱や音なども含めたエネルギーの総量は変わらない。このことを何というか。',k:'term',acc:['エネルギーの保存','エネルギー保存の法則','エネルギー保存','エネルギーの保存の法則'],a:'エネルギーの保存（エネルギー保存の法則）',e:'目的以外のエネルギーにも変わるので、目的のエネルギーだけを見ると減ったように見えます。'},
+ {q:'化石燃料を使う火力発電の問題点を一つ、簡単に書け。',k:'essay',a:'（例）化石燃料は埋蔵量に限りがある。／燃やすと二酸化炭素が出る。',e:'「資源に限りがある」「二酸化炭素（温室効果ガス）を出す」のどちらかがあれば○です。'}]},
+'C1-01':{t:'物質の区別',
+ exLead:'物質の性質と区別について、次の1〜10の問いに答えなさい。',
+ qa:[['石灰石にうすい塩酸を加えると出る気体は？','二酸化炭素'],['水に少し溶けて弱いアルカリ性を示す白い粉末（重曹）は？','炭酸水素ナトリウム'],['使う目的や形に注目したときの「もの」を何という？','物体'],['材料に注目したときの「もの」を何という？','物質'],['炭素をふくむ物質を何という？','有機物'],['有機物を燃やすと発生する気体は？','二酸化炭素'],['二酸化炭素を確かめる液体は？','石灰水（白くにごる）'],['炭素や二酸化炭素は有機物？無機物？','無機物'],['砂糖・食塩・デンプンのうち無機物は？','食塩'],['デンプンを確かめる薬品は？','ヨウ素液（青紫色になる）'],['金属をみがくと光る性質は？','金属光沢'],['金属をたたくとうすく広がる性質は？','展性'],['金属を引っぱるとのびる性質は？','延性'],['磁石につくのは金属に共通の性質？','共通ではない（鉄など一部）'],['物質1cm³あたりの質量を何という？','密度'],['密度を求める式は？','密度＝質量÷体積'],['質量54g・体積20cm³の物質の密度は？','2.7g/cm³'],['物体が液体に浮くのはどんなとき？','物体の密度が液体の密度より小さいとき'],['メスシリンダーの目盛りはどこまで読む？','1目盛りの10分の1まで'],['ガスバーナーの上のねじは？','空気調節ねじ'],['ガスバーナーの炎がオレンジ色のとき足りないものは？','空気'],['ガスバーナーで点火するとき先に開くねじは？','ガス調節ねじ']],
+ ex:[
+ {q:'有機物にあてはまるものを、ア〜エから一つ選べ。',k:'choice',o:['ア　食塩','イ　鉄','ウ　砂糖','エ　二酸化炭素'],ans:2,a:'ウ',e:'砂糖は炭素をふくみ、燃やすと二酸化炭素と水ができる有機物です。二酸化炭素は炭素をふくみますが無機物に分類します。'},
+ {q:'ある白い粉末を燃焼さじにのせて加熱すると、こげて黒くなった。火のついた粉末を集気びんに入れ、火が消えたあとに石灰水を入れてふると、石灰水は白くにごった。この粉末のような物質を何というか。',k:'term',acc:['有機物','ゆうきぶつ'],a:'有機物',e:'燃えて二酸化炭素を出したので、炭素をふくむ有機物です。'},
+ {q:'金属に共通する性質として正しくないものを、ア〜エから一つ選べ。',k:'choice',o:['ア　電気をよく通す','イ　熱をよく伝える','ウ　磁石につく','エ　みがくと光る'],ans:2,a:'ウ',e:'磁石につくのは鉄など一部の金属だけです。'},
+ {q:'質量が39.5gの金属を、水50.0cm³を入れたメスシリンダーに沈めると、目盛りが55.0cm³になった。この金属の密度は何g/cm³か。',k:'term',acc:['7.9','7.9g/cm3','7.90','7.90g/cm3'],a:'7.9g/cm³',e:'体積は 55.0－50.0＝5.0cm³。密度＝39.5÷5.0＝7.9g/cm³ です。'},
+ {q:'密度0.92g/cm³のポリエチレンの小片と、密度1.05g/cm³のポリスチレンの小片を水に入れた。結果として正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　どちらも浮く','イ　ポリエチレンだけ浮く','ウ　ポリスチレンだけ浮く','エ　どちらも沈む'],ans:1,a:'イ',e:'水の密度（約1.0g/cm³）より小さいポリエチレンは浮き、大きいポリスチレンは沈みます。'},
+ {q:'密度2.7g/cm³のアルミニウム20cm³の質量は何gか。',k:'term',acc:['54','54g'],a:'54g',e:'質量＝密度×体積＝2.7×20＝54g です。'},
+ {q:'メスシリンダーの液面を読むときの方法として正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　液面の最も高いところを、ななめ上から読む','イ　液面の平らなところを、真横から読む','ウ　液面の平らなところを、ななめ下から読む','エ　目盛りの1目盛り単位までしか読まない'],ans:1,a:'イ',e:'水平な台に置き、液面のへこんだ平らなところを真横から見て、1目盛りの10分の1まで読みます。'},
+ {q:'ガスバーナーに点火したところ、炎がオレンジ色だった。青い炎にするための操作として正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　ガス調節ねじをさらに開く','イ　ガス調節ねじをおさえて、空気調節ねじを開く','ウ　空気調節ねじを閉める','エ　元栓を閉める'],ans:1,a:'イ',e:'オレンジ色の炎は空気が不足しています。ガス調節ねじを動かさないようにおさえ、空気調節ねじだけを開きます。'},
+ {q:'同じ質量の物体P・Q・Rの体積は、それぞれ2.5cm³、2.0cm³、1.5cm³だった。水に入れるとPだけが浮いた。物体1個の質量の範囲として正しいものを、ア〜エから一つ選べ。ただし水の密度は1.0g/cm³とする。',k:'choice',o:['ア　1.5gより小さい','イ　1.5gより大きく2.0gより小さい','ウ　2.0gより大きく2.5gより小さい','エ　2.5gより大きい'],ans:2,a:'ウ',e:'Pが浮く → 密度＜1 → 質量＜2.5g。Qが沈む → 密度＞1 → 質量＞2.0g。よって2.0gより大きく2.5gより小さい。'},
+ {q:'密度を調べると物質を見分けることができる理由を簡単に書け。',k:'essay',a:'（例）密度は物質の種類によって決まっていて、物質ごとに値がちがうから。',e:'「密度は物質ごとに決まっている（固有の値）」という内容があれば○です。'}]},
+'C1-02':{t:'気体の性質と発生法',
+ exLead:'気体の性質と発生方法について、次の1〜10の問いに答えなさい。',
+ qa:[['アンモニアのおもな利用（原料）を1つ','肥料の原料'],['空気中に体積で約78%ふくまれる気体は？','窒素'],['空気中に体積で約21%ふくまれる気体は？','酸素'],['酸素を発生させる薬品の組み合わせは？','二酸化マンガンとうすい過酸化水素水'],['酸素を確かめる方法は？','火のついた線香を入れると炎を上げて燃える'],['二酸化炭素を発生させる薬品の組み合わせは？','石灰石とうすい塩酸'],['二酸化炭素を確かめる方法は？','石灰水に通すと白くにごる'],['二酸化炭素の水溶液は何性？','酸性'],['水素を発生させる薬品の組み合わせは？','亜鉛（鉄など）とうすい塩酸'],['物質の中で最も密度が小さい気体は？','水素'],['水素が燃えるとできる物質は？','水'],['アンモニアを発生させる薬品の組み合わせは？','塩化アンモニウムと水酸化カルシウム'],['アンモニアの集め方は？','上方置換法'],['アンモニアの水溶液は何性？','アルカリ性'],['黄緑色で漂白作用のある気体は？','塩素'],['水に溶けにくい気体の集め方は？','水上置換法'],['水に溶けやすく空気より重い気体の集め方は？','下方置換法'],['水上置換法で最初に出てくる気体を集めないのはなぜ？','装置の中の空気が多くふくまれるから'],['刺激臭がある気体を2つ','アンモニア・塩素'],['噴水実験で水が吸い上げられるのは？','フラスコ内の気圧が大気圧より小さくなるから'],['ものを燃やすはたらきのある気体は？','酸素']],
+ ex:[
+ {q:'酸素を発生させるための薬品の組み合わせとして正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　石灰石とうすい塩酸','イ　亜鉛とうすい塩酸','ウ　二酸化マンガンとうすい過酸化水素水','エ　塩化アンモニウムと水酸化カルシウム'],ans:2,a:'ウ',e:'アは二酸化炭素、イは水素、エはアンモニアが発生します。'},
+ {q:'気体を集めた試験管に石灰水を入れてふると、白くにごった。この気体は何か。',k:'term',acc:['二酸化炭素','CO2','にさんかたんそ'],a:'二酸化炭素',e:'二酸化炭素は石灰水を白くにごらせます。'},
+ {q:'水素の性質として正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　刺激臭がある','イ　石灰水を白くにごらせる','ウ　火を近づけると音を立てて燃え、水ができる','エ　水によく溶け、水溶液はアルカリ性を示す'],ans:2,a:'ウ',e:'水素は燃えると水になります。アとエはアンモニア、イは二酸化炭素の性質です。'},
+ {q:'アンモニアの集め方として最も適当なものを書け。',k:'term',acc:['上方置換法','上方置換','じょうほうちかんほう'],a:'上方置換法',e:'アンモニアは水に非常に溶けやすく、空気より密度が小さいので上方置換法で集めます。'},
+ {q:'水上置換法で気体を集めるとき、気体が出はじめてすぐには集めない理由を簡単に書け。',k:'essay',a:'（例）はじめに出てくる気体には、装置の中にあった空気が多くふくまれているから。',e:'「装置（試験管）の中の空気がまざる」という内容があれば○です。'},
+ {q:'表は、気体A〜Cの性質をまとめたものである。Cとして最も適当なものを、ア〜エから一つ選べ。<br>A：においなし・空気より非常に軽い・水に溶けにくい<br>B：においなし・空気より重い・水に少し溶ける<br>C：においあり・空気より軽い・水に非常に溶けやすい',k:'choice',o:['ア　水素','イ　二酸化炭素','ウ　アンモニア','エ　酸素'],ans:2,a:'ウ',e:'刺激臭があり、空気より軽く、水に非常に溶けやすいのはアンモニアです。Aは水素、Bは二酸化炭素です。'},
+ {q:'アンモニアの水溶液にフェノールフタレイン溶液を加えると、何色になるか。',k:'term',acc:['赤色','赤','あか','赤い色'],a:'赤色',e:'アンモニアの水溶液はアルカリ性なので、フェノールフタレイン溶液は赤色になります。'},
+ {q:'アンモニアの噴水実験で、ビーカーの水がフラスコの中に吸い上げられた理由として正しいものを、ア〜ウから一つ選べ。',k:'choice',o:['ア　アンモニアが水に溶けて、フラスコ内の気圧が大気圧より小さくなったから','イ　アンモニアが水と反応して、新しい気体ができたから','ウ　フラスコ内の温度が上がったから'],ans:0,a:'ア',e:'アンモニアが水に溶けるとフラスコ内の気体が減り、気圧が下がります。大気圧に押されて水が入ります。'},
+ {q:'二酸化炭素を水上置換法でも集められる理由として最も適当なものを、ア〜ウから一つ選べ。',k:'choice',o:['ア　空気より軽いから','イ　水に少し溶けるが、溶ける量が多くないから','ウ　水に非常によく溶けるから'],ans:1,a:'イ',e:'二酸化炭素は水に少し溶けますが、集めるのに困るほどではないので、水上置換法でも集められます（下方置換法でもよい）。'},
+ {q:'黄緑色で刺激臭があり、漂白作用や殺菌作用をもつ気体は何か。',k:'term',acc:['塩素','Cl2','えんそ'],a:'塩素',e:'塩酸や塩化銅水溶液を電気分解すると、陽極から発生します（C2-01・C3-01）。'}]},
+'C1-03':{t:'水溶液の性質',src:'東京都教育委員会 公立高校入試問題（リセマム掲載、2024年度）',
+ exLead:'水溶液の性質について、次の1〜10の問いに答えなさい。必要があれば、テキストの溶解度の表を使ってよい。',
+ qa:[['塩化ナトリウムの結晶の形は？','立方体'],['ミョウバンの結晶の形は？','正八面体'],['気体は水温が高いほど水に溶けやすい？溶けにくい？','溶けにくい'],['液体に溶けている物質を何という？','溶質'],['溶質を溶かしている液体を何という？','溶媒'],['溶質が溶媒に溶けた液全体を何という？','溶液'],['溶媒が水の溶液を何という？','水溶液'],['水溶液の濃さはどこでも同じ？','同じ（均一）'],['質量パーセント濃度を求める式は？','溶質の質量÷溶液の質量×100'],['食塩10gを水90gに溶かしたときの濃度は？','10%'],['10%の食塩水300g中の食塩は？','30g'],['物質がそれ以上溶けない水溶液を何という？','飽和水溶液'],['100gの水に溶ける物質の最大の質量を何という？','溶解度'],['溶解度は何によって変わる？','物質の種類と温度'],['温度によって溶解度がほとんど変わらない物質は？','塩化ナトリウム'],['規則正しい形の固体を何という？','結晶'],['一度溶かした物質を再び結晶として取り出すことを何という？','再結晶'],['塩化ナトリウムの結晶を取り出すのに適した方法は？','水を蒸発させる'],['硝酸カリウムの結晶を取り出すのに適した方法は？','水溶液を冷やす'],['冷やして結晶が出はじめるまでの濃度は？','変わらない'],['固体と液体を分ける操作は？','ろ過'],['ろ過で液を注ぐときに使う器具は？','ガラス棒'],['ろうとのあしはどうする？','長い方をビーカーの壁につける']],
+ ex:[
+ {q:'砂糖25gを水100gに溶かした。この砂糖水の質量パーセント濃度は何%か。',k:'term',acc:['20','20%'],a:'20%',e:'溶液の質量は 25＋100＝125g。25÷125×100＝20% です。'},
+ {q:'質量パーセント濃度12%の食塩水を250gつくるのに必要な食塩は何gか。',k:'term',acc:['30','30g'],a:'30g',e:'250×12÷100＝30g。水は 250－30＝220g です。'},
+ {q:'水溶液の性質として正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　時間がたつと、溶質が下の方にたまる','イ　濃さは下の方ほど濃い','ウ　色がついていても、すき通っている','エ　溶かすと全体の質量は小さくなる'],ans:2,a:'ウ',e:'水溶液は透明で、濃さはどこも同じです。溶かしても全体の質量は変わりません。'},
+ {q:'60℃の水100gに硝酸カリウムを80g溶かし、20℃まで冷やした。出てくる結晶は何gか。20℃の溶解度は32gとする。',k:'term',acc:['48','48g'],a:'48g',e:'20℃では32gまでしか溶けないので、80－32＝48gが結晶になります。'},
+ {q:'60℃の硝酸カリウムの飽和水溶液の質量パーセント濃度は何%か。60℃の溶解度は109gとし、小数第1位を四捨五入して整数で答えよ。',k:'term',acc:['52','52%'],a:'52%',e:'水100gに109g溶けるので、溶液は209g。109÷209×100＝52.15…→52% です。'},
+ {q:'20℃の水50gに、塩化ナトリウムは最大何g溶けるか。20℃の溶解度は35.8gとする。',k:'term',acc:['17.9','17.9g'],a:'17.9g',e:'水が半分なので、溶ける量も半分の 35.8÷2＝17.9g です。'},
+ {q:'塩化ナトリウムの水溶液から結晶を取り出す方法として最も適当なものを、ア〜ウから一つ選べ。',k:'choice',o:['ア　水溶液を冷やす','イ　水を蒸発させる','ウ　ろ過する'],ans:1,a:'イ',e:'塩化ナトリウムは温度による溶解度の変化が小さいので、冷やしてもほとんど結晶が出ません。水を蒸発させて取り出します。'},
+ {q:'60℃の硝酸カリウム水溶液を冷やしていくとき、結晶が出はじめるまでの、時間と質量パーセント濃度の関係として正しいものを、ア〜ウから一つ選べ。',k:'choice',o:['ア　濃度はだんだん大きくなる','イ　濃度はだんだん小さくなる','ウ　濃度は変わらない'],ans:2,a:'ウ',e:'結晶が出るまでは、溶質の質量も水の質量も変わらないので、濃度は一定です。'},
+ {q:'一度溶かした物質を、溶解度の差を利用して再び結晶として取り出すことを何というか。',k:'term',acc:['再結晶','さいけっしょう'],a:'再結晶',e:'再結晶によって、不純物の少ない物質を取り出すことができます。'},
+ {q:'ろ過をするとき、ろうとのあしの長い方をビーカーの壁につけるのはなぜか。簡単に書け。',k:'essay',a:'（例）液がはねるのを防ぎ、ビーカーの壁を伝わってスムーズに流れるようにするため。',e:'「液がはねないようにする」「液を壁に伝わらせる」のどちらかの内容があれば○です。'}]},
+'C1-04':{t:'状態変化と熱',
+ exLead:'状態変化について、次の1〜10の問いに答えなさい。',
+ qa:[['沸騰している水から出る泡の正体は？','水蒸気'],['赤ワインを蒸留して集めた液の色は？','無色'],['物質が固体・液体・気体とすがたを変えることを何という？','状態変化'],['状態変化で変わらないものは？','質量（粒子の数）'],['状態変化で変わるものは？','体積（粒子の間隔）'],['多くの物質で、液体が固体になると体積は？','小さくなる'],['水が氷になると体積は？','大きくなる'],['氷が水に浮くのはなぜ？','氷の方が水より密度が小さいから'],['固体のろうを液体のろうに入れるとどうなる？','沈む'],['固体がとけて液体になる温度を何という？','融点'],['液体が沸騰して気体になる温度を何という？','沸点'],['水の融点と沸点は？','0℃と100℃'],['とけている間の温度は？','一定'],['物質の量を2倍にすると沸点は？','変わらない'],['2種類以上の物質が混ざったものを何という？','混合物'],['1種類の物質でできたものを何という？','純粋な物質（純物質）'],['混合物の沸点の特徴は？','はっきり決まらない（温度が一定にならない）'],['液体を沸騰させ、出てくる気体を冷やして液体を取り出す方法は？','蒸留'],['蒸留で急な沸騰を防ぐために入れるものは？','沸騰石'],['蒸留で温度計の球部はどこに置く？','枝の付け根の高さ'],['水とエタノールの混合物を蒸留すると先に出てくるのは？','エタノール（を多くふくむ液体）'],['エタノールの沸点は約何℃？','約78℃']],
+ ex:[
+ {q:'物質が状態変化するときの粒子のようすについて、最も適当なものを、ア〜エから一つ選べ。',k:'choice',o:['ア　粒子の数が変化している','イ　粒子が別の物質に変化している','ウ　粒子の大きさが変化している','エ　粒子どうしの間隔が変化している'],ans:3,a:'エ',e:'状態変化では、粒子の数や大きさは変わらず、粒子どうしの間隔（並び方・運動）が変わります。'},
+ {q:'ビーカーに入れた液体のろうを冷やして固体にした。質量と体積の変化として正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　質量も体積も変わらない','イ　質量は変わらず、体積は小さくなる','ウ　質量は小さくなり、体積も小さくなる','エ　質量は変わらず、体積は大きくなる'],ans:1,a:'イ',e:'ろうは固体になると体積が小さくなり、中央がへこみます。質量は変わりません。'},
+ {q:'水が氷になったとき、密度はどうなるか。「大きくなる」「小さくなる」「変わらない」のいずれかで答えよ。',k:'term',acc:['小さくなる','小さくなった'],a:'小さくなる',e:'質量は変わらず体積が大きくなるので、密度（質量÷体積）は小さくなります。'},
+ {q:'固体の物質を加熱したときの、固体がとけて液体になる温度を何というか。',k:'term',acc:['融点','ゆうてん'],a:'融点',e:'液体が沸騰して気体になる温度は沸点です。'},
+ {q:'表の物質A〜Cのうち、100℃で気体であるものを一つ選び、記号で書け。<br>A：融点－115℃・沸点78℃<br>B：融点17℃・沸点118℃<br>C：融点801℃・沸点1413℃',k:'choice',o:['A','B','C'],ans:0,a:'A',e:'100℃が沸点より高い物質は気体です。Aは沸点78℃なので気体、Bは液体、Cは固体です。'},
+ {q:'ある固体の物質を加熱し、温度が一定になっている時間を調べた。物質の質量を2倍にして同じ火力で加熱したときのようすとして正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　一定になる時間は長くなり、そのときの温度は高くなる','イ　一定になる時間は長くなり、そのときの温度は変わらない','ウ　一定になる時間は変わらず、そのときの温度は高くなる','エ　どちらも変わらない'],ans:1,a:'イ',e:'融点は物質の量に関係しません。量が多い分、とけ終わるまでの時間が長くなります。'},
+ {q:'液体を沸騰させて出てくる気体を冷やし、再び液体として取り出す方法を何というか。',k:'term',acc:['蒸留','じょうりゅう'],a:'蒸留',e:'沸点のちがいを利用して、混合物を分けることができます。'},
+ {q:'水とエタノールの混合物を蒸留し、出てきた液体を順に3本の試験管に集めた。1本目の液体の性質として最も適当なものを、ア〜ウから一つ選べ。',k:'choice',o:['ア　においがなく、火をつけても燃えない','イ　エタノールのにおいが強く、火をつけると燃える','ウ　3本とも同じ性質である'],ans:1,a:'イ',e:'沸点の低いエタノールが先に多く出てくるので、1本目はエタノールを多くふくみます。'},
+ {q:'混合物を加熱したときの温度変化の特徴として正しいものを、ア〜ウから一つ選べ。',k:'choice',o:['ア　沸騰している間、温度は一定である','イ　沸騰しはじめても、温度はゆるやかに上がり続ける','ウ　加熱しても温度は変わらない'],ans:1,a:'イ',e:'混合物は沸点がはっきり決まらず、純粋な物質のように温度が一定になる部分がはっきり現れません。'},
+ {q:'蒸留の実験で、液体に沸騰石を入れる理由を簡単に書け。',k:'essay',a:'（例）液体が急に沸騰する（突沸する）のを防ぐため。',e:'「急な沸騰を防ぐ」という内容があれば○です。'}]},
+'C2-01':{t:'物質の成り立ち',
+ exLead:'物質の成り立ちについて、次の1〜10の問いに答えなさい。',
+ qa:[['炭酸水素ナトリウムの熱分解でできる3つの物質は単体？化合物？','すべて化合物'],['1種類の物質が2種類以上の物質に分かれる変化を何という？','分解'],['加熱による分解を何という？','熱分解'],['炭酸水素ナトリウムを加熱するとできる3つの物質は？','炭酸ナトリウム・水・二酸化炭素'],['水を確かめる紙と色の変化は？','塩化コバルト紙が青色から赤色（桃色）'],['炭酸水素ナトリウムを加熱するとき試験管の口を下げるのは？','できた水が加熱部分に流れて試験管が割れるのを防ぐため'],['酸化銀を加熱するとできる物質は？','銀と酸素'],['水を電気分解すると陰極に発生する気体は？','水素'],['水の電気分解で発生する水素と酸素の体積比は？','2：1'],['物質をつくる最小の粒子を何という？','原子'],['原子の種類を何という？','元素'],['物質の性質を示す最小の粒子で、原子が結びついたものは？','分子'],['銅の元素記号は？','Cu'],['ナトリウムの元素記号は？','Na'],['Feは何の元素記号？','鉄'],['二酸化炭素の化学式は？','CO2'],['1種類の元素だけでできている物質を何という？','単体'],['2種類以上の元素でできている物質を何という？','化合物'],['空気や食塩水のように物質が混ざったものは？','混合物'],['化学反応式で左右そろえるものは？','原子の種類と数'],['水の電気分解の化学反応式は？','2H₂O → 2H₂ ＋ O₂']],
+ ex:[
+ {q:'炭酸水素ナトリウムを試験管に入れて加熱するとき、試験管の口を少し下げる理由を簡単に書け。',k:'essay',a:'（例）発生した水が加熱部分に流れこんで、試験管が割れるのを防ぐため。',e:'「水が加熱部分に流れて試験管が割れるのを防ぐ」という内容があれば○です。'},
+ {q:'炭酸水素ナトリウムを加熱したとき、試験管の口付近についた液体に塩化コバルト紙をつけた。紙の色の変化として正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　青色→赤色','イ　赤色→青色','ウ　青色→緑色','エ　白色→青色'],ans:0,a:'ア',e:'塩化コバルト紙は水にふれると青色から赤色（桃色）に変わります。'},
+ {q:'炭酸水素ナトリウムと、加熱後に残った炭酸ナトリウムを比べた。炭酸ナトリウムの性質として正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　水に溶けにくく、フェノールフタレイン溶液でうすい赤色','イ　水に溶けにくく、フェノールフタレイン溶液で濃い赤色','ウ　水に溶けやすく、フェノールフタレイン溶液でうすい赤色','エ　水に溶けやすく、フェノールフタレイン溶液で濃い赤色'],ans:3,a:'エ',e:'炭酸ナトリウムは炭酸水素ナトリウムより水に溶けやすく、水溶液は強いアルカリ性を示します。'},
+ {q:'黒色の酸化銀を加熱すると気体が発生し、白色の物質が残った。発生した気体は何か。',k:'term',acc:['酸素','O2','さんそ'],a:'酸素',e:'2Ag₂O → 4Ag ＋ O₂。火のついた線香を入れると激しく燃えます。'},
+ {q:'水に水酸化ナトリウムを少量溶かして電気分解した。陰極に発生した気体の体積は、陽極に発生した気体の体積の約何倍か。',k:'term',acc:['2','2倍','約2倍'],a:'約2倍',e:'陰極に水素、陽極に酸素が、体積比2：1で発生します。'},
+ {q:'元素記号が「Mg」である元素の名前を書け。',k:'term',acc:['マグネシウム'],a:'マグネシウム',e:'Mn（マンガン）などとまちがえないようにしましょう。'},
+ {q:'単体であるものを、ア〜エから一つ選べ。',k:'choice',o:['ア　水','イ　二酸化炭素','ウ　酸素','エ　塩化ナトリウム'],ans:2,a:'ウ',e:'酸素（O₂）は1種類の元素（O）だけでできた単体です。ほかは2種類以上の元素でできた化合物です。'},
+ {q:'分子をつくらない物質を、ア〜エから一つ選べ。',k:'choice',o:['ア　水素','イ　水','ウ　二酸化炭素','エ　銅'],ans:3,a:'エ',e:'銅などの金属は、たくさんの原子が規則正しく並んでいて、分子というまとまりをつくりません。'},
+ {q:'水の電気分解を表す化学反応式として正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　H₂O → H₂ ＋ O','イ　H₂O → H₂ ＋ O₂','ウ　2H₂O → 2H₂ ＋ O₂','エ　2H₂O → H₂ ＋ 2O₂'],ans:2,a:'ウ',e:'左辺は H が4個・O が2個、右辺も H が4個・O が2個でそろっています。'},
+ {q:'混合物であるものを、ア〜エから一つ選べ。',k:'choice',o:['ア　空気','イ　鉄','ウ　水','エ　アンモニア'],ans:0,a:'ア',e:'空気は窒素や酸素などが混ざった混合物です。'}]},
+'C2-02':{t:'化学変化と物質の質量',
+ exLead:'化学変化と物質の質量について、次の1〜10の問いに答えなさい。ただし、銅と酸素は4：1、マグネシウムと酸素は3：2の質量の比で結びつくものとする。',
+ qa:[['炭素が酸化銅を還元できるのはなぜ？','炭素が銅より酸素と結びつきやすいから'],['マグネシウムを二酸化炭素の中で燃やすとできる物質は？','酸化マグネシウムと炭素'],['鉄と硫黄が結びついてできる物質は？','硫化鉄'],['鉄と硫黄の加熱前後で磁石につくのはどちら？','加熱前（混合物）'],['硫化鉄にうすい塩酸を加えると発生する気体は？','硫化水素'],['物質が酸素と結びつく化学変化を何という？','酸化'],['熱や光を出す激しい酸化を何という？','燃焼'],['銅を加熱してできる黒色の物質は？','酸化銅'],['マグネシウムを燃焼させてできる白色の物質は？','酸化マグネシウム'],['銅の酸化の化学反応式は？','2Cu ＋ O₂ → 2CuO'],['酸化物から酸素をうばう化学変化を何という？','還元'],['酸化銅と炭素を加熱するとできる物質は？','銅と二酸化炭素'],['還元と同時に起こる化学変化は？','酸化'],['化学変化の前後で全体の質量が変わらない法則は？','質量保存の法則'],['質量保存の法則が成り立つ理由は？','原子の種類と数が変わらないから'],['密閉容器で気体が発生する反応のあとふたを開けると質量は？','減る'],['銅と結びつく酸素の質量の比は？','銅：酸素＝4：1'],['マグネシウムと結びつく酸素の質量の比は？','マグネシウム：酸素＝3：2'],['銅2.0gからできる酸化銅は？','2.5g'],['マグネシウム0.6gからできる酸化マグネシウムは？','1.0g'],['銅を何回も加熱すると質量が一定になるのはなぜ？','銅がすべて酸素と結びついたから'],['スチールウールを燃やすと質量は？','ふえる']],
+ ex:[
+ {q:'鉄粉と硫黄の混合物を加熱してできた物質に、うすい塩酸を加えた。このときのようすとして正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　においのない水素が発生する','イ　卵のくさったようなにおいの気体が発生する','ウ　二酸化炭素が発生する','エ　何も起こらない'],ans:1,a:'イ',e:'硫化鉄にうすい塩酸を加えると硫化水素（有毒）が発生します。加熱前の混合物では、鉄と塩酸が反応して水素が発生します。'},
+ {q:'銅の粉末1.2gを、質量が変化しなくなるまで加熱した。できた酸化銅は何gか。',k:'term',acc:['1.5','1.5g'],a:'1.5g',e:'銅：酸化銅＝4：5 なので、1.2×5/4＝1.5g です。'},
+ {q:'酸化銅2.0gにふくまれる銅は何gか。',k:'term',acc:['1.6','1.6g'],a:'1.6g',e:'銅：酸化銅＝4：5 なので、2.0×4/5＝1.6g です。'},
+ {q:'マグネシウム0.9gと結びつく酸素は何gか。',k:'term',acc:['0.6','0.6g','0.60','0.60g'],a:'0.6g',e:'マグネシウム：酸素＝3：2 なので、0.9×2/3＝0.6g です。'},
+ {q:'銅の粉末2.0gを加熱したところ、途中で加熱をやめると質量は2.3gになっていた。反応せずに残っている銅は何gか。',k:'term',acc:['0.8','0.8g','0.80','0.80g'],a:'0.8g',e:'結びついた酸素は 2.3－2.0＝0.3g。反応した銅は 0.3×4＝1.2g。残った銅は 2.0－1.2＝0.8g です。'},
+ {q:'酸化銅と炭素の粉末を混ぜて加熱すると、銅と二酸化炭素ができた。このとき酸化銅に起こった化学変化を何というか。',k:'term',acc:['還元','かんげん'],a:'還元',e:'酸化銅は酸素をうばわれた（還元された）。炭素は酸素と結びついた（酸化された）。'},
+ {q:'酸化銅4.0gと炭素の粉末0.3gを混ぜて加熱すると、どちらも過不足なく反応した。発生した二酸化炭素は何gか。',k:'term',acc:['1.1','1.1g','1.10','1.10g'],a:'1.1g',e:'酸化銅4.0gから銅3.2gができる（4：5）ので、酸化銅から出ていった酸素は0.8g。二酸化炭素＝炭素0.3g＋酸素0.8g＝1.1g です。'},
+ {q:'密閉できる容器にうすい塩酸と炭酸水素ナトリウムを入れて全体の質量をはかり、容器を傾けて反応させた。反応後、ふたを閉じたままの質量と、ふたを開けてしばらくしたあとの質量について正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　閉じたまま：変わらない／開けた後：減る','イ　閉じたまま：減る／開けた後：さらに減る','ウ　閉じたまま：ふえる／開けた後：変わらない','エ　閉じたまま：変わらない／開けた後：ふえる'],ans:0,a:'ア',e:'密閉した容器の中では質量保存の法則が成り立ちます。ふたを開けると二酸化炭素が出ていくので軽くなります。'},
+ {q:'一定量のうすい塩酸に炭酸カルシウムを加えたとき、炭酸カルシウム1.0gあたり二酸化炭素が0.44g発生し、2.5g以上加えると二酸化炭素の発生量は1.10gで一定になった。炭酸カルシウムを4.0g加えたとき、溶け残る炭酸カルシウムは何gか。',k:'term',acc:['1.5','1.5g'],a:'1.5g',e:'この量の塩酸と反応できるのは2.5gまでなので、4.0－2.5＝1.5gが溶け残ります。'},
+ {q:'銅の粉末を加熱し、冷えてから質量をはかる操作をくり返すと、やがて質量が変化しなくなった。その理由を「酸素」という語を使って簡単に書け。',k:'essay',a:'（例）銅がすべて酸素と結びついて、それ以上酸素と結びつく銅がなくなったから。',e:'「銅がすべて酸素と結びついた（反応した）」という内容があれば○です。'}]},
+'C2-03':{t:'化学変化と熱',
+ exLead:'化学変化と熱について、次の1〜10の問いに答えなさい。',
+ qa:[['熱を発生してまわりの温度が上がる化学変化を何という？','発熱反応'],['熱を吸収してまわりの温度が下がる化学変化を何という？','吸熱反応'],['化学かいろは何という化学変化を利用している？','鉄の酸化（発熱反応）'],['化学かいろで鉄と結びつく物質は？','空気中の酸素'],['化学かいろの材料を3つ','鉄粉・活性炭・食塩水'],['炭酸水素ナトリウムとクエン酸と水を混ぜると温度は？','下がる'],['炭酸水素ナトリウムとクエン酸の反応で発生する気体は？','二酸化炭素'],['塩化アンモニウムと水酸化バリウムを混ぜると温度は？','下がる'],['塩化アンモニウムと水酸化バリウムの反応で発生する気体は？','アンモニア'],['燃焼は発熱反応？吸熱反応？','発熱反応'],['中和で温度は上がる？下がる？','上がる'],['酸化カルシウムに水を加えると温度は？','上がる'],['鉄と硫黄の反応で加熱をやめても反応が続くのは？','反応で熱が出るから'],['物質がもつエネルギーを何という？','化学エネルギー'],['発熱反応で化学エネルギーは何エネルギーに変わる？','熱エネルギー'],['反応が終わったあと温度はどうなる？','しだいに室温にもどる'],['化学かいろの外袋を開けると反応が始まるのはなぜ？','酸素が入るから'],['ガスコンロの燃焼で取り出しているエネルギーは？','熱エネルギー（と光）'],['吸熱反応の例を1つ','炭酸水素ナトリウムとクエン酸（の反応）'],['発熱反応の例を1つ','鉄粉の酸化（化学かいろ）など']],
+ ex:[
+ {q:'化学変化のとき熱を発生し、まわりの温度が上がる反応を何というか。',k:'term',acc:['発熱反応','はつねつはんのう'],a:'発熱反応',e:'熱を吸収して温度が下がる反応は吸熱反応です。'},
+ {q:'鉄粉と活性炭を混ぜ、食塩水を少し加えてかき混ぜると、温度が上がった。このとき鉄に起こった化学変化として最も適当なものを、ア〜エから一つ選べ。',k:'choice',o:['ア　還元','イ　酸化','ウ　分解','エ　中和'],ans:1,a:'イ',e:'鉄が空気中の酸素と結びつく（酸化する）ときに熱が出ます。化学かいろのしくみです。'},
+ {q:'吸熱反応の例として正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　マグネシウムの燃焼','イ　鉄と硫黄の反応','ウ　炭酸水素ナトリウムとクエン酸に水を加える','エ　塩酸と水酸化ナトリウム水溶液の中和'],ans:2,a:'ウ',e:'炭酸水素ナトリウムとクエン酸の反応では、二酸化炭素が出て温度が下がります。ア・イ・エは発熱反応です。'},
+ {q:'塩化アンモニウムと水酸化バリウムを混ぜたときに発生する、刺激臭のある気体は何か。',k:'term',acc:['アンモニア','NH3'],a:'アンモニア',e:'このとき温度が下がります（吸熱反応）。アンモニアを吸収させるため、水でぬらしたろ紙をかぶせて行います。'},
+ {q:'化学かいろの袋が、使う直前まで空気を通さない袋に入っている理由として最も適当なものを、ア〜ウから一つ選べ。',k:'choice',o:['ア　水が蒸発しないようにするため','イ　酸素にふれて反応が進まないようにするため','ウ　鉄がとけないようにするため'],ans:1,a:'イ',e:'化学かいろは鉄と酸素の反応で発熱するので、酸素にふれないようにしておけば反応しません。'},
+ {q:'物質を燃焼させるとき、物質がもつ何エネルギーが熱エネルギーに変わるか。',k:'term',acc:['化学エネルギー','化学'],a:'化学エネルギー',e:'発熱反応では、物質がもつ化学エネルギーの一部が熱エネルギーとして出ていきます。'},
+ {q:'鉄粉と硫黄の混合物の上部を加熱し、赤くなったところで加熱をやめた。そのあとのようすとして正しいものを、ア〜ウから一つ選べ。',k:'choice',o:['ア　すぐに反応が止まる','イ　反応が全体に広がっていく','ウ　逆向きの反応が起こる'],ans:1,a:'イ',e:'この反応は発熱反応なので、出た熱で次の部分が反応し、全体に広がっていきます。'},
+ {q:'うすい塩酸にうすい水酸化ナトリウム水溶液を加えたときの温度変化として正しいものを、ア〜ウから一つ選べ。',k:'choice',o:['ア　上がる','イ　下がる','ウ　変わらない'],ans:0,a:'ア',e:'中和は発熱反応です（C3-03）。'},
+ {q:'酸化カルシウムに水を加えたときに起こる熱の出入りと、その利用として正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　発熱・加熱式の弁当','イ　発熱・冷却パック','ウ　吸熱・加熱式の弁当','エ　吸熱・冷却パック'],ans:0,a:'ア',e:'酸化カルシウムと水の反応は発熱反応で、ひもを引くと温まる弁当などに利用されています。'},
+ {q:'発熱反応で温度が上がったあと、しばらくすると温度が下がって室温に近づいた。その理由を簡単に書け。',k:'essay',a:'（例）反応が終わって熱が出なくなり、熱がまわりの空気などに逃げていったから。',e:'「反応が終わった」「熱がまわりに逃げた」という内容があれば○です。'}]},
+'C3-01':{t:'水溶液とイオン',src:'東京都教育委員会 公立高校入試問題（リセマム掲載、2023・2024年度）',
+ exLead:'水溶液とイオンについて、次の1〜10の問いに答えなさい。',
+ qa:[['水酸化ナトリウム水溶液を電気分解すると、ナトリウムイオンの数は？','変わらない'],['水溶液に電流が流れる物質を何という？','電解質'],['水溶液に電流が流れない物質の例を2つ','砂糖・エタノール'],['原子の中心にあるものは？','原子核'],['原子核をつくる＋の電気をもつ粒子は？','陽子'],['原子核をつくる電気をもたない粒子は？','中性子'],['原子核のまわりにある－の電気をもつ粒子は？','電子'],['原子全体が電気を帯びないのはなぜ？','陽子と電子の数が等しいから'],['原子が電子を失ってできるイオンは？','陽イオン'],['原子が電子を受け取ってできるイオンは？','陰イオン'],['Cl⁻の名前は？','塩化物イオン'],['OH⁻の名前は？','水酸化物イオン'],['水素イオンの化学式は？','H⁺'],['電解質が水に溶けてイオンに分かれることを何という？','電離'],['塩化ナトリウムの電離式は？','NaCl → Na⁺ ＋ Cl⁻'],['塩化銅の電離式は？','CuCl₂ → Cu²⁺ ＋ 2Cl⁻'],['塩化銅水溶液の電気分解で陰極にできるものは？','銅'],['塩化銅水溶液の電気分解で陽極にできるものは？','塩素'],['陽イオンは陽極・陰極のどちらに引かれる？','陰極'],['塩化銅水溶液を電気分解すると青色はどうなる？','うすくなる'],['塩酸を電気分解すると陰極から出る気体は？','水素']],
+ ex:[
+ {q:'次の水溶液のうち、電流が流れるものを、ア〜エから一つ選べ。',k:'choice',o:['ア　砂糖水','イ　エタノールの水溶液','ウ　食塩水','エ　精製水'],ans:2,a:'ウ',e:'塩化ナトリウム（食塩）は電解質で、水溶液中で Na⁺ と Cl⁻ に電離しています。'},
+ {q:'水に溶かしたときに水溶液に電流が流れる物質を何というか。',k:'term',acc:['電解質','でんかいしつ'],a:'電解質',e:'流れない物質は非電解質です。'},
+ {q:'原子の構造について正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　原子核は－の電気をもつ','イ　電子は＋の電気をもつ','ウ　原子核は陽子と中性子からできている','エ　中性子は＋の電気をもつ'],ans:2,a:'ウ',e:'原子核は＋の陽子と電気をもたない中性子からなり、まわりに－の電子があります。'},
+ {q:'陽イオンのでき方として正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　原子が電子を受け取る','イ　原子が電子を失う','ウ　原子が陽子を受け取る','エ　原子が中性子を失う'],ans:1,a:'イ',e:'－の電子を失うと、＋の電気の方が多くなり、陽イオンになります。'},
+ {q:'Cu²⁺ と表されるイオンの名前を書け。',k:'term',acc:['銅イオン','どうイオン'],a:'銅イオン',e:'銅原子が電子を2個失ってできた陽イオンです。'},
+ {q:'塩化銅が水に溶けて電離したとき、水溶液中の陽イオンと陰イオンの数の比（陽イオン：陰イオン）はどうなるか。ア〜エから一つ選べ。',k:'choice',o:['ア　1：1','イ　1：2','ウ　2：1','エ　1：3'],ans:1,a:'イ',e:'CuCl₂ → Cu²⁺ ＋ 2Cl⁻ なので、陽イオン1個に対して陰イオン2個です。'},
+ {q:'塩化銅水溶液を電気分解したとき、陽極付近から発生する、刺激臭のある気体は何か。',k:'term',acc:['塩素','Cl2','えんそ'],a:'塩素',e:'Cl⁻ が陽極で電子を渡して塩素になります。'},
+ {q:'塩化銅水溶液を電気分解したとき、電極Aに赤色の物質が付着した。電源装置とのつなぎ方を逆にして同じ実験をしたときのようすとして正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　電極Aに銅が付着し、電極Aは陰極である','イ　電極Aに銅が付着し、電極Aは陽極である','ウ　電極Bに銅が付着し、電極Bは陰極である','エ　電極Bに銅が付着し、電極Bは陽極である'],ans:2,a:'ウ',e:'銅はつねに陰極に付着します。つなぎ方を逆にすると、電極Bが陰極になります。'},
+ {q:'うすい塩酸を電気分解したとき、陰極から発生した気体を確かめる方法として最も適当なものを、ア〜エから一つ選べ。',k:'choice',o:['ア　石灰水に通す','イ　火のついたマッチを近づける','ウ　水でぬらした赤色リトマス紙を近づける','エ　赤インクで着色した水に通す'],ans:1,a:'イ',e:'陰極から発生するのは水素なので、火を近づけると音を立てて燃えます。エは陽極の塩素の確かめ方です。'},
+ {q:'塩化銅水溶液を電気分解し続けると、水溶液の青色がうすくなった。その理由を「イオン」という語を使って簡単に書け。',k:'essay',a:'（例）水溶液中の銅イオンが陰極で銅になり、銅イオンが減ったから。',e:'塩化銅水溶液の青色は銅イオンによるものです。「銅イオンが減った」という内容があれば○です。'}]},
+'C3-02':{t:'電池の仕組み',src:'京都府・大阪府の公立高校入試問題（リセマム掲載、京都2023・大阪2024年度）',
+ exLead:'金属のイオンへのなりやすさと電池について、次の1〜10の問いに答えなさい。',
+ qa:[['亜鉛板と銅板をうすい塩酸に入れた電池で、銅板から出る気体は？','水素'],['イオンへのなりやすさで、鉄は亜鉛と銅のどこに入る？','亜鉛と銅の間'],['マグネシウム・亜鉛・銅をイオンになりやすい順に並べると？','マグネシウム＞亜鉛＞銅'],['硫酸銅水溶液に亜鉛板を入れると、亜鉛板の表面に付着するものは？','銅'],['硫酸亜鉛水溶液に銅板を入れるとどうなる？','変化しない'],['化学エネルギーを電気エネルギーに変える装置は？','電池（化学電池）'],['電池をつくるのに必要なものは？','電解質の水溶液と2種類の金属'],['電池の－極になるのはどちらの金属？','イオンになりやすい方'],['ダニエル電池の－極は？','亜鉛板'],['ダニエル電池の＋極は？','銅板'],['ダニエル電池の－極で起こる変化は？','亜鉛が電子を失って亜鉛イオンになる'],['ダニエル電池の＋極で起こる変化は？','銅イオンが電子を受け取って銅になる'],['導線の中を電子はどちらへ移動する？','亜鉛板（－極）から銅板（＋極）へ'],['ダニエル電池のセロハンの役割は？','2つの水溶液がすぐ混ざらないようにし、イオンを通す'],['ダニエル電池を使い続けると亜鉛板は？','うすく（軽く）なる'],['ダニエル電池を使い続けると硫酸銅水溶液の色は？','青色がうすくなる'],['使うと電圧が下がり、もとにもどせない電池は？','一次電池'],['充電してくり返し使える電池は？','二次電池'],['二次電池の例は？','リチウムイオン電池（鉛蓄電池など）'],['水素と酸素の化学変化を利用した電池は？','燃料電池'],['燃料電池の化学反応式は？','2H₂ ＋ O₂ → 2H₂O'],['電子1個を表す記号は？','e⁻']],
+ ex:[
+ {q:'マグネシウム・亜鉛・銅の金属板を、硫酸マグネシウム・硫酸亜鉛・硫酸銅の水溶液にそれぞれ入れると、マグネシウム板には亜鉛と銅が、亜鉛板には銅が付着し、銅板には何も付着しなかった。イオンになりやすい順に並べたものを、ア〜エから一つ選べ。',k:'choice',o:['ア　銅＞亜鉛＞マグネシウム','イ　亜鉛＞マグネシウム＞銅','ウ　マグネシウム＞亜鉛＞銅','エ　マグネシウム＞銅＞亜鉛'],ans:2,a:'ウ',e:'付着する金属（イオンから金属にもどった方）はイオンになりにくく、溶け出した方がなりやすい金属です。'},
+ {q:'硫酸銅水溶液に亜鉛板を入れたときのようすとして正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　亜鉛板に赤色の物質が付着し、水溶液の青色がうすくなる','イ　亜鉛板に赤色の物質が付着し、水溶液の青色がこくなる','ウ　亜鉛板から気体が発生する','エ　変化しない'],ans:0,a:'ア',e:'亜鉛が亜鉛イオンになり、銅イオンが銅になって付着します。銅イオンが減るので青色がうすくなります。'},
+ {q:'ダニエル電池で、－極になるのは亜鉛板と銅板のどちらか。',k:'term',acc:['亜鉛板','亜鉛','あえんばん'],a:'亜鉛板',e:'イオンになりやすい亜鉛が溶けて電子を出すので、亜鉛板が－極です。'},
+ {q:'ダニエル電池にモーターをつないだとき、導線の中の電子の移動と電流の向きの組み合わせとして正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　電子：亜鉛板→銅板／電流：亜鉛板→銅板','イ　電子：亜鉛板→銅板／電流：銅板→亜鉛板','ウ　電子：銅板→亜鉛板／電流：亜鉛板→銅板','エ　電子：銅板→亜鉛板／電流：銅板→亜鉛板'],ans:1,a:'イ',e:'電子は－極（亜鉛板）から＋極（銅板）へ移動し、電流はその逆向きに流れます（P2-04）。'},
+ {q:'ダニエル電池の＋極（銅板）で起こる変化として正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　銅が電子を失って銅イオンになる','イ　銅イオンが電子を受け取って銅になる','ウ　亜鉛イオンが電子を受け取って亜鉛になる','エ　水素が発生する'],ans:1,a:'イ',e:'Cu²⁺ ＋ 2e⁻ → Cu。銅板の表面に銅が付着します。'},
+ {q:'ダニエル電池で、2つの水溶液をセロハンで仕切るのはなぜか。最も適当なものを、ア〜ウから一つ選べ。',k:'choice',o:['ア　イオンがまったく移動しないようにするため','イ　2つの水溶液がすぐに混ざらないようにしながら、イオンを通すため','ウ　電子を水溶液中に通すため'],ans:1,a:'イ',e:'混ざると亜鉛板に直接銅が付着し、電流が長く流れません。イオンは少しずつ通るので、電流が流れ続けます。'},
+ {q:'化学電池は、何エネルギーを電気エネルギーに変える装置か。',k:'term',acc:['化学エネルギー','化学'],a:'化学エネルギー',e:'物質がもつ化学エネルギーを、化学変化によって電気エネルギーとして取り出します（P3-04）。'},
+ {q:'燃料電池で、水素と酸素が反応してできる物質は何か。',k:'term',acc:['水','H2O','みず'],a:'水',e:'2H₂ ＋ O₂ → 2H₂O。水の電気分解と逆の化学変化です。'},
+ {q:'リチウムイオン電池のように、充電することでくり返し使える電池を何というか。',k:'term',acc:['二次電池','にじでんち','蓄電池'],a:'二次電池',e:'充電できない乾電池などは一次電池です。'},
+ {q:'燃料電池が環境への悪影響が少ないといわれる理由を、反応でできる物質にふれて簡単に書け。',k:'essay',a:'（例）水素と酸素が反応して水だけができ、二酸化炭素などの有害な物質を出さないから。',e:'「できるのは水だけ」という内容があれば○です。'}]},
+'C3-03':{t:'酸・アルカリと中和',
+ exLead:'酸・アルカリと中和について、次の1〜10の問いに答えなさい。',
+ qa:[['水酸化カリウムと塩酸の中和でできる塩は？','塩化カリウム（KCl）'],['酸やアルカリの水溶液が手についたら？','すぐに多量の水で洗い流す'],['酸性の水溶液でリトマス紙はどう変わる？','青色→赤色'],['アルカリ性の水溶液でリトマス紙はどう変わる？','赤色→青色'],['BTB溶液の色（酸性・中性・アルカリ性）は？','黄色・緑色・青色'],['フェノールフタレイン溶液がアルカリ性で示す色は？','赤色'],['酸性の水溶液にマグネシウムリボンを入れると発生する気体は？','水素'],['中性の水溶液のpHは？','7'],['pHが7より小さい水溶液は何性？','酸性'],['電離して水素イオンを生じる化合物を何という？','酸'],['電離して水酸化物イオンを生じる化合物を何という？','アルカリ'],['酸性を示すもとになるイオンは？','水素イオン（H⁺）'],['アルカリ性を示すもとになるイオンは？','水酸化物イオン（OH⁻）'],['酸とアルカリがたがいの性質を打ち消し合う反応は？','中和'],['中和で H⁺ と OH⁻ が結びついてできる物質は？','水'],['酸の陰イオンとアルカリの陽イオンが結びついてできる物質は？','塩'],['塩酸と水酸化ナトリウム水溶液の中和でできる塩は？','塩化ナトリウム'],['硫酸と水酸化バリウム水溶液の中和でできる白い沈殿は？','硫酸バリウム'],['中和は発熱反応？吸熱反応？','発熱反応'],['塩酸に水酸化ナトリウム水溶液を加えていくとき、変わらないイオンは？','塩化物イオン（Cl⁻）'],['ちょうど中和するまでのイオンの総数は？','変わらない'],['アンモニア水・石灰水は何性？','アルカリ性']],
+ ex:[
+ {q:'BTB溶液を加えたとき、酸性の水溶液は何色になるか。',k:'term',acc:['黄色','黄','きいろ'],a:'黄色',e:'BTB溶液は、酸性で黄色、中性で緑色、アルカリ性で青色です。'},
+ {q:'酸性の水溶液の性質として正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　赤色リトマス紙を青色に変える','イ　フェノールフタレイン溶液を赤色に変える','ウ　マグネシウムリボンを入れると水素が発生する','エ　pHは7より大きい'],ans:2,a:'ウ',e:'ア・イ・エはアルカリ性の水溶液の性質です。'},
+ {q:'塩酸や硫酸など、酸の水溶液に共通してふくまれる陽イオンの名前を書け。',k:'term',acc:['水素イオン','H+'],a:'水素イオン',e:'酸は電離して水素イオン（H⁺）を生じます。'},
+ {q:'食塩水でしめらせたろ紙の上に青色リトマス紙を置き、中央にうすい塩酸をしみこませた糸を置いて電圧を加えた。リトマス紙の変化として正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　陽極側の青色リトマス紙が赤色になる','イ　陰極側の青色リトマス紙が赤色になる','ウ　両側とも赤色になる','エ　変化しない'],ans:1,a:'イ',e:'酸性を示す H⁺ は陽イオンなので、陰極側に引かれて移動します。'},
+ {q:'中和のとき、水素イオンと水酸化物イオンが結びついてできる物質は何か。',k:'term',acc:['水','H2O','みず'],a:'水',e:'H⁺ ＋ OH⁻ → H₂O'},
+ {q:'うすい塩酸10cm³に、うすい水酸化ナトリウム水溶液を8cm³加えるとちょうど中性になった。同じ塩酸15cm³をちょうど中性にするには、同じ水酸化ナトリウム水溶液が何cm³必要か。',k:'term',acc:['12','12cm3','12cm³'],a:'12cm³',e:'塩酸：水酸化ナトリウム水溶液＝10：8 なので、15×8/10＝12cm³ です。'},
+ {q:'うすい塩酸にうすい水酸化ナトリウム水溶液を少しずつ加えていったとき、加えた量に比例してふえ続けるイオンはどれか。ア〜エから一つ選べ。',k:'choice',o:['ア　水素イオン','イ　塩化物イオン','ウ　ナトリウムイオン','エ　水酸化物イオン'],ans:2,a:'ウ',e:'Na⁺ は反応せずに残るので、加えた分だけふえます。H⁺ は減り、Cl⁻ は一定、OH⁻ は中和したあとからふえます。'},
+ {q:'7の実験で、水溶液中のイオンの総数の変化として正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　ちょうど中和するまで減り、そのあとふえる','イ　ちょうど中和するまで変わらず、そのあとふえる','ウ　ずっとふえ続ける','エ　ずっと変わらない'],ans:1,a:'イ',e:'中和するまでは、減った H⁺ と同じ数の Na⁺ がふえるので総数は変わりません。中和後は Na⁺ と OH⁻ がふえます。'},
+ {q:'うすい塩酸とうすい水酸化ナトリウム水溶液をちょうど中和させた水溶液を蒸発させると、白い物質が残った。この物質の名前を書け。',k:'term',acc:['塩化ナトリウム','NaCl','食塩'],a:'塩化ナトリウム',e:'中和でできた塩（塩化ナトリウム）が結晶として残ります。'},
+ {q:'うすい硫酸にうすい水酸化バリウム水溶液を少しずつ加えると、回路の豆電球がしだいに暗くなった。その理由を「イオン」という語を使って簡単に書け。',k:'essay',a:'（例）中和でできた硫酸バリウムが水に溶けにくく沈殿するので、水溶液中のイオンが減っていったから。',e:'「硫酸バリウムが沈殿する（水に溶けない）」「イオンが減る」という内容があれば○です。'}]},
+'B1-01':{t:'顕微鏡の使い方と観察',
+ exLead:'顕微鏡の使い方と細胞の観察について、次の1〜10の問いに答えなさい。',
+ qa:[['ルーペはどこに近づけて持つ？','目'],['観察するものが動かせないとき、ルーペで観察するには？','ルーペを目に近づけたまま顔を前後に動かす'],['顕微鏡を置く場所は？','直射日光の当たらない明るく水平な場所'],['顕微鏡のレンズをとりつける順は？','接眼レンズ→対物レンズ'],['はじめに使う対物レンズの倍率は？','低倍率'],['視野の明るさを調節する部分を2つ','反射鏡・しぼり'],['ピントを合わせるとき、プレパラートと対物レンズは近づけながら？遠ざけながら？','遠ざけながら'],['対物レンズをかえるときに回す部分は？','レボルバー'],['顕微鏡の倍率の求め方は？','接眼レンズの倍率×対物レンズの倍率'],['接眼10倍・対物40倍のときの倍率は？','400倍'],['倍率を上げると視野の明るさは？','暗くなる'],['倍率を上げると見える細胞の数は？','減る'],['倍率が高い対物レンズは長い？短い？','長い'],['視野の左下にあるものを中央に動かすには、プレパラートをどちらに動かす？','左下'],['カバーガラスを端から静かに下ろすのはなぜ？','空気の泡が入らないようにするため'],['核を赤く染める染色液は？','酢酸カーミン液（酢酸オルセイン液）'],['スケッチで影をつけてよい？','つけない（細い線と点ではっきりかく）'],['プレパラートをつくらずに立体的に観察できる顕微鏡は？','双眼実体顕微鏡'],['双眼実体顕微鏡で、右目でピントを合わせるときに回すのは？','微動ねじ'],['双眼実体顕微鏡で、左目でピントを合わせるときに回すのは？','視度調節リング'],['植物の細胞だけにあり、体の形を保つつくりは？','細胞壁'],['光合成を行う緑色の粒は？','葉緑体'],['植物と動物の細胞に共通するつくりを2つ','核・細胞膜'],['体が1つの細胞でできている生物を何という？','単細胞生物'],['形やはたらきが同じ細胞の集まりを何という？','組織'],['いくつかの組織が集まったもの（葉・心臓など）を何という？','器官']],
+ ex:[
+ {q:'ルーペを使って、手にとった花を観察するときの方法として最も適当なものを、ア〜エから一つ選べ。',k:'choice',o:['ア　ルーペを花に近づけて持ち、顔を前後に動かす','イ　ルーペを目に近づけて持ち、花を前後に動かす','ウ　ルーペを目から30cmほど離して持ち、花を前後に動かす','エ　ルーペを目から30cmほど離して持ち、顔を前後に動かす'],ans:1,a:'イ',e:'ルーペは目に近づけて持ち、観察するものを動かしてピントを合わせます。動かせないときは顔を動かします。'},
+ {q:'顕微鏡で、接眼レンズの倍率を10倍、対物レンズの倍率を40倍にした。観察している倍率は何倍か。',k:'term',acc:['400','400倍'],a:'400倍',e:'顕微鏡の倍率＝接眼レンズの倍率×対物レンズの倍率＝10×40＝400倍です。'},
+ {q:'顕微鏡の対物レンズを10倍から40倍にかえた。このときの見え方の変化として正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　視野は明るくなり、見える細胞の数は増える','イ　視野は明るくなり、見える細胞の数は減る','ウ　視野は暗くなり、見える細胞の数は増える','エ　視野は暗くなり、見える細胞の数は減る'],ans:3,a:'エ',e:'倍率を上げると、せまい範囲を大きく見るので、視野は暗くなり、見える数は減ります。'},
+ {q:'顕微鏡でピントを合わせるときの操作として正しいものを、ア〜ウから一つ選べ。',k:'choice',o:['ア　接眼レンズをのぞきながら、プレパラートと対物レンズを近づけていく','イ　横から見ながらプレパラートと対物レンズを近づけ、接眼レンズをのぞきながら遠ざけていく','ウ　横から見ながらプレパラートと対物レンズを遠ざけていく'],ans:1,a:'イ',e:'のぞきながら近づけると、対物レンズとプレパラートがぶつかるおそれがあります。'},
+ {q:'顕微鏡の視野の右上に見えている細胞を、視野の中央に移動させたい。プレパラートをどの向きに動かせばよいか。漢字2字で書け。（像が上下左右逆に見える顕微鏡とする）',k:'term',acc:['右上'],a:'右上',e:'像は上下左右が逆なので、プレパラートを動かすと像は逆向きに動きます。見えている方向（右上）にプレパラートを動かすと、像は中央へ動きます。'},
+ {q:'プレパラートをつくるとき、カバーガラスを端からゆっくり下ろす理由を、「空気の泡」という言葉を使って簡単に書け。',k:'essay',a:'（例）スライドガラスとカバーガラスの間に空気の泡が入らないようにするため。',e:'「空気の泡が入らない」という内容があれば○です。'},
+ {q:'観察したもののスケッチのしかたとして最も適当なものを、ア〜エから一つ選べ。',k:'choice',o:['ア　影をつけて立体的にかく','イ　細い線と点ではっきりかく','ウ　まわりの背景もくわしくかく','エ　輪郭は線を何度も重ねてかく'],ans:1,a:'イ',e:'スケッチは、観察するものだけを細い線と点ではっきりかきます。影や重ねがきはしません。'},
+ {q:'双眼実体顕微鏡でピントを合わせる。粗動ねじでだいたい合わせたあとの手順として正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　右目でのぞいて微動ねじ、次に左目でのぞいて視度調節リング','イ　両目でのぞいて微動ねじ、次に両目でのぞいて視度調節リング','ウ　左目でのぞいて視度調節リング、次に右目でのぞいて微動ねじ','エ　右目でのぞいて視度調節リング、次に左目でのぞいて微動ねじ'],ans:0,a:'ア',e:'右目で微動ねじを回して合わせ、左目は視度調節リングで合わせます。'},
+ {q:'植物の細胞に見られ、動物の細胞には見られないつくりで、細胞膜の外側にあって体の形を保つはたらきをもつものを何というか。',k:'term',acc:['細胞壁','さいぼうへき'],a:'細胞壁',e:'葉緑体や大きな液胞も植物の細胞の特徴ですが、体の形を保つのは細胞壁です。'},
+ {q:'多細胞生物の体の成り立ちについて、小さい順に並べたものとして正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　細胞→器官→組織→個体','イ　細胞→組織→器官→個体','ウ　組織→細胞→器官→個体','エ　器官→組織→細胞→個体'],ans:1,a:'イ',e:'同じ形やはたらきの細胞が集まって組織、組織が集まって器官（葉・心臓など）、器官が集まって個体になります。'}]},
+'B1-02':{t:'被子植物のつくり',
+ exLead:'植物の体のつくりについて、次の1〜10の問いに答えなさい。',
+ qa:[['アブラナの花で、中心から外側への順は？','めしべ→おしべ→花弁→がく'],['花粉がつくられるおしべの先の部分は？','やく'],['めしべの先の部分は？','柱頭'],['めしべのもとのふくらんだ部分は？','子房'],['子房の中にあり、種子になるものは？','胚珠'],['花粉が柱頭につくことを何という？','受粉'],['受粉後、子房は何になる？','果実'],['胚珠が子房の中にある植物を何という？','被子植物'],['マツの雌花のりん片には何がある？','胚珠（むき出し）'],['マツの雄花のりん片には何がある？','花粉のう'],['マツの花粉はどこに直接つく？','胚珠'],['双子葉類の根のつくりは？','主根と側根'],['単子葉類の根のつくりは？','ひげ根'],['根の先端近くにある細い毛のようなものは？','根毛'],['根毛があると水を吸収しやすいのはなぜ？','土にふれる面積が大きくなるから'],['根から吸収した水が通る管は？','道管'],['葉でつくられた栄養分が通る管は？','師管'],['道管と師管が集まった束は？','維管束'],['茎の維管束で、道管があるのは内側？外側？','内側'],['葉の維管束を何という？','葉脈'],['葉で道管があるのは表側？裏側？','表側'],['赤インクの水にさすと赤く染まるのは？','道管'],['2つの孔辺細胞に囲まれたすき間は？','気孔'],['気孔が多いのは葉の表側？裏側？','裏側（ふつう）'],['単子葉類の葉脈は？','平行脈'],['双子葉類の茎の維管束の並び方は？','輪状に並ぶ'],['単子葉類の子葉の数は？','1枚']],
+ ex:[
+ {q:'アブラナの花のつくりを、中心にあるめしべに続けて外側に向かって並べよ。',k:'order',o:['花弁','がく','おしべ'],ans:['おしべ','花弁','がく'],a:'おしべ → 花弁 → がく',e:'中心から、めしべ・おしべ・花弁・がくの順です。'},
+ {q:'被子植物で、受粉したあと種子になる部分を何というか。',k:'term',acc:['胚珠','はいしゅ'],a:'胚珠',e:'胚珠は種子に、子房は果実になります。'},
+ {q:'マツの花について述べた文として正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　雄花のりん片に胚珠があり、花粉は柱頭につく','イ　雌花のりん片に胚珠があり、花粉は胚珠に直接つく','ウ　雌花に子房があり、受粉後は果実ができる','エ　雄花に子房があり、受粉後は種子ができる'],ans:1,a:'イ',e:'マツは裸子植物で子房がなく、雌花のりん片の胚珠に花粉が直接つきます。雄花のりん片には花粉のうがあります。'},
+ {q:'根の先端近くにある根毛について、水を吸収するうえでの利点を簡単に書け。',k:'essay',a:'（例）根と土がふれる面積が大きくなり、水や養分を効率よく吸収できる。',e:'「表面積（ふれる面積）が大きくなる」という内容があれば○です。'},
+ {q:'根から吸収された水や養分が通る管を何というか。',k:'term',acc:['道管','どうかん'],a:'道管',e:'葉でつくられた栄養分が通る管は師管です。'},
+ {q:'ある植物の茎を赤インクを溶かした水にさしておき、茎を輪切りにすると、赤く染まった部分が輪状に並んでいた。この植物について正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　双子葉類で、根は主根と側根からなる','イ　双子葉類で、根はひげ根からなる','ウ　単子葉類で、根は主根と側根からなる','エ　単子葉類で、根はひげ根からなる'],ans:0,a:'ア',e:'維管束が輪状に並ぶのは双子葉類で、根は主根と側根です。単子葉類は維管束が散らばり、根はひげ根です。'},
+ {q:'双子葉類の茎の維管束で、道管と師管の位置の組み合わせとして正しいものを、ア〜イから一つ選べ。',k:'choice',o:['ア　道管が内側（中心側）、師管が外側','イ　道管が外側、師管が内側（中心側）'],ans:0,a:'ア',e:'茎では道管が内側、師管が外側です。葉では道管が表側、師管が裏側です。'},
+ {q:'葉の表皮にある、2つの三日月形の細胞に囲まれたすき間を何というか。',k:'term',acc:['気孔','きこう'],a:'気孔',e:'三日月形の細胞を孔辺細胞といいます。気孔は酸素・二酸化炭素の出入り口、水蒸気の出口です。'},
+ {q:'単子葉類の特徴として正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　子葉が2枚で、葉脈は網状脈','イ　子葉が2枚で、葉脈は平行脈','ウ　子葉が1枚で、葉脈は網状脈','エ　子葉が1枚で、葉脈は平行脈'],ans:3,a:'エ',e:'単子葉類（イネ・ユリ・トウモロコシなど）は子葉1枚、平行脈、維管束が散らばる、ひげ根です。'},
+ {q:'被子植物で、受粉のあと子房は何になるか。',k:'term',acc:['果実','かじつ'],a:'果実',e:'子房は果実に、胚珠は種子になります。裸子植物には子房がないので果実はできません。'}]},
+'B1-03':{t:'植物の働き',
+ exLead:'植物のはたらきについて、次の1〜10の問いに答えなさい。',
+ qa:[['植物が光を受けて栄養分をつくるはたらきは？','光合成'],['光合成の材料を2つ','水・二酸化炭素'],['光合成でできる栄養分と気体は？','デンプンなど・酸素'],['光合成が行われる緑色の粒は？','葉緑体'],['光合成に使う二酸化炭素はどこから取り入れる？','気孔'],['葉のデンプンを確かめる薬品と色は？','ヨウ素液・青紫色'],['ヨウ素液につける前に葉をあたためたエタノールにつけるのはなぜ？','葉を脱色して色の変化を見やすくするため'],['エタノールを湯せんであたためるのはなぜ？','引火しやすいから'],['ふ入りの葉で、ふの部分がヨウ素液で変化しないのはなぜ？','葉緑体がないから'],['調べたい条件以外を同じにして行う実験は？','対照実験'],['オオカナダモに光を当てると、息をふきこんだBTB溶液は何色になる？','青色'],['植物が酸素を取り入れ二酸化炭素を出すはたらきは？','呼吸'],['植物が呼吸を行うのはいつ？','一日中（昼も夜も）'],['光が十分に当たっているとき、植物全体として出す気体は？','酸素'],['暗いところで植物が出す気体は？','二酸化炭素'],['デンプンは何に変わって運ばれる？','水にとけやすい物質（糖）'],['葉でつくられた栄養分が通る管は？','師管'],['植物の体から水が水蒸気となって出ていくことは？','蒸散'],['蒸散が主に行われるところは？','気孔'],['蒸散がさかんになると根からの水の吸収は？','さかんになる'],['蒸散の実験で水面に油を注ぐのはなぜ？','水面からの水の蒸発を防ぐため'],['表側にワセリンをぬった葉で蒸散するのは？','葉の裏側と茎'],['減少量が全体5.0g・裏側にワセリン1.4gのとき、裏側からの蒸散量は？','3.6g'],['葉が重なり合わないようについている利点は？','多くの葉に日光が当たり光合成をさかんに行える']],
+ ex:[
+ {q:'植物の細胞の中にあり、光合成を行う緑色の粒を何というか。',k:'term',acc:['葉緑体','ようりょくたい'],a:'葉緑体',e:'光合成は葉緑体で行われます。'},
+ {q:'ふ入りの葉の一部をアルミニウムはくでおおって光を当て、脱色してヨウ素液につけた。光合成に光が必要であることを確かめるために比べる部分として正しいものを、ア〜ウから一つ選べ。',k:'choice',o:['ア　おおわなかった緑色の部分と、おおわなかったふの部分','イ　おおわなかった緑色の部分と、おおった緑色の部分','ウ　おおわなかったふの部分と、おおった緑色の部分'],ans:1,a:'イ',e:'光の有無だけがちがう2つを比べます。アは葉緑体の有無を調べる組み合わせです。'},
+ {q:'葉をヨウ素液につける前に、あたためたエタノールにつける理由を簡単に書け。',k:'essay',a:'（例）葉を脱色して、ヨウ素液による色の変化を見やすくするため。',e:'「緑色をぬく（脱色する）」「色の変化を見やすくする」という内容があれば○です。'},
+ {q:'息をふきこんで黄色にしたBTB溶液にオオカナダモを入れ、光を当てると青色になった。このことから分かることとして正しいものを、ア〜ウから一つ選べ。',k:'choice',o:['ア　オオカナダモが酸素を取り入れた','イ　オオカナダモが二酸化炭素を使った','ウ　オオカナダモが二酸化炭素を出した'],ans:1,a:'イ',e:'二酸化炭素が減って溶液が酸性でなくなり、青色（アルカリ性）になりました。光合成で二酸化炭素が使われたからです。'},
+ {q:'植物の呼吸について述べた文として正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　光が当たっていないときだけ行う','イ　光が当たっているときだけ行う','ウ　昼も夜も行う','エ　葉緑体で行う'],ans:2,a:'ウ',e:'呼吸は一日中行っています。光が十分に当たっているときは、光合成のほうがさかんなので、全体としては酸素を出しているように見えます。'},
+ {q:'息をふきこんだ透明な容器を4つ用意し、A（枝あり・明るい）、B（枝あり・暗い）、C（枝なし・明るい）、D（枝なし・暗い）とした。植物の呼吸による気体の出入りを確かめるために比べる2つを、ア〜エから一つ選べ。',k:'choice',o:['ア　AとB','イ　AとC','ウ　BとD','エ　CとD'],ans:2,a:'ウ',e:'暗い所で、植物の有無だけがちがうBとDを比べます。Aでは光合成も行われるので、呼吸だけを確かめられません。'},
+ {q:'植物の体の中の水が、水蒸気となって主に気孔から出ていくことを何というか。',k:'term',acc:['蒸散','じょうさん'],a:'蒸散',e:'蒸散がさかんになると、根からの水の吸収もさかんになります。'},
+ {q:'葉の大きさと枚数がそろった枝で、水の減少量を調べた。何もぬらない枝は6.0g、全ての葉の表側にワセリンをぬった枝は4.5g、全ての葉の裏側にワセリンをぬった枝は1.8g減った。茎からの蒸散量は何gか。',k:'term',acc:['0.3','0.3g'],a:'0.3g',e:'何もぬらない＝表＋裏＋茎＝6.0、表側にぬる＝裏＋茎＝4.5、裏側にぬる＝表＋茎＝1.8。茎＝4.5＋1.8－6.0＝0.3gです。'},
+ {q:'蒸散の実験で、水面に少量の油を注がずに行うと、水の減少量は油を注いだときと比べてどうなるか。「大きくなる」「小さくなる」「変わらない」から選び、その理由も書け。',k:'essay',a:'（例）大きくなる。水面から水が蒸発するから。',e:'「大きくなる」と「水面からの蒸発」の両方があれば○です。'},
+ {q:'植物を上から見ると、葉がたがいに重なり合わないようについていた。このような葉のつき方の利点を簡単に書け。',k:'essay',a:'（例）多くの葉に日光が当たり、光合成をさかんに行うことができる。',e:'「日光がよく当たる」「光合成」の内容があれば○です。'}]},
+'B1-04':{t:'植物の分類',
+ exLead:'植物のなかまと分類について、次の1〜10の問いに答えなさい。',
+ qa:[['花をさかせ種子でふえる植物を何という？','種子植物'],['胚珠が子房の中にある植物を何という？','被子植物'],['子房がなく胚珠がむき出しの植物を何という？','裸子植物'],['裸子植物の例を3つ','マツ・スギ・イチョウ（ソテツ）'],['裸子植物に果実ができないのはなぜ？','子房がないから'],['イチョウのぎんなんは果実？種子？','種子'],['子葉が2枚の被子植物は？','双子葉類'],['子葉が1枚の被子植物は？','単子葉類'],['単子葉類の例を2つ','イネ・ユリ（トウモロコシ・ツユクサ）'],['花弁がくっついている双子葉類を何という？','合弁花類'],['花弁が離れている双子葉類を何という？','離弁花類'],['アサガオは合弁花類？離弁花類？','合弁花類'],['シダ植物とコケ植物は何でふえる？','胞子'],['胞子がつくられる袋は？','胞子のう'],['シダ植物の例を2つ','イヌワラビ・ゼンマイ（スギナ）'],['コケ植物の例を2つ','ゼニゴケ・スギゴケ'],['根・茎・葉の区別があるのはシダ植物？コケ植物？','シダ植物'],['維管束がないのはシダ植物？コケ植物？','コケ植物'],['コケ植物は水をどこから吸収する？','体の表面'],['コケ植物の仮根の主なはたらきは？','体を地面などに固定する'],['イヌワラビの胞子のうはどこにある？','葉の裏側'],['ゼニゴケの胞子のうは雄株と雌株のどちらにできる？','雌株'],['イヌワラビの茎はどこにある？','地下'],['シダ植物やコケ植物は光合成をする？','する']],
+ ex:[
+ {q:'子房がなく、胚珠がむき出しになっている植物のなかまを何というか。',k:'term',acc:['裸子植物','らししょくぶつ'],a:'裸子植物',e:'マツ・スギ・イチョウ・ソテツなどです。胚珠が子房の中にある植物は被子植物です。'},
+ {q:'子房をもたない種子植物を、ア〜エから一つ選べ。',k:'choice',o:['ア　アブラナ','イ　イチョウ','ウ　サクラ','エ　タンポポ'],ans:1,a:'イ',e:'イチョウは裸子植物です。ほかは被子植物です。'},
+ {q:'花粉が胚珠に直接つく植物を、ア〜エから一つ選べ。',k:'choice',o:['ア　ゼニゴケ','イ　エンドウ','ウ　スギ','エ　ゼンマイ'],ans:2,a:'ウ',e:'スギは裸子植物で、花粉が胚珠に直接つきます。エンドウは被子植物（花粉は柱頭につく）、ゼニゴケとゼンマイは胞子でふえ、花粉をつくりません。'},
+ {q:'被子植物のうち、イネ・ユリ・トウモロコシのように、子葉が1枚のなかまを何というか。',k:'term',acc:['単子葉類','たんしようるい'],a:'単子葉類',e:'単子葉類は、平行脈・維管束が散らばる・ひげ根という特徴もあります。'},
+ {q:'双子葉類のうち、花弁が1枚1枚離れているなかまの植物を、ア〜エから一つ選べ。',k:'choice',o:['ア　アサガオ','イ　タンポポ','ウ　ツツジ','エ　アブラナ'],ans:3,a:'エ',e:'アブラナは離弁花類です。アサガオ・タンポポ・ツツジは花弁がくっついている合弁花類です。'},
+ {q:'イヌワラビやゼニゴケは種子をつくらず、何でふえるか。',k:'term',acc:['胞子','ほうし'],a:'胞子',e:'胞子は胞子のうの中でつくられます。'},
+ {q:'ゼニゴケについて述べた文として最も適当なものを、ア〜エから一つ選べ。',k:'choice',o:['ア　体に根・茎・葉の区別がある','イ　必要な水分などを体の表面から吸収する','ウ　葉緑体をもたず、光合成を行わない','エ　仮根で水を吸収し、維管束で運ぶ'],ans:1,a:'イ',e:'コケ植物は根・茎・葉の区別がなく、維管束もありません。水は体の表面から吸収し、仮根は主に体を固定します。葉緑体があり光合成を行います。'},
+ {q:'イヌワラビの胞子のうはどこにあるか。最も適当なものを、ア〜エから一つ選べ。',k:'choice',o:['ア　葉の表側','イ　葉の裏側','ウ　地下の茎','エ　根の先端'],ans:1,a:'イ',e:'イヌワラビの胞子のうは葉の裏側にあります。ゼニゴケの胞子のうは雌株にできます。'},
+ {q:'シダ植物とコケ植物の共通点として正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　維管束がある','イ　根・茎・葉の区別がある','ウ　胞子でふえる','エ　花をさかせる'],ans:2,a:'ウ',e:'どちらも胞子でふえます。維管束と根・茎・葉の区別があるのはシダ植物だけです。'},
+ {q:'次の植物を、種子をつくるか、子房があるか、子葉の数などで分類したとき、裸子植物に入るものはどれか。ア〜エから一つ選べ。',k:'choice',o:['ア　イヌワラビ','イ　マツ','ウ　ユリ','エ　ゼニゴケ'],ans:1,a:'イ',e:'マツは種子をつくり、子房がないので裸子植物です。ユリは単子葉類（被子植物）、イヌワラビはシダ植物、ゼニゴケはコケ植物です。'}]}
 };
 const IDS=PLAN.map(p=>p[0]).filter(id=>U[id]);
 
