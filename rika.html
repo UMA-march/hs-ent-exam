@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>愛媛入試 理科ドリル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
+<style>
+@font-face{font-family:OmegaFix;src:local("Arial"),local("Helvetica"),local("Roboto"),local("Segoe UI");unicode-range:U+03A9,U+2126}
+/* VOICE everyday study: calm, clear, a little bright
+   IDEA a lab notebook page plus a red-sheet study card
+   PICTURE exact ray diagrams, circuits and charts drawn in thin lines; answers behind mist you tap
+   COLOUR lab green leads, water blue for glass and water, answer red for rays and answers
+   TYPE Zen Kaku Gothic New for titles, BIZ UDPGothic for reading
+   LAYOUT title band, tabs, then text with figures; phone stacks in that order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1813);--ink:light-dark(#15211b,#e8f0eb);--sub:light-dark(#53625a,#a8b8af);--sea2:light-dark(#17774e,#0f3324);--hd:light-dark(#17774e,#7fd6aa);--sky:light-dark(#d6ecfa,#183a55);--blue:light-dark(#1d5fa6,#8cc0ff);--red:light-dark(#cf2f27,#ff7a6e);--mist:light-dark(#a9b8b0,#4a5c52);--line:light-dark(#d7e3dc,#28392f);--panel:light-dark(#f2f8f4,#14241b);--ok:light-dark(#1f7a4d,#5fd39a);--vis:light-dark(#17774e,#3fa877)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.75 OmegaFix,"BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Kaku Gothic New",OmegaFix,"BIZ UDPGothic",sans-serif;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+.top{background:var(--sea2);color:#fff;padding:18px max(16px,5vw) 0}
+.home{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:700;text-decoration:none;margin:-10px 0 2px}
+.home:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#mapU{width:auto;padding:0 12px;font-weight:700}
+#umap{background:var(--panel);border-bottom:1px solid var(--line);padding:14px max(16px,5vw) 18px}
+#umap h3{margin:16px 0 6px;font-size:18px}
+.usum{margin:0 0 6px;font-size:15px}
+.uleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--sub);margin:4px 0 6px}
+.uleg i{display:inline-block;width:18px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px;border:1.5px solid var(--vis)}
+.urow{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px;align-items:start;margin:6px 0}
+.uch{font-weight:700;color:var(--hd);padding-top:8px}
+.uchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.uc{display:grid;text-align:left;gap:0;min-height:44px;padding:6px 9px;border-radius:9px;border:1.5px solid var(--line);background:color-mix(in srgb,var(--vis) var(--p,0%),var(--bg));color:var(--ink);font:14px/1.35 OmegaFix,"BIZ UDPGothic",sans-serif;cursor:pointer}
+.uc b{font-size:13px}
+.uc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.uc small{font-size:13px;opacity:.85}
+.uc.o{border-style:dashed;border-color:var(--vis)}
+.uc.s{border-color:var(--vis)}
+.uc.dk{color:#fff}
+.uc.cur{outline:3px solid var(--red);outline-offset:1px}
+.uc:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+.uc.soon{opacity:.55;cursor:default}
+.top small{opacity:.85;font-size:13px}
+.top h1{margin:4px 0 12px;font-size:clamp(26px,6vw,40px)}
+.unit{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.unit select{font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;border:0;min-height:44px;max-width:100%}
+.nav2{display:flex;gap:6px}
+.nav2 button{min-height:44px;min-width:44px;border:0;border-radius:8px;font:700 15px OmegaFix,"BIZ UDPGothic",sans-serif;cursor:pointer}
+.tabs{display:flex;gap:4px;position:sticky;top:0;z-index:5;background:var(--sea2);padding:0 max(16px,5vw)}
+.tabs button{flex:1;font:700 15px OmegaFix,"BIZ UDPGothic",sans-serif;min-height:48px;border:0;border-radius:10px 10px 0 0;background:transparent;color:#fff;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{max-width:860px;margin:0 auto;padding:16px max(16px,4vw) 64px}
+.pane[hidden],[hidden]{display:none!important}
+.cap{font-size:13px;color:var(--sub);margin:6px 2px 0}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.btn{font:700 15px OmegaFix,"BIZ UDPGothic",sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--sea2);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.fill{background:var(--sea2);color:#fff}
+.btn:focus-visible,.sm:focus-visible,.tabs button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h2{font-size:24px;margin:34px 0 8px;padding-bottom:6px;border-bottom:3px solid var(--sea2)}
+h3{font-size:18px;margin:22px 0 6px}
+.sm{color:var(--red);font-weight:700;border-radius:4px;padding:0 2px;cursor:pointer;transition:background .2s,color .2s}
+.sm.hid{color:transparent;background:var(--mist);text-shadow:0 0 9px color-mix(in srgb,var(--ink) 55%,transparent);user-select:none}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0}
+.box.warn{border-left:6px solid var(--red)}
+.box p{margin:4px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{background:var(--panel);font-weight:700}
+.src{font-size:13px;color:var(--sub)}
+.past li{margin:6px 0}
+.tag{display:inline-block;font-size:13px;font-weight:700;background:var(--sea2);color:#fff;border-radius:6px;padding:0 6px;margin-right:4px;white-space:nowrap}
+.formula{font-size:18px;font-weight:700;text-align:center;padding:10px;border:2px dashed var(--sea2);border-radius:12px;margin:12px 0}
+/* 図 */
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:12px 0}
+.fg{margin:12px 0;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}
+.figs .fg{margin:0}
+.fg svg{display:block;width:100%;height:auto;max-height:420px}
+.fg figcaption{font-size:14px;margin-top:6px;color:var(--sub)}
+.fg text{fill:var(--ink);font:13px OmegaFix,"BIZ UDPGothic",sans-serif}
+.fg text.s{font-size:11.5px;fill:var(--sub)}
+.fg text.r{fill:var(--red);font-weight:700}
+.fg text.b{fill:var(--blue);font-weight:700}
+.fg .ln{stroke:var(--ink);stroke-width:2;fill:none}
+.fg .thin{stroke:var(--ink);stroke-width:1.2;fill:none}
+.fg .ray{stroke:var(--red);stroke-width:2.5;fill:none}
+.fg .ray2{stroke:var(--red);stroke-width:1.5;fill:none;opacity:.55}
+.fg .vr{stroke:var(--red);stroke-width:1.8;stroke-dasharray:6 5;fill:none}
+.fg .dash{stroke:var(--sub);stroke-width:1.4;stroke-dasharray:5 5;fill:none}
+.fg .ax{stroke:var(--sub);stroke-width:1.4;fill:none}
+.fg .grid{stroke:var(--line);stroke-width:1;fill:none}
+.fg .lens{fill:color-mix(in srgb,var(--sky) 75%,transparent);stroke:var(--blue);stroke-width:2}
+.fg .water{fill:var(--sky);stroke:none}
+.fg .glass{fill:var(--sky);stroke:var(--blue);stroke-width:1.5}
+.fg .mir{stroke:var(--ink);stroke-width:4}
+.fg .hatch{stroke:var(--sub);stroke-width:1.2}
+.fg .obj{stroke:var(--blue);stroke-width:3;fill:none}
+.fg .img{stroke:var(--blue);stroke-width:3;fill:none;opacity:.75}
+.fg .vimg{stroke:var(--blue);stroke-width:2.5;fill:none;stroke-dasharray:5 4}
+.fg .dot{fill:var(--ink)}
+.fg .grid{stroke:var(--line)}
+.fg .wv{stroke:var(--blue);stroke-width:2;fill:none}
+.fg .force{stroke:var(--red);stroke-width:3;fill:none}
+.fg .body{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}
+#mk path.r{fill:var(--red)}#mk path.k{fill:var(--ink)}#mk path.b{fill:var(--blue)}
+.card{border:2px solid var(--sea2);border-radius:16px;padding:20px;min-height:220px;display:flex;flex-direction:column;gap:14px;background:var(--bg)}
+.qn{font-size:13px;color:var(--sub)}
+.qt{font-size:19px;font-weight:700}
+.ans{font-size:22px;font-weight:700;color:var(--red);min-height:1.5em}
+.ans.hid{color:transparent;background:var(--mist);border-radius:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .btn{flex:1}
+.ok{border-color:var(--ok)!important;color:var(--ok)!important}
+.ng{border-color:var(--red)!important;color:var(--red)!important}
+.wv{stroke:var(--blue);stroke-width:2;fill:none}.grid{stroke:var(--line);stroke-width:1;fill:none}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.prog i{display:block;height:100%;background:var(--sea2);width:0}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q .no{font-weight:700;color:var(--hd)}
+.q .fg{max-width:520px}
+.opts{display:grid;gap:8px;margin:8px 0}
+.opts button{text-align:left;font:16px OmegaFix,"BIZ UDPGothic",sans-serif;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer}
+.opts .mini{display:block;max-width:240px;margin-top:4px}.opts .mini svg{display:block;width:100%;height:auto}.wvbox{display:block;max-width:300px}
+.opts button.on{border-color:var(--sea2);background:var(--panel);font-weight:700}
+input[type=text],textarea{font:16px OmegaFix,"BIZ UDPGothic",sans-serif;width:100%;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{min-height:84px}
+.fb{margin-top:8px;font-weight:700}
+.fb .exp{display:block;font-weight:400;color:var(--sub);font-size:15px}
+.score{font-size:28px;font-weight:900;font-family:"Zen Kaku Gothic New",sans-serif}
+@media(prefers-reduced-motion:reduce){.sm{transition:none}}
+</style>
+</head>
+<body>
+<svg id="mk" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="r" d="M0,0L10,5L0,10z"/></marker>
+<marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="k" d="M0,0L10,5L0,10z"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="b" d="M0,0L10,5L0,10z"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="r" d="M0,1L9,5L0,9z"/></marker>
+</defs></svg>
+<header class="top">
+<a class="home" href="index.html">← 5教科のトップへ</a>
+<small>愛媛県立高校入試 理科　物理（P）・化学（C）・生物（B）・地学（G）</small>
+<h1 id="ttl">P1-01 光の性質</h1>
+<div class="unit"><label for="usel" style="font-size:14px">単元</label><select id="usel"></select><span class="nav2"><button id="prevU" aria-label="前の単元">◀</button><button id="nextU" aria-label="次の単元">▶</button><button id="mapU" aria-expanded="false" aria-controls="umap">単元一覧</button></span></div>
+</header>
+<section id="umap" hidden aria-label="単元一覧">
+<p class="usum" id="usum"></p>
+<div class="uleg"><span><i style="background:color-mix(in srgb,var(--vis) 85%,var(--bg))"></i>最近学習した</span><span><i style="background:color-mix(in srgb,var(--vis) 20%,var(--bg));border-style:dashed"></i>開いただけ</span><span><i style="background:var(--bg);border-color:var(--line)"></i>まだ／3か月以上前</span></div>
+<p class="cap" style="margin:0">一問一答に○×をつけるか、本番形式を採点すると「学習した」になります。色は日がたつほど薄くなり、90日で白に戻ります。記録はこの端末だけに保存されます。「準備中」の単元はこれから追加します。</p>
+<div id="umapIn"></div>
+</section>
+<nav class="tabs" role="tablist">
+<button role="tab" id="t-text" aria-selected="true" data-p="text">テキスト</button>
+<button role="tab" id="t-qa" aria-selected="false" data-p="qa">一問一答</button>
+<button role="tab" id="t-ex" aria-selected="false" data-p="ex">本番形式</button>
+</nav>
+<main>
+<section class="pane" id="p-text">
+<div class="bar"><button class="btn fill" id="showAll">すべて表示</button><button class="btn" id="hideAll">すべて隠す</button></div>
+<div class="txt" id="txt"></div>
+</section>
+<section class="pane" id="p-qa" hidden>
+<div class="bar"><button class="btn fill" id="qaStart">はじめから</button><button class="btn" id="qaShuf">シャッフル</button><button class="btn" id="qaWrong">×だけ復習</button></div>
+<div class="prog" aria-hidden="true"><i id="qaBar"></i></div>
+<p class="cap" id="qaInfo"></p>
+<div class="card" id="qaCard"></div>
+</section>
+<section class="pane" id="p-ex" hidden>
+<h2 style="margin-top:8px" id="exTtl">本番形式 練習</h2>
+<p id="exLead"></p>
+<div id="exam"></div>
+<div class="bar"><button class="btn fill" id="grade">採点する</button><button class="btn" id="reset">やり直す</button></div>
+<div id="result"></div>
+</section>
+</main>
+<!-- ===== テキスト本文（単元ごと） ===== -->
+<template id="tx-P1-01">
+<h2>1 光の進み方</h2>
+<p>太陽や電灯のように、自分で光を出すものを{{光源}}といいます。光源から出た光は、空気や水、ガラスの中を{{まっすぐ}}進みます。これを光の{{直進}}といいます。光源でない物体が見えるのは、物体の表面ではね返った光が目に入るからです。</p>
+<p>光の速さは、空気中でおよそ{{秒速30万km}}です。音（秒速約340m）よりはるかに速いので、雷や花火は、光が見えてから少しおくれて音が聞こえます（P1-02 音の性質）。</p>
+
+<h2>2 光の反射</h2>
+<p>鏡のような平らな面に当たった光は、はね返ります。これを光の{{反射}}といいます。面に垂直な線（{{法線}}）と、入ってくる光との間の角を{{入射角}}、はね返った光との間の角を{{反射角}}といいます。</p>
+<div class="formula">入射角 ＝ 反射角（反射の法則）</div>
+<div class="figs">
+<figure class="fg"><svg viewBox="0 0 360 220" role="img" aria-label="鏡での反射。法線をはさんで入射角と反射角が等しい">
+<line class="dash" x1="180" y1="30" x2="180" y2="180"/>
+<text x="186" y="38" class="s">法線</text>
+<path class="thin" d="M180,140 A40,40 0 0,0 156,148"/><path class="thin" d="M180,140 A40,40 0 0,1 204,148"/>
+<text x="176" y="100" text-anchor="end">入射角</text><text x="184" y="100">反射角</text>
+<polyline class="ray" points="90,60 135,120 180,180" marker-mid="url(#am)"/>
+<polyline class="ray" points="180,180 225,120 270,60" marker-mid="url(#am)"/>
+<text x="84" y="52" text-anchor="end" class="r">入射光</text><text x="276" y="52" class="r">反射光</text>
+<line class="mir" x1="40" y1="182" x2="320" y2="182"/>
+<g class="hatch"><line x1="50" y1="184" x2="40" y2="198"/><line x1="80" y1="184" x2="70" y2="198"/><line x1="110" y1="184" x2="100" y2="198"/><line x1="140" y1="184" x2="130" y2="198"/><line x1="170" y1="184" x2="160" y2="198"/><line x1="200" y1="184" x2="190" y2="198"/><line x1="230" y1="184" x2="220" y2="198"/><line x1="260" y1="184" x2="250" y2="198"/><line x1="290" y1="184" x2="280" y2="198"/><line x1="320" y1="184" x2="310" y2="198"/></g>
+<text x="330" y="186" text-anchor="end" class="s" dy="28">鏡</text>
+</svg><figcaption>入射角・反射角は、鏡の面ではなく<b>法線</b>からはかる角です。</figcaption></figure>
+<figure class="fg"><svg viewBox="0 0 360 220" role="img" aria-label="鏡にうつる像。像は鏡に対して物体と対称の位置に見える">
+<line class="mir" x1="180" y1="24" x2="180" y2="204"/>
+<g class="hatch"><line x1="182" y1="34" x2="196" y2="24"/><line x1="182" y1="64" x2="196" y2="54"/><line x1="182" y1="94" x2="196" y2="84"/><line x1="182" y1="124" x2="196" y2="114"/><line x1="182" y1="154" x2="196" y2="144"/><line x1="182" y1="184" x2="196" y2="174"/></g>
+<line class="dash" x1="100" y1="140" x2="260" y2="140"/>
+<text x="140" y="158" text-anchor="middle" class="s">同じ距離</text><text x="220" y="158" text-anchor="middle" class="s">同じ距離</text>
+<line class="vr" x1="180" y1="78.5" x2="260" y2="140"/>
+<polyline class="ray" points="100,140 140,109.3 180,78.5" marker-mid="url(#am)"/>
+<polyline class="ray" points="180,78.5 155,59.2 130,40" marker-mid="url(#am)"/>
+<circle class="dot" cx="100" cy="140" r="5"/><text x="96" y="128" text-anchor="end">物体</text>
+<circle cx="260" cy="140" r="5" fill="none" stroke="var(--blue)" stroke-width="2"/><text x="266" y="128" class="b">像</text>
+<circle cx="130" cy="40" r="7" fill="none" stroke="var(--ink)" stroke-width="2"/><circle class="dot" cx="130" cy="40" r="2.5"/><text x="118" y="36" text-anchor="end">目</text>
+</svg><figcaption>目には、反射した光の延長線上（点線）に物体があるように見えます。像は鏡をはさんで物体と<b>対称</b>な位置（距離が等しい）にできます。</figcaption></figure>
+</div>
+<p>鏡にうつって見える物体は、鏡の奥の、鏡をはさんで物体と{{対称}}な位置にあるように見えます。この見かけの物体を{{像}}といいます。作図では、①物体と対称な位置に像をかく ②像と目を直線で結ぶ ③その直線と鏡の交点から物体へ線を引く、の順にかきます。</p>
+<p>紙や布のように表面に細かいでこぼこがある物体では、光がいろいろな方向に反射します。これを{{乱反射}}といいます。乱反射のおかげで、物体はどの方向からも見えます。</p>
+
+<h2>3 光の屈折</h2>
+<p>光が、空気から水やガラスへ、または水やガラスから空気へ、ななめに進むとき、境界面で折れ曲がります。これを光の{{屈折}}といいます。法線と屈折した光との間の角を{{屈折角}}といいます。</p>
+<div class="figs">
+<figure class="fg"><svg viewBox="0 0 300 240" role="img" aria-label="空気から水へ進む光。屈折角は入射角より小さい">
+<rect class="water" x="0" y="120" width="300" height="120"/>
+<line class="dash" x1="150" y1="14" x2="150" y2="232"/>
+<line class="thin" x1="0" y1="120" x2="300" y2="120"/>
+<text x="10" y="112" class="s">空気</text><text x="10" y="140" class="s">水・ガラス</text>
+<line class="ray2" x1="150" y1="120" x2="260" y2="10"/>
+<polyline class="ray" points="30,0 90,60 150,120" marker-mid="url(#am)"/>
+<polyline class="ray" points="150,120 184.4,175 218.8,230" marker-mid="url(#am)"/>
+<path class="thin" d="M150,80 A40,40 0 0,0 121.7,91.7"/><path class="thin" d="M150,160 A40,40 0 0,0 171.2,153.9"/>
+<text x="108" y="62">入射角</text><text x="154" y="214">屈折角</text>
+<text x="204" y="14" text-anchor="end" class="s">一部は反射</text>
+</svg><figcaption><b>空気→水・ガラス</b>：屈折角は入射角より<b>小さい</b>（法線に近づく）。</figcaption></figure>
+<figure class="fg"><svg viewBox="0 0 300 240" role="img" aria-label="水から空気へ進む光。屈折角は入射角より大きい">
+<rect class="water" x="0" y="120" width="300" height="120"/>
+<line class="dash" x1="150" y1="14" x2="150" y2="232"/>
+<line class="thin" x1="0" y1="120" x2="300" y2="120"/>
+<text x="10" y="112" class="s">空気</text><text x="10" y="140" class="s">水・ガラス</text>
+<polyline class="ray" points="81.2,230 115.6,175 150,120" marker-mid="url(#am)"/>
+<polyline class="ray" points="150,120 210,60 270,0" marker-mid="url(#am)"/>
+<path class="thin" d="M150,160 A40,40 0 0,1 128.8,153.9"/><path class="thin" d="M150,80 A40,40 0 0,1 178.3,91.7"/>
+<text x="148" y="214" text-anchor="end">入射角</text><text x="156" y="50">屈折角</text>
+</svg><figcaption><b>水・ガラス→空気</b>：屈折角は入射角より<b>大きい</b>（法線から離れる）。左の図の光を逆向きにたどったものです。</figcaption></figure>
+</div>
+<div class="box"><p>覚え方：<b>空気側の角のほうがいつも大きい</b>。光がどちら向きに進んでも、空気中の角（入射角または屈折角）が、水・ガラス中の角より大きくなります。</p><p>光が境界面に<b>垂直</b>に入るとき（入射角0°）は、屈折せずにまっすぐ進みます。</p></div>
+
+<h3>全反射</h3>
+<p>水やガラスから空気へ進む光は、入射角を大きくしていくと屈折角が90°に近づき、ある角度をこえると、空気中へ出ていかずに境界面ですべて反射します。これを{{全反射}}といいます。全反射は、水・ガラス→空気の向きのときだけ起こります。光ファイバーは全反射を利用して光を遠くまで伝えます。</p>
+<figure class="fg" style="max-width:420px"><svg viewBox="0 0 300 230" role="img" aria-label="水中から入射角を大きくすると全反射が起こる">
+<rect class="water" x="0" y="120" width="300" height="110"/>
+<line class="dash" x1="150" y1="40" x2="150" y2="222"/>
+<line class="thin" x1="0" y1="120" x2="300" y2="120"/>
+<text x="10" y="112" class="s">空気</text><text x="10" y="140" class="s">水・ガラス</text>
+<polyline class="ray" points="11.4,200 80.7,160 150,120" marker-mid="url(#am)"/>
+<polyline class="ray" points="150,120 219.3,160 288.6,200" marker-mid="url(#am)"/>
+<text x="150" y="30" text-anchor="middle">空気中へ出ていかない</text>
+</svg><figcaption>入射角が大きいと、境界面ですべて反射する（全反射）。</figcaption></figure>
+
+<h3>屈折で起こる身近な現象</h3>
+<ul>
+<li>水の入ったコップの底のコインが{{浮き上がって}}見える。水中から出た光が水面で屈折し、目はその光の延長線上にコインがあると感じるからです。</li>
+<li>厚いガラスを通して見ると、向こうの物がずれて見える。直方体のガラスを通りぬけた光は、入ってきた光と{{平行}}に、横にずれて進みます。</li>
+</ul>
+<figure class="fg" style="max-width:460px"><svg viewBox="0 0 340 270" role="img" aria-label="直方体ガラスを通る光。出ていく光は入る光と平行にずれる">
+<rect class="glass" x="30" y="90" width="290" height="80"/>
+<text x="300" y="132" text-anchor="end" class="s">ガラス</text>
+<line class="dash" x1="130" y1="44" x2="130" y2="136"/><line class="dash" x1="172.7" y1="124" x2="172.7" y2="216"/>
+<line class="vr" x1="130" y1="90" x2="300" y2="260"/>
+<polyline class="ray" points="40,0 85,45 130,90" marker-mid="url(#am)"/>
+<polyline class="ray" points="130,90 151.4,130 172.7,170" marker-mid="url(#am)"/>
+<polyline class="ray" points="172.7,170 217.7,215 262.7,260" marker-mid="url(#am)"/>
+<text x="246" y="256" text-anchor="end" class="r">出ていく光</text><text x="306" y="246" class="s">元の向き</text>
+</svg><figcaption>入るときは法線に近づき、出るときは法線から離れる。出ていく光（実線）は元の光の向き（点線）と<b>平行</b>。</figcaption></figure>
+
+<h2>4 凸レンズのはたらき</h2>
+<p>中央がふくらんだレンズを{{凸レンズ}}といいます。凸レンズは光の{{屈折}}を利用して光を集めます。凸レンズの軸（光軸）に平行な光は、レンズを通ったあと1点に集まります。この点を{{焦点}}、レンズの中心から焦点までの距離を{{焦点距離}}といいます。焦点はレンズの両側に1つずつ、レンズから等しい距離にあります。ふくらみが大きい（厚い）レンズほど、焦点距離は{{短く}}なります。</p>
+<p>作図では、レンズの中で2回屈折するのをまとめて、<b>レンズの中心線で1回だけ折れ曲がる</b>ようにかきます。像の作図に使う光は次の3本です。</p>
+<ol>
+<li>軸に{{平行}}な光 → レンズを通ったあと、反対側の{{焦点}}を通る。</li>
+<li>レンズの{{中心}}を通る光 → そのまま{{直進}}する。</li>
+<li>手前の{{焦点}}を通る光 → レンズを通ったあと、軸に{{平行}}に進む。</li>
+</ol>
+<figure class="fg"><svg viewBox="0 0 640 280" role="img" aria-label="凸レンズによる実像の作図。物体は焦点距離の1.5倍の位置、像は3倍の位置に2倍の大きさで上下逆にできる">
+<line class="ax" x1="20" y1="140" x2="625" y2="140"/>
+<ellipse class="lens" cx="320" cy="140" rx="14" ry="112"/>
+<line class="thin" x1="320" y1="24" x2="320" y2="256" stroke-dasharray="3 4"/>
+<circle class="dot" cx="240" cy="140" r="4"/><circle class="dot" cx="400" cy="140" r="4"/>
+<text x="240" y="160" text-anchor="middle" class="s">焦点</text><text x="400" y="160" text-anchor="middle" class="s">焦点</text>
+<line class="thin" x1="160" y1="135" x2="160" y2="145"/><line class="thin" x1="480" y1="135" x2="480" y2="145"/>
+<text x="160" y="160" text-anchor="middle" class="s">焦点距離の2倍</text><text x="480" y="160" text-anchor="middle" class="s">焦点距離の2倍</text>
+<polyline class="ray" points="200,90 320,90 400,140 600,265"/>
+<line class="ray" x1="200" y1="90" x2="600" y2="256.7"/>
+<polyline class="ray" points="200,90 240,140 320,240 600,240"/>
+<line class="obj" x1="200" y1="140" x2="200" y2="94" marker-end="url(#ab)"/>
+<line class="img" x1="560" y1="140" x2="560" y2="236" marker-end="url(#ab)"/>
+<text x="196" y="84" text-anchor="end" class="b">物体</text><text x="566" y="226" class="b">実像</text>
+<text x="268" y="84" class="r">①</text><text x="250" y="106" class="r">②</text><text x="290" y="222" class="r">③</text>
+<text x="20" y="22" class="s">物体：焦点距離の1.5倍の位置</text><text x="625" y="22" text-anchor="end" class="s">像：焦点距離の3倍の位置・2倍の大きさ</text>
+</svg><figcaption>3本の光（①軸に平行→焦点を通る、②中心→直進、③焦点を通る→軸に平行）は1点に集まり、そこに<b>実像</b>ができる。2本かけば像の位置が決まります。</figcaption></figure>
+
+<h2>5 凸レンズによる像</h2>
+<h3>実像</h3>
+<p>物体が焦点より外側にあるとき、物体から出た光はレンズの反対側で1点に集まり、スクリーンに像がうつります。この像を{{実像}}といいます。実像は、物体と上下・左右が{{逆}}向きです。</p>
+<h3>虚像</h3>
+<p>物体が焦点より内側にあるとき、光はレンズを通っても1点に集まらないので、スクリーンに像はうつりません。しかし、物体と反対側からレンズをのぞくと、物体と同じ向きで、物体より{{大きい}}像が見えます。この像を{{虚像}}といいます（虫めがねで見るときの像）。</p>
+<figure class="fg"><svg viewBox="0 0 640 270" role="img" aria-label="凸レンズによる虚像の作図。物体は焦点の内側、虚像は同じ側に正立で拡大して見える">
+<line class="ax" x1="20" y1="150" x2="625" y2="150"/>
+<ellipse class="lens" cx="360" cy="150" rx="14" ry="105"/>
+<line class="thin" x1="360" y1="45" x2="360" y2="255" stroke-dasharray="3 4"/>
+<circle class="dot" cx="260" cy="150" r="4"/><circle class="dot" cx="460" cy="150" r="4"/>
+<text x="260" y="170" text-anchor="middle" class="s">焦点</text><text x="460" y="170" text-anchor="middle" class="s">焦点</text>
+<line class="vr" x1="360" y1="110" x2="260" y2="70"/><line class="vr" x1="310" y1="110" x2="260" y2="70"/>
+<polyline class="ray" points="310,110 360,110 460,150 600,206"/>
+<polyline class="ray" points="310,110 360,150 440,214"/>
+<line class="obj" x1="310" y1="150" x2="310" y2="114" marker-end="url(#ab)"/>
+<line class="vimg" x1="260" y1="150" x2="260" y2="74" marker-end="url(#ab)"/>
+<text x="302" y="140" text-anchor="end" class="b">物体</text><text x="252" y="64" text-anchor="end" class="b">虚像</text>
+<text x="625" y="236" text-anchor="end" class="s">こちら側からレンズをのぞくと見える</text>
+</svg><figcaption>レンズを通った光は広がっていくので集まらない。目は光を逆向きにのばした点線の交点に物体があるように感じる。これが虚像（同じ向き・大きい）。</figcaption></figure>
+<h3>物体の位置と像（入試の最重要ポイント）</h3>
+<div class="scroll"><table>
+<thead><tr><th>物体の位置</th><th>像のできる位置</th><th>像の種類・向き</th><th>像の大きさ</th></tr></thead>
+<tbody>
+<tr><td>焦点距離の2倍より遠い</td><td>焦点と焦点距離の2倍の位置の間</td><td>実像・逆向き</td><td>{{物体より小さい}}</td></tr>
+<tr><td>焦点距離の2倍の位置</td><td>反対側の焦点距離の2倍の位置</td><td>実像・逆向き</td><td>{{物体と同じ}}</td></tr>
+<tr><td>焦点距離の2倍と焦点の間</td><td>焦点距離の2倍より遠い</td><td>実像・逆向き</td><td>{{物体より大きい}}</td></tr>
+<tr><td>焦点の位置</td><td colspan="3">光が平行に進むので{{像はできない}}</td></tr>
+<tr><td>焦点より内側</td><td>（スクリーンにはうつらない）</td><td>{{虚像}}・同じ向き</td><td>物体より大きい</td></tr>
+</tbody></table></div>
+<div class="box warn"><p><b>計算の決まり手</b>：物体とスクリーンに「物体と同じ大きさの実像」ができたら、物体〜レンズの距離＝レンズ〜スクリーンの距離＝{{焦点距離の2倍}}。だから焦点距離はその距離の半分です。</p><p>例：物体〜レンズ 30cm、レンズ〜スクリーン 30cm で同じ大きさ → 焦点距離は{{15cm}}。</p></div>
+<ul>
+<li>物体を焦点に近づけていく（焦点より外側で）と、像ができる位置はレンズから{{遠く}}なり、像は{{大きく}}なります。</li>
+<li>焦点距離の{{短い}}レンズに取りかえると、同じ物体の位置でも像はレンズに近い位置にでき、小さくなります。</li>
+<li>レンズの上半分を黒い紙でおおっても、像は欠けずに全体がうつり、{{暗く}}なるだけです。下半分を通る光だけでも、像の各点に光が集まるからです。</li>
+</ul>
+
+<h2>6 過去の入試（愛媛）</h2>
+<ul class="past">
+<li><span class="tag">2023（一）3</span>凸レンズと物体・スクリーンの距離をかえて像の大きさを調べる実験。軸に平行な光の道筋の作図、同じ大きさの像ができる距離（40cm・80cm）から焦点距離20.0cmを求める問題、焦点の内側に置いたときに見える像（虚像）の向き・大きさ。</li>
+<li><span class="tag">2022（五）1</span>水面にうつる文字の見え方（反射でできる像は上下が逆）と、水中から空気へ出る光の屈折角を角度から求める問題。</li>
+<li><span class="tag">2020（一）1</span>ガラスから空気へ進む光：屈折角は入射角より大きいこと、入射角を大きくしたときに起こる全反射。</li>
+<li><span class="tag">2017（一）1</span>光源・物体・凸レンズ・スクリーンの実験。レンズが利用している光の性質（屈折）、スクリーンにできる実像の向き（上下左右が逆）、焦点距離の短いレンズに替えたときの像の位置と大きさ、実像をつくるための物体の位置。</li>
+<li><span class="tag">2014（一）2・3</span>物体とスクリーンが凸レンズから20.0cmずつで同じ大きさの実像→焦点距離10.0cm、像が最も大きくなる物体の位置。直方体のガラスを通る光の屈折角、ガラスを平行移動したときの光の道筋、鏡での反射の作図。</li>
+</ul>
+<p class="cap">愛媛県では光の単元は（一）の物理分野か（五）の小問で、ほぼ2〜3年に1回出ています。作図（光の道筋・像の位置）と、焦点距離の計算がよく問われます。</p>
+</template>
+<template id="tx-P1-02">
+<h2>1 音はものの振動から生まれる</h2>
+<p>音を出している物体は{{振動}}しています。音を出している物体を{{音源}}（発音体）といいます。たいこの皮や、鳴っているおんさに軽くふれると、ふるえているのがわかります。振動を手で止めると、音も止まります。</p>
+
+<h2>2 音の伝わり方</h2>
+<p>音源の振動は、まわりの空気を次々に振動させ、{{波}}として広がっていきます。耳の{{鼓膜}}がこの振動を受けとると、音が聞こえます。このとき、空気そのものが音源から耳まで移動するのではなく、振動だけが伝わります。</p>
+<p>音は空気（気体）だけでなく、水などの{{液体}}や、金属・木などの{{固体}}の中も伝わります。しかし、物質のない{{真空}}中では伝わりません。</p>
+<figure class="fg" style="max-width:460px"><svg viewBox="0 0 360 220" role="img" aria-label="真空鈴の実験。容器の中の空気をぬくとブザーの音が小さくなる">
+<path class="glass" d="M60,180 L60,80 Q60,30 140,30 Q220,30 220,80 L220,180" opacity=".85"/>
+<line class="thin" x1="140" y1="30" x2="140" y2="95"/>
+<rect class="body" x="112" y="95" width="56" height="30" rx="4"/><text x="140" y="115" text-anchor="middle" class="s">ブザー</text>
+<rect class="body" x="40" y="180" width="200" height="12"/>
+<path class="ln" d="M240,186 L290,186 L290,150"/>
+<rect class="body" x="255" y="110" width="90" height="40" rx="6"/><text x="300" y="135" text-anchor="middle">真空ポンプ</text>
+<line class="ray" x1="306" y1="206" x2="306" y2="162" marker-end="url(#ar)"/><text x="314" y="190" class="r">空気を</text><text x="314" y="206" class="r">ぬく</text>
+<text x="140" y="214" text-anchor="middle" class="s">容器（中の空気を少しずつぬく）</text>
+</svg><figcaption>容器の中の空気をぬいていくと、ブザーの音はしだいに<b>小さく</b>なる。空気を入れるとまた聞こえる。→ 音を伝えているのは空気。</figcaption></figure>
+<p>同じ高さの音を出す2つのおんさを並べ、一方を鳴らすと、もう一方も鳴りだします（{{共鳴}}）。間の空気を通して振動が伝わったからです。間に板を入れると、もう一方のおんさの鳴り方は弱くなります。</p>
+
+<h2>3 音の速さ</h2>
+<p>空気中を伝わる音の速さは、およそ{{秒速340m}}（340m/s）です（気温によって少し変わります）。光の速さ（秒速約30万km）に比べてはるかに{{おそい}}ので、雷や打ち上げ花火は、光が見えてから少しおくれて音が聞こえます。音は水中ではおよそ秒速1500mで伝わり、空気中より速く伝わります。</p>
+<div class="formula">距離〔m〕＝ 音の速さ〔m/s〕× 時間〔s〕</div>
+<div class="box"><p><b>例1</b>　雷の光が見えてから3.0秒後に音が聞こえた。340×3.0＝{{1020}}m はなれた所に雷が落ちた（光が届く時間はほぼ0と考える）。</p>
+<p><b>例2（往復に注意）</b>　壁に向かって手をたたいたら、0.50秒後にはね返った音が聞こえた。音は壁まで行って帰ってきたので、340×0.50＝170m は<b>往復</b>の距離。壁までの距離はその半分の{{85}}m。</p></div>
+
+<h2>4 音の大小と高低</h2>
+<p>音の大きさは、振動の幅である{{振幅}}で決まります。振幅が大きいほど音は{{大きい}}です。音の高さは、1秒間に振動する回数である{{振動数}}で決まります。振動数が多いほど音は{{高い}}です。振動数の単位は{{ヘルツ}}（記号Hz）です。</p>
+<p>音の振動のようすは、オシロスコープやコンピュータで波の形（波形）として見ることができます。<b>縦の幅が振幅、同じ時間に入る波の数が振動数</b>を表します。</p>
+<div class="figs">
+<figure class="fg"><div data-wave="18,2"></div><figcaption>基準の音</figcaption></figure>
+<figure class="fg"><div data-wave="32,2"></div><figcaption>振幅が大きい → <b>大きい音</b>（高さは同じ）</figcaption></figure>
+<figure class="fg"><div data-wave="18,4"></div><figcaption>振動数が多い → <b>高い音</b>（大きさは同じ）</figcaption></figure>
+<figure class="fg"><div data-wave="32,4"></div><figcaption>振幅も振動数も大きい → 大きくて高い音</figcaption></figure>
+</div>
+<p class="cap">4つの波形は、横はばが同じ時間を表すように、縦・横の目盛りをそろえてかいています。</p>
+<div class="formula">振動数〔Hz〕＝ 1 ÷ 1回の振動にかかる時間〔s〕</div>
+<div class="box"><p><b>例</b>　1回の振動に0.0025秒かかる → 1÷0.0025＝{{400}}Hz。</p><p><b>例</b>　1秒間に500回振動する → {{500}}Hz。1回の振動にかかる時間は 1÷500＝0.002秒。</p></div>
+
+<h3>モノコード（弦の音）</h3>
+<figure class="fg" style="max-width:520px"><svg viewBox="0 0 440 195" role="img" aria-label="モノコード。ことじの間の弦が振動する">
+<rect class="body" x="20" y="110" width="380" height="30" rx="3"/>
+<circle class="body" cx="32" cy="96" r="6"/>
+<line class="ln" x1="32" y1="96" x2="404" y2="96"/>
+<circle class="body" cx="408" cy="104" r="8"/>
+<line class="ln" x1="416" y1="104" x2="416" y2="150"/>
+<rect class="body" x="404" y="150" width="24" height="18"/>
+<polygon class="body" points="100,110 110,96 120,110"/><polygon class="body" points="310,110 320,96 330,110"/>
+<line class="thin" x1="110" y1="70" x2="320" y2="70" marker-start="url(#ak)" marker-end="url(#ak)"/>
+<text x="215" y="62" text-anchor="middle">振動する弦の長さ</text>
+<text x="60" y="88" class="s">弦</text>
+<text x="110" y="158" text-anchor="middle" class="s">ことじ</text><text x="320" y="158" text-anchor="middle" class="s">ことじ</text>
+<text x="430" y="188" text-anchor="end" class="s">おもり（はる強さ）</text>
+</svg><figcaption>ことじの位置をかえると振動する弦の長さが、おもりをかえると弦をはる強さがかわる。</figcaption></figure>
+<div class="scroll"><table>
+<thead><tr><th>音を高くする（振動数をふやす）</th><th>音を大きくする（振幅を大きくする）</th></tr></thead>
+<tbody><tr><td>・弦を{{短く}}する<br>・弦を{{強く}}はる<br>・弦を{{細く}}する</td><td>・弦を{{強く}}はじく</td></tr></tbody></table></div>
+<p>はじく強さを変えても、音の高さ（振動数）は変わりません。</p>
+
+<h2>5 過去の入試（愛媛）</h2>
+<ul class="past">
+<li><span class="tag">2024（一）1</span>おんさの音の波形。振動して音を出す物体の名前（音源）、1回の振動にかかる時間（0.0025秒）から振動数400Hzを求める問題、波形から音の大きさ・高さの違いを読み取る問題。</li>
+<li><span class="tag">2019（五）1</span>ピストルとストップウォッチで音の速さを調べる実験。音の速さ340m/s と時間の差0.30秒から、音が<b>往復</b>した分を考えて距離（51m）を求める問題。</li>
+<li><span class="tag">2014（一）1</span>打ち上げ花火の光が見えてから音が聞こえるまでの時間。音が光よりおそい理由と、2.0秒×340m/s＝680mの計算。</li>
+</ul>
+<p class="cap">計算は「距離＝速さ×時間」と「振動数＝1÷1回の振動の時間」の2つでほぼすべて解けます。往復かどうかを必ず確認しましょう。</p>
+</template>
+<template id="tx-P1-03">
+<h2>1 力のはたらき</h2>
+<p>物体に力がはたらくと、次の3つのいずれかが起こります。</p>
+<ol>
+<li>物体の{{形}}を変える（例：ばねをのばす、ねんどをつぶす）</li>
+<li>物体の{{運動の状態}}（速さや向き）を変える（例：ボールをける、止める）</li>
+<li>物体を{{支える}}（例：荷物を持ち上げたまま支える）</li>
+</ol>
+
+<h2>2 いろいろな力</h2>
+<div class="scroll"><table>
+<thead><tr><th>力</th><th>どんな力か</th></tr></thead>
+<tbody>
+<tr><td>{{重力}}</td><td>地球が物体を地球の中心に向かって引く力。物体がどこにあってもはたらく。</td></tr>
+<tr><td>{{弾性力}}（弾性の力）</td><td>変形した物体が、もとの形にもどろうとして生じる力（ばね、ゴム）。</td></tr>
+<tr><td>{{垂直抗力}}</td><td>物体が面をおすとき、面が物体を垂直におし返す力。</td></tr>
+<tr><td>{{摩擦力}}</td><td>ふれ合う面の間で、物体の運動をさまたげる向きにはたらく力。</td></tr>
+<tr><td>{{磁力}}（磁石の力）</td><td>磁石の極どうしが引き合ったりしりぞけ合ったりする力。</td></tr>
+<tr><td>{{電気の力}}</td><td>こすった下じきに髪の毛が引きつけられるような、電気（静電気）による力。</td></tr>
+</tbody></table></div>
+<div class="box"><p>{{重力}}・{{磁力}}・{{電気の力}}の3つは、物体どうしが<b>はなれていてもはたらく</b>力です。ほかの力は、ふれ合っているときにはたらきます。</p></div>
+
+<h2>3 力の表し方</h2>
+<p>力は矢印で表します。矢印の始点を{{作用点}}（力がはたらく点）、矢印の向きを力の{{向き}}、矢印の長さを力の{{大きさ}}にします。この3つを力の三要素といいます。</p>
+<p>力の大きさの単位は{{ニュートン}}（記号N）です。質量約{{100}}gの物体にはたらく重力の大きさが、およそ1Nです。</p>
+<div class="figs">
+<figure class="fg"><svg viewBox="0 0 280 150" role="img" aria-label="力の三要素。作用点、向き、大きさ">
+<rect class="body" x="20" y="60" width="50" height="40"/>
+<line class="force" x1="70" y1="80" x2="226" y2="80" marker-end="url(#ar)"/>
+<circle class="dot" cx="70" cy="80" r="4.5"/>
+<text x="70" y="48" text-anchor="middle">作用点</text>
+<text x="236" y="72">向き</text>
+<line class="thin" x1="70" y1="112" x2="230" y2="112" marker-start="url(#ak)" marker-end="url(#ak)"/>
+<text x="150" y="136" text-anchor="middle">大きさ＝矢印の長さ</text>
+</svg><figcaption>物体の右はしを持って右へ引く力。作用点は、手が物体にふれている点。</figcaption></figure>
+<figure class="fg"><svg viewBox="0 0 280 200" role="img" aria-label="机の上の物体にはたらく重力と垂直抗力">
+<rect class="body" x="20" y="130" width="240" height="16"/>
+<rect class="body" x="100" y="70" width="80" height="60"/>
+<line class="force" x1="134" y1="100" x2="134" y2="162" marker-end="url(#ar)"/>
+<circle class="dot" cx="134" cy="100" r="4"/>
+<line class="force" x1="146" y1="130" x2="146" y2="68" marker-end="url(#ar)"/>
+<circle class="dot" cx="146" cy="130" r="4"/>
+<text x="126" y="182" text-anchor="end" class="r">重力</text><text x="154" y="56" class="r">垂直抗力</text>
+<text x="190" y="124" class="s">机</text>
+</svg><figcaption>重力の作用点は物体の<b>中心</b>、垂直抗力の作用点は<b>ふれ合う面</b>。重なって見にくいので、2本を少し左右にずらしてかいている。</figcaption></figure>
+</div>
+<p>作図のポイント：重力は物体の中心から真下へ。面がおす力（垂直抗力）は、ふれ合う面から面に垂直に。ひもが引く力は、ひもと物体がふれ合う点から、ひもの向きにかきます。</p>
+
+<h2>4 重さと質量</h2>
+<div class="scroll"><table>
+<thead><tr><th></th><th>重さ</th><th>質量</th></tr></thead>
+<tbody>
+<tr><td>意味</td><td>物体にはたらく{{重力}}の大きさ</td><td>物体そのものの量</td></tr>
+<tr><td>単位</td><td>{{N}}（ニュートン）</td><td>{{g}}、kg</td></tr>
+<tr><td>はかる道具</td><td>{{ばねばかり}}</td><td>{{上皿てんびん}}</td></tr>
+<tr><td>月面では</td><td>地球上の約{{6分の1}}になる</td><td>{{変わらない}}</td></tr>
+</tbody></table></div>
+<p>例：地球上で600gの物体は、ばねばかりで約6N。月面では約1Nになりますが、上皿てんびんでは月面でも600gの分銅とつり合います。</p>
+
+<h2>5 ばねの伸びと力（フックの法則）</h2>
+<p>ばねの{{伸び}}は、ばねを引く力の大きさに{{比例}}します。これを{{フックの法則}}といいます。グラフは原点を通る直線になります。</p>
+<figure class="fg" style="max-width:480px"><svg viewBox="0 0 400 240" role="img" aria-label="ばねを引く力とばねの伸びのグラフ。原点を通る直線">
+<g class="grid"><line x1="110" y1="40" x2="110" y2="190"/><line x1="170" y1="40" x2="170" y2="190"/><line x1="230" y1="40" x2="230" y2="190"/><line x1="290" y1="40" x2="290" y2="190"/><line x1="350" y1="40" x2="350" y2="190"/><line x1="50" y1="160" x2="350" y2="160"/><line x1="50" y1="130" x2="350" y2="130"/><line x1="50" y1="100" x2="350" y2="100"/><line x1="50" y1="70" x2="350" y2="70"/><line x1="50" y1="40" x2="350" y2="40"/></g>
+<line class="ln" x1="50" y1="190" x2="360" y2="190"/><line class="ln" x1="50" y1="190" x2="50" y2="30"/>
+<line class="ray" x1="50" y1="190" x2="350" y2="40"/>
+<g class="dot"><circle cx="110" cy="160" r="4"/><circle cx="170" cy="130" r="4"/><circle cx="230" cy="100" r="4"/><circle cx="290" cy="70" r="4"/><circle cx="350" cy="40" r="4"/></g>
+<g class="s" text-anchor="middle"><text x="50" y="206" class="s">0</text><text x="110" y="206" class="s">0.2</text><text x="170" y="206" class="s">0.4</text><text x="230" y="206" class="s">0.6</text><text x="290" y="206" class="s">0.8</text><text x="350" y="206" class="s">1.0</text></g>
+<g text-anchor="end"><text x="44" y="164" class="s">1</text><text x="44" y="134" class="s">2</text><text x="44" y="104" class="s">3</text><text x="44" y="74" class="s">4</text><text x="44" y="44" class="s">5</text></g>
+<text x="200" y="230" text-anchor="middle">ばねを引く力〔N〕</text>
+<text x="14" y="120" text-anchor="middle" transform="rotate(-90 14 120)">ばねの伸び〔cm〕</text>
+</svg><figcaption>このばねは1.0Nで5.0cm伸びる（0.2Nごとに1.0cm）。点の並びに合わせ、原点を通る直線を引く。</figcaption></figure>
+<div class="box warn"><p><b>「伸び」と「長さ」をまちがえない</b>：伸び＝（引いたときの長さ）−（もとの長さ）。比例するのは<b>伸び</b>です。</p>
+<p>例：もとの長さ8.0cm、1.0Nで5.0cm伸びるばね。<br>・60gのおもり（0.6N）をつるす → 伸びは5.0×0.6＝{{3.0}}cm、ばねの長さは8.0＋3.0＝{{11.0}}cm<br>・長さが10.0cmになった → 伸び2.0cm → 力は{{0.4}}N（おもりなら約40g）</p></div>
+
+<h2>6 2力のつり合い</h2>
+<p>1つの物体に2つの力がはたらいて物体が動かないとき、2力は「つり合っている」といいます。つり合う条件は次の3つです。</p>
+<ol>
+<li>2力が{{一直線上}}にある</li>
+<li>2力の向きが{{反対}}</li>
+<li>2力の大きさが{{等しい}}</li>
+</ol>
+<figure class="fg"><svg viewBox="0 0 440 130" role="img" aria-label="2力のつり合いの例と、つり合わない例">
+<g><rect class="body" x="35" y="45" width="40" height="40"/><line class="force" x1="35" y1="65" x2="5" y2="65" marker-end="url(#ar)"/><line class="force" x1="75" y1="65" x2="105" y2="65" marker-end="url(#ar)"/><text x="55" y="22" text-anchor="middle">つり合う</text><text x="55" y="116" text-anchor="middle" class="s">3つの条件を満たす</text></g>
+<g><rect class="body" x="145" y="45" width="40" height="40"/><line class="force" x1="145" y1="65" x2="115" y2="65" marker-end="url(#ar)"/><line class="force" x1="185" y1="65" x2="200" y2="65" marker-end="url(#ar)"/><text x="165" y="22" text-anchor="middle">つり合わない</text><text x="165" y="116" text-anchor="middle" class="s">大きさがちがう</text></g>
+<g><rect class="body" x="255" y="45" width="40" height="40"/><line class="force" x1="255" y1="52" x2="225" y2="52" marker-end="url(#ar)"/><line class="force" x1="295" y1="78" x2="325" y2="78" marker-end="url(#ar)"/><text x="275" y="22" text-anchor="middle">つり合わない</text><text x="275" y="116" text-anchor="middle" class="s">一直線上にない</text></g>
+<g><rect class="body" x="365" y="45" width="40" height="40"/><line class="force" x1="335" y1="65" x2="363" y2="65" marker-end="url(#ar)"/><line class="force" x1="405" y1="65" x2="435" y2="65" marker-end="url(#ar)"/><text x="385" y="22" text-anchor="middle">つり合わない</text><text x="385" y="116" text-anchor="middle" class="s">同じ向き</text></g>
+</svg><figcaption>一直線上にないと、物体は回転してしまう。</figcaption></figure>
+<p>身近な例：机の上で静止している本では、本にはたらく{{重力}}と、机が本をおす{{垂直抗力}}がつり合っています。ばねばかりにつるして静止したおもりでは、おもりにはたらく重力と、ばねがおもりを引く{{弾性力}}がつり合っています。</p>
+<div class="box"><p>3つ以上の力のつり合いや、ななめの力の合成・分解は P3-01、「作用・反作用」（2つの物体の間で、おたがいにおよぼし合う力）は P3-02 で学びます。つり合う2力は<b>1つの物体</b>にはたらく力であることに注意しましょう。</p></div>
+
+<h2>7 過去の入試（愛媛）</h2>
+<ul class="past">
+<li><span class="tag">2024（一）2</span>水平面上の小球にはたらく垂直抗力を矢印で作図する問題（斜面を下る小球の実験の中で出題）。</li>
+<li><span class="tag">2023（五）1</span>斜面上の小球を手で支えるとき、手が小球をおす力を作図する問題。</li>
+<li><span class="tag">2022（一）2</span>ばねばかりに物体をつるして力の大きさを読む実験。地球が物体を引く力（重力）の大きさ1.5N、物体にはたらく3つの力の大きさの比。</li>
+<li><span class="tag">2021（一）3</span>水中の物体にはたらく重力と浮力。浮いて静止している物体では2力がつり合っていることを使う問題。</li>
+<li><span class="tag">2020（一）2</span>ばねの伸びと力の比例を使った計算（伸びからはたらく力を求める）。</li>
+<li><span class="tag">2016（一）3</span>おもりの数とばねの長さの表から、力とばねの伸びのグラフをかく問題（「長さ」を「伸び」に直す）と、伸びから質量・力を求める計算。</li>
+</ul>
+<p class="cap">愛媛県では、力の矢印の作図と、ばねの伸びの比例計算がくり返し出ています。作図は「作用点の位置」で点が分かれます。</p>
+</template>
+<template id="tx-P2-01">
+<h2>1 回路と電流の向き</h2>
+<p>電気の通り道が1つの輪になっているものを{{回路}}といいます。電流は、電源の{{＋極}}から出て、導線や器具を通り、{{－極}}へもどる向きに流れると決められています。回路は、次の記号（電気用図記号）を使った{{回路図}}で表します。</p>
+<figure class="fg"><svg viewBox="0 0 520 110" role="img" aria-label="電気用図記号。電源、スイッチ、電球、抵抗器、電流計、電圧計">
+<g class="ln"><line x1="15" y1="45" x2="39" y2="45"/><line x1="51" y1="45" x2="75" y2="45"/>
+<line x1="95" y1="45" x2="117" y2="45"/><line x1="120" y1="45" x2="142" y2="31"/><line x1="146" y1="45" x2="165" y2="45"/>
+<line x1="180" y1="45" x2="201" y2="45"/><circle cx="215" cy="45" r="14"/><line x1="205" y1="35" x2="225" y2="55"/><line x1="225" y1="35" x2="205" y2="55"/><line x1="229" y1="45" x2="250" y2="45"/>
+<line x1="265" y1="45" x2="280" y2="45"/><rect x="280" y="38" width="40" height="14"/><line x1="320" y1="45" x2="335" y2="45"/>
+<line x1="350" y1="45" x2="369" y2="45"/><circle cx="385" cy="45" r="16"/><line x1="401" y1="45" x2="420" y2="45"/>
+<line x1="435" y1="45" x2="454" y2="45"/><circle cx="470" cy="45" r="16"/><line x1="486" y1="45" x2="505" y2="45"/></g>
+<line x1="39" y1="27" x2="39" y2="63" stroke="var(--ink)" stroke-width="2"/><line x1="51" y1="36" x2="51" y2="54" stroke="var(--ink)" stroke-width="5"/>
+<circle cx="119" cy="45" r="2.5" class="dot"/><circle cx="146" cy="45" r="2.5" class="dot"/>
+<text x="31" y="24" text-anchor="middle">＋</text><text x="60" y="30" text-anchor="middle">－</text>
+<text x="385" y="50" text-anchor="middle" font-weight="700">A</text><text x="470" y="50" text-anchor="middle" font-weight="700">V</text>
+<g text-anchor="middle" class="s"><text x="45" y="92" class="s">電源（電池）</text><text x="130" y="92" class="s">スイッチ</text><text x="215" y="92" class="s">電球</text><text x="300" y="92" class="s">抵抗器・電熱線</text><text x="385" y="92" class="s">電流計</text><text x="470" y="92" class="s">電圧計</text></g>
+</svg><figcaption>電源の記号は、<b>長い線が＋極</b>、短い線が－極。導線がつながっている点は黒い点（●）でかく。</figcaption></figure>
+<p>電流の通り道が1本道の回路を{{直列回路}}、とちゅうで枝分かれする回路を{{並列回路}}といいます（くわしくは P2-02）。</p>
+
+<h2>2 電流と電流計</h2>
+<p>電流の大きさの単位は{{アンペア}}（記号A）で、小さい電流には{{ミリアンペア}}（記号mA）も使います。1A＝{{1000}}mA です。電流は{{電流計}}ではかります。</p>
+<div class="box warn"><p><b>電流計の使い方</b></p>
+<p>① はかりたい部分に{{直列}}につなぐ（回路の1本道の中に入れる）。</p>
+<p>② ＋端子を電源の{{＋極}}側に、－端子を－極側につなぐ。</p>
+<p>③ 電流の大きさが予想できないときは、まず最も大きい{{5A}}の－端子につなぐ。針の振れが小さければ、500mA → 50mA の順につなぎかえる。</p>
+<p>④ 電流計だけを電源に直接つないではいけない（大きな電流が流れてこわれる）。</p></div>
+<h3>目盛りの読み方</h3>
+<p>目盛りは、つないでいる－端子の値が<b>最大の値</b>になるように読みます。下の図で針は「3.5」の位置にあります。</p>
+<figure class="fg" style="max-width:460px"><svg viewBox="0 0 400 240" role="img" aria-label="電流計の目盛り"><path class="thin" d="M52.8,137.0 A170,170 0 0,1 347.2,137.0"/><line class="thin" x1="52.8" y1="137.0" x2="70.1" y2="147.0"/><line class="thin" x1="56.5" y1="130.9" x2="62.4" y2="134.7"/><line class="thin" x1="60.4" y1="125.0" x2="66.2" y2="129.0"/><line class="thin" x1="64.6" y1="119.2" x2="70.2" y2="123.5"/><line class="thin" x1="69.0" y1="113.6" x2="74.4" y2="118.1"/><line class="thin" x1="73.7" y1="108.2" x2="83.3" y2="116.9"/><line class="thin" x1="78.5" y1="103.1" x2="83.5" y2="108.0"/><line class="thin" x1="83.6" y1="98.1" x2="88.4" y2="103.2"/><line class="thin" x1="88.9" y1="93.3" x2="93.5" y2="98.6"/><line class="thin" x1="94.4" y1="88.8" x2="98.8" y2="94.3"/><line class="thin" x1="100.1" y1="84.5" x2="111.8" y2="100.6"/><line class="thin" x1="105.9" y1="80.4" x2="109.8" y2="86.2"/><line class="thin" x1="111.9" y1="76.6" x2="115.6" y2="82.6"/><line class="thin" x1="118.1" y1="73.0" x2="121.5" y2="79.2"/><line class="thin" x1="124.4" y1="69.7" x2="127.5" y2="76.0"/><line class="thin" x1="130.9" y1="66.7" x2="136.1" y2="78.6"/><line class="thin" x1="137.4" y1="63.9" x2="140.0" y2="70.4"/><line class="thin" x1="144.1" y1="61.5" x2="146.4" y2="68.1"/><line class="thin" x1="150.9" y1="59.3" x2="152.9" y2="66.0"/><line class="thin" x1="157.7" y1="57.3" x2="159.5" y2="64.1"/><line class="thin" x1="164.7" y1="55.7" x2="168.8" y2="75.3"/><line class="thin" x1="171.6" y1="54.4" x2="172.8" y2="61.3"/><line class="thin" x1="178.7" y1="53.3" x2="179.6" y2="60.3"/><line class="thin" x1="185.8" y1="52.6" x2="186.4" y2="59.6"/><line class="thin" x1="192.9" y1="52.1" x2="193.2" y2="59.1"/><line class="thin" x1="200.0" y1="52.0" x2="200.0" y2="65.0"/><line class="thin" x1="207.1" y1="52.1" x2="206.8" y2="59.1"/><line class="thin" x1="214.2" y1="52.6" x2="213.6" y2="59.6"/><line class="thin" x1="221.3" y1="53.3" x2="220.4" y2="60.3"/><line class="thin" x1="228.4" y1="54.4" x2="227.2" y2="61.3"/><line class="thin" x1="235.3" y1="55.7" x2="231.2" y2="75.3"/><line class="thin" x1="242.3" y1="57.3" x2="240.5" y2="64.1"/><line class="thin" x1="249.1" y1="59.3" x2="247.1" y2="66.0"/><line class="thin" x1="255.9" y1="61.5" x2="253.6" y2="68.1"/><line class="thin" x1="262.6" y1="63.9" x2="260.0" y2="70.4"/><line class="thin" x1="269.1" y1="66.7" x2="263.9" y2="78.6"/><line class="thin" x1="275.6" y1="69.7" x2="272.5" y2="76.0"/><line class="thin" x1="281.9" y1="73.0" x2="278.5" y2="79.2"/><line class="thin" x1="288.1" y1="76.6" x2="284.4" y2="82.6"/><line class="thin" x1="294.1" y1="80.4" x2="290.2" y2="86.2"/><line class="thin" x1="299.9" y1="84.5" x2="288.2" y2="100.6"/><line class="thin" x1="305.6" y1="88.8" x2="301.2" y2="94.3"/><line class="thin" x1="311.1" y1="93.3" x2="306.5" y2="98.6"/><line class="thin" x1="316.4" y1="98.1" x2="311.6" y2="103.2"/><line class="thin" x1="321.5" y1="103.1" x2="316.5" y2="108.0"/><line class="thin" x1="326.3" y1="108.2" x2="316.7" y2="116.9"/><line class="thin" x1="331.0" y1="113.6" x2="325.6" y2="118.1"/><line class="thin" x1="335.4" y1="119.2" x2="329.8" y2="123.5"/><line class="thin" x1="339.6" y1="125.0" x2="333.8" y2="129.0"/><line class="thin" x1="343.5" y1="130.9" x2="337.6" y2="134.7"/><line class="thin" x1="347.2" y1="137.0" x2="329.9" y2="147.0"/><text x="82.2" y="158.0" text-anchor="middle">0</text><text x="120.1" y="116.0" text-anchor="middle">1</text><text x="171.7" y="93.0" text-anchor="middle">2</text><text x="228.3" y="93.0" text-anchor="middle">3</text><text x="279.9" y="116.0" text-anchor="middle">4</text><text x="317.8" y="158.0" text-anchor="middle">5</text><text x="101.3" y="169.0" text-anchor="middle" class="s">0</text><text x="133.0" y="133.8" text-anchor="middle" class="s">100</text><text x="176.3" y="114.5" text-anchor="middle" class="s">200</text><text x="223.7" y="114.5" text-anchor="middle" class="s">300</text><text x="267.0" y="133.8" text-anchor="middle" class="s">400</text><text x="298.7" y="169.0" text-anchor="middle" class="s">500</text><text x="118.6" y="179.0" text-anchor="middle" class="s">0</text><text x="144.7" y="150.0" text-anchor="middle" class="s">10</text><text x="180.5" y="134.1" text-anchor="middle" class="s">20</text><text x="219.5" y="134.1" text-anchor="middle" class="s">30</text><text x="255.3" y="150.0" text-anchor="middle" class="s">40</text><text x="281.4" y="179.0" text-anchor="middle" class="s">50</text><text x="352" y="150" class="s">5A</text><text x="352" y="166" class="s">500mA</text><text x="352" y="182" class="s">50mA</text><text x="236" y="214" text-anchor="middle" font-weight="700">A</text><line x1="200" y1="222" x2="270.8" y2="63.0" stroke="var(--red)" stroke-width="2.5"/><circle class="dot" cx="200" cy="222" r="6"/></svg><figcaption>5Aの端子なら {{3.5A}}、500mAの端子なら {{350mA}}、50mAの端子なら {{35.0mA}}。最小目盛りの10分の1まで目分量で読む。</figcaption></figure>
+
+<h2>3 電圧と電圧計</h2>
+<p>電流を流そうとするはたらきの大きさを{{電圧}}といい、単位は{{ボルト}}（記号V）です。電圧は{{電圧計}}ではかります。</p>
+<div class="box warn"><p><b>電圧計の使い方</b></p>
+<p>① はかりたい部分に{{並列}}につなぐ（その部分の両はしにつなぐ）。</p>
+<p>② ＋端子を電源の＋極側につなぐ。</p>
+<p>③ 電圧の大きさが予想できないときは、まず最も大きい{{300V}}の－端子につなぎ、15V → 3V の順につなぎかえる。</p></div>
+<figure class="fg" style="max-width:480px"><svg viewBox="0 0 400 280" role="img" aria-label="抵抗器にかかる電圧と流れる電流をはかる回路図。電流計は直列、電圧計は並列">
+<g class="ln"><polyline points="112,40 40,40 40,200 170,200"/><polyline points="128,40 224,40"/><line x1="226" y1="40" x2="250" y2="28"/><polyline points="254,40 360,40 360,104"/><polyline points="360,136 360,200 230,200"/>
+<rect x="170" y="193" width="60" height="14"/><polyline points="150,200 150,250 184,250"/><polyline points="216,250 250,250 250,200"/>
+<circle cx="360" cy="120" r="16"/><circle cx="200" cy="250" r="16"/></g>
+<line x1="112" y1="26" x2="112" y2="54" stroke="var(--ink)" stroke-width="2"/><line x1="128" y1="33" x2="128" y2="47" stroke="var(--ink)" stroke-width="5"/>
+<circle class="dot" cx="225" cy="40" r="2.5"/><circle class="dot" cx="254" cy="40" r="2.5"/>
+<circle class="dot" cx="150" cy="200" r="4.5"/><circle class="dot" cx="250" cy="200" r="4.5"/>
+<text x="360" y="125" text-anchor="middle" font-weight="700">A</text><text x="200" y="255" text-anchor="middle" font-weight="700">V</text>
+<text x="104" y="24" text-anchor="middle">＋</text><text x="137" y="28" text-anchor="middle">－</text>
+<text x="120" y="70" text-anchor="middle" class="s">電源</text><text x="240" y="70" text-anchor="middle" class="s">スイッチ</text><text x="200" y="186" text-anchor="middle" class="s">抵抗器</text>
+<text x="338" y="125" class="s" text-anchor="end">電流計（直列）</text><text x="200" y="276" text-anchor="middle" class="s">電圧計（抵抗器に並列）</text>
+<line class="ray" x1="40" y1="100" x2="40" y2="140" marker-end="url(#ar)"/><line class="ray" x1="360" y1="180" x2="360" y2="150" marker-end="url(#ar)"/>
+<text x="48" y="124" class="r">電流</text>
+</svg><figcaption>電流は＋極（長い線）から出て、左→下→右→上と回って－極へもどる。電流計は回路の1本道に、電圧計は抵抗器の両はしにつなぐ。</figcaption></figure>
+
+<h2>4 抵抗とオームの法則</h2>
+<p>電流の流れにくさを{{電気抵抗}}（抵抗）といい、単位は{{オーム}}（記号Ω）です。1Vの電圧を加えたとき1Aの電流が流れる抵抗の大きさが1Ωです。</p>
+<p>抵抗器（電熱線）に加える電圧を大きくすると、流れる電流も大きくなり、電流は電圧に{{比例}}します。これを{{オームの法則}}といいます。</p>
+<div class="formula">電圧〔V〕＝ 抵抗〔Ω〕× 電流〔A〕</div>
+<div class="scroll"><table>
+<thead><tr><th>求めるもの</th><th>式</th><th>例</th></tr></thead>
+<tbody>
+<tr><td>電圧</td><td>抵抗 × 電流</td><td>20Ωに0.3A → {{6V}}</td></tr>
+<tr><td>電流</td><td>電圧 ÷ 抵抗</td><td>5Ωに3.0V → {{0.6A}}</td></tr>
+<tr><td>抵抗</td><td>電圧 ÷ 電流</td><td>8.0Vで2.0A → {{4.0Ω}}</td></tr>
+</tbody></table></div>
+<div class="box warn"><p><b>単位をそろえる</b>：電流がmAで書かれていたら、Aに直してから計算する。例：6.0Vで300mA → 300mA＝0.3A → 6.0÷0.3＝{{20}}Ω。</p></div>
+<figure class="fg" style="max-width:480px"><svg viewBox="0 0 400 240" role="img" aria-label="抵抗器aとbの電圧と電流のグラフ。aの方が傾きが大きい">
+<g class="grid"><line x1="100" y1="40" x2="100" y2="190"/><line x1="150" y1="40" x2="150" y2="190"/><line x1="200" y1="40" x2="200" y2="190"/><line x1="250" y1="40" x2="250" y2="190"/><line x1="300" y1="40" x2="300" y2="190"/><line x1="350" y1="40" x2="350" y2="190"/><line x1="50" y1="165" x2="350" y2="165"/><line x1="50" y1="140" x2="350" y2="140"/><line x1="50" y1="115" x2="350" y2="115"/><line x1="50" y1="90" x2="350" y2="90"/><line x1="50" y1="65" x2="350" y2="65"/><line x1="50" y1="40" x2="350" y2="40"/></g>
+<line class="ln" x1="50" y1="190" x2="360" y2="190"/><line class="ln" x1="50" y1="190" x2="50" y2="30"/>
+<line class="ray" x1="50" y1="190" x2="350" y2="40"/><line x1="50" y1="190" x2="350" y2="115" stroke="var(--blue)" stroke-width="2.5"/>
+<g class="dot"><circle cx="100" cy="165" r="3.5"/><circle cx="150" cy="140" r="3.5"/><circle cx="200" cy="115" r="3.5"/><circle cx="250" cy="90" r="3.5"/><circle cx="300" cy="65" r="3.5"/><circle cx="350" cy="40" r="3.5"/>
+<circle cx="100" cy="177.5" r="3.5"/><circle cx="150" cy="165" r="3.5"/><circle cx="200" cy="152.5" r="3.5"/><circle cx="250" cy="140" r="3.5"/><circle cx="300" cy="127.5" r="3.5"/><circle cx="350" cy="115" r="3.5"/></g>
+<text x="250" y="76" class="r" text-anchor="end">抵抗器a（10Ω）</text><text x="300" y="150" class="b">抵抗器b（20Ω）</text>
+<g text-anchor="middle"><text x="50" y="206" class="s">0</text><text x="100" y="206" class="s">1</text><text x="150" y="206" class="s">2</text><text x="200" y="206" class="s">3</text><text x="250" y="206" class="s">4</text><text x="300" y="206" class="s">5</text><text x="350" y="206" class="s">6</text></g>
+<g text-anchor="end"><text x="44" y="169" class="s">0.1</text><text x="44" y="144" class="s">0.2</text><text x="44" y="119" class="s">0.3</text><text x="44" y="94" class="s">0.4</text><text x="44" y="69" class="s">0.5</text><text x="44" y="44" class="s">0.6</text></g>
+<text x="200" y="230" text-anchor="middle">電圧〔V〕</text>
+<text x="12" y="115" text-anchor="middle" transform="rotate(-90 12 115)">電流〔A〕</text>
+</svg><figcaption>どちらも原点を通る直線（比例）。同じ電圧で流れる電流が大きい＝<b>グラフの傾きが大きい</b>ほど、抵抗は<b>小さい</b>。</figcaption></figure>
+<p>グラフから抵抗を求めるときは、読みやすい点を1つ選んで「電圧÷電流」を計算します。例：抵抗器bは6Vで0.3A → 6÷0.3＝20Ω。</p>
+
+<h2>5 物質と電気の通りやすさ</h2>
+<ul>
+<li>銀・銅・アルミニウムなどの金属は抵抗が小さく、電流を通しやすい。このような物質を{{導体}}といいます。導線には銅がよく使われます。</li>
+<li>ガラス・ゴム・プラスチックなどは抵抗がきわめて大きく、電流をほとんど通しません。このような物質を{{不導体}}（絶縁体）といいます。</li>
+<li>導体と不導体の中間の性質をもつ物質（ケイ素など）を{{半導体}}といい、発光ダイオードなどに使われます。</li>
+<li>電熱線にはニクロム線のように、金属の中では抵抗が大きいものが使われます。同じ材質では、長いほど・細いほど抵抗は{{大きく}}なります。</li>
+</ul>
+
+<h2>6 過去の入試（愛媛）</h2>
+<ul class="past">
+<li><span class="tag">2022（一）1</span>抵抗器の電圧と電流のグラフから抵抗の値（20Ω）を求める問題。500mAの－端子につないだ電流計の目盛りを読む問題（350mA）と、そのとき電圧計で使っている－端子を、オームの法則で電圧（7V）を求めて選ぶ問題（15Vの端子）。</li>
+<li><span class="tag">2021（一）2</span>電熱線に8.0Vの電圧を加えると2.0Aの電流が流れた→抵抗4.0Ω（電熱線で水をあたためる実験の中で出題）。</li>
+<li><span class="tag">2020（五）1</span>3つの抵抗器の電圧と電流のグラフから、抵抗の大小や電力を比べる問題。</li>
+<li><span class="tag">2018（一）1</span>抵抗2.0Ωの電熱線に6.0Vの電圧を加えたときの電流（3.0A）。</li>
+</ul>
+<p class="cap">愛媛県では電流の問題が（一）か（五）でほぼ毎年出ています。オームの法則の計算は、電力・発熱（P2-02）や直列・並列の問題の第一歩です。</p>
+</template>
+<script>
+{
+const $=s=>document.querySelector(s);
+const PFX='rk-';
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(PFX+k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(PFX+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- 単元一覧（出題範囲.md） ---------- */
+const PLAN=[
+['P1-01','光の性質'],['P1-02','音の性質'],['P1-03','力の働き'],
+['P2-01','電流・電圧・抵抗とオームの法則'],['P2-02','直列回路・並列回路'],['P2-03','電流と磁界'],['P2-04','静電気・電流と電子'],
+['P3-01','力のつり合いと合力・分力'],['P3-02','物体の運動'],['P3-03','仕事とエネルギー'],['P3-04','エネルギーの変換と保存'],
+['C1-01','物質の区別'],['C1-02','気体の性質と発生法'],['C1-03','水溶液の性質'],['C1-04','状態変化と熱'],
+['C2-01','物質の成り立ち'],['C2-02','化学変化と物質の質量'],['C2-03','化学変化と熱'],
+['C3-01','水溶液とイオン'],['C3-02','電池の仕組み'],['C3-03','酸・アルカリと中和'],
+['B1-01','顕微鏡の使い方と観察'],['B1-02','被子植物のつくり'],['B1-03','植物の働き'],['B1-04','植物の分類'],
+['B2-01','消化と吸収'],['B2-02','呼吸と血液の循環'],['B2-03','排出と刺激・反応'],['B2-04','動物の分類'],
+['B3-01','細胞の分裂と成長'],['B3-02','生物の増え方'],['B3-03','遺伝の規則性と遺伝子'],
+['B4-01','生物界のつながり'],['B4-02','自然環境の保全と生物多様性'],
+['G1-01','火山と火成岩'],['G1-02','地震の仕組み'],['G1-03','地層と過去の歴史'],
+['G2-01','空気中の水蒸気'],['G2-02','気圧と風・雲のでき方'],['G2-03','気象観測と天気の変化'],
+['G3-01','地球の自転と公転'],['G3-02','月と金星の見え方'],['G3-03','太陽系と恒星'],
+['S1-01','科学技術の発展とエネルギー資源'],['S1-02','持続可能な社会と科学'],['S2-01','計算問題の重点演習'],['S2-02','実験の考察と短文記述']];
+
+const U={
+'P1-01':{t:'光の性質',
+ exLead:'光の反射・屈折と凸レンズについて、次の1〜9の問いに答えなさい。',
+ qa:[['自分で光を出す物体を何という？','光源'],['光が同じ物質の中をまっすぐ進むことを何という？','光の直進'],['空気中の光の速さはおよそ？','秒速30万km'],['鏡の面に垂直な線を何という？','法線'],['入射角と反射角の関係は？','等しい（反射の法則）'],['鏡にうつる像は、鏡をはさんで物体とどんな位置に見える？','対称な位置'],['でこぼこした面で光がいろいろな方向に反射することを何という？','乱反射'],['光が異なる物質の境界面で折れ曲がることを何という？','屈折'],['光が空気から水へ進むとき、屈折角は入射角より大きい？小さい？','小さい'],['光がガラスから空気へ進むとき、屈折角は入射角より大きい？小さい？','大きい'],['境界面に垂直に入った光はどう進む？','屈折せずに直進する'],['水やガラスから空気へ進む光が、境界面ですべて反射する現象は？','全反射'],['全反射を利用して光を遠くまで伝えるものは？','光ファイバー'],['凸レンズの軸に平行な光が集まる点を何という？','焦点'],['凸レンズの中心を通る光はどう進む？','そのまま直進する'],['焦点を通ってから凸レンズに入った光はどう進む？','軸に平行に進む'],['スクリーンにうつる像を何という？','実像'],['実像の向きは？','上下・左右とも物体と逆'],['物体を焦点の内側に置き、レンズをのぞくと見える像は？','虚像（同じ向き・大きい）'],['物体を焦点距離の2倍の位置に置くと、像の大きさは？','物体と同じ'],['物体を焦点に置くと像はどうなる？','できない'],['物体とレンズ、レンズとスクリーンがともに24cmで同じ大きさの像。焦点距離は？','12cm'],['凸レンズの上半分をおおうと像はどうなる？','全体がうつるが暗くなる'],['水中のコインが浮き上がって見えるのは光の何による？','屈折']],
+ ex:[
+ {q:'図のように、鏡の面と30°の角をなす向きに光を当てた。このときの反射角は何度か。',k:'term',acc:['60','60°','60度'],a:'60°',e:'反射角は法線からはかります。鏡の面と30°なので、法線とは90°−30°＝60°。入射角60°＝反射角60°です。',
+  fig:`<svg viewBox="0 0 360 190" role="img" aria-label="鏡の面と30度の角で光が当たる図"><line class="mir" x1="30" y1="160" x2="330" y2="160"/><g class="hatch"><line x1="50" y1="162" x2="40" y2="176"/><line x1="90" y1="162" x2="80" y2="176"/><line x1="130" y1="162" x2="120" y2="176"/><line x1="170" y1="162" x2="160" y2="176"/><line x1="210" y1="162" x2="200" y2="176"/><line x1="250" y1="162" x2="240" y2="176"/><line x1="290" y1="162" x2="280" y2="176"/><line x1="330" y1="162" x2="320" y2="176"/></g><polyline class="ray" points="58.8,90 119.4,125 180,160" marker-mid="url(#am)"/><path class="thin" d="M140,160 A40,40 0 0,1 145.4,140"/><text x="112" y="152">30°</text><text x="186" y="182" class="s">鏡</text></svg>`},
+ {q:'図のように、水中から水面へ光を当てた。水面を通って空気中へ出た光の道筋として最も適当なものを、ア〜エから一つ選び、その記号を書け。',k:'choice',o:['ア','イ','ウ','エ'],ans:2,a:'ウ',e:'水から空気へ出る光は、法線から離れる向きに折れ曲がり、屈折角＞入射角になります。イはまっすぐ進んだ場合、アは法線に近づく向き、エは反射した光です。',
+  fig:`<svg viewBox="0 0 300 230" role="img" aria-label="水中から水面に当たる光と、空気中の4本の候補"><rect class="water" x="0" y="120" width="300" height="110"/><line class="thin" x1="0" y1="120" x2="300" y2="120"/><line class="dash" x1="150" y1="10" x2="150" y2="224"/><text x="10" y="112" class="s">空気</text><text x="10" y="140" class="s">水</text><polyline class="ray" points="97,204.8 123.5,162.4 150,120" marker-mid="url(#am)"/><g class="thin"><line x1="150" y1="120" x2="184.2" y2="26"/><line x1="150" y1="120" x2="203" y2="35.2"/><line x1="150" y1="120" x2="220.7" y2="49.3"/><line x1="150" y1="120" x2="203" y2="204.8"/></g><text x="180" y="20">ア</text><text x="204" y="30">イ</text><text x="224" y="48">ウ</text><text x="207" y="214">エ</text></svg>`},
+ {q:'光が水やガラスから空気へ進むとき、入射角を大きくしていくと、光が空気中へ出ていかずに境界面ですべて反射するようになる。この現象を何というか。',k:'term',acc:['全反射'],a:'全反射',e:'空気から水・ガラスへ進むときには起こりません。光ファイバーに利用されています。'},
+ {q:'焦点距離10cmの凸レンズの前、15cmの位置に物体を置いた。スクリーンにうつる像として最も適当なものを、ア〜エから一つ選び、その記号を書け。',k:'choice',o:['ア　物体より小さく、上下左右が逆の像','イ　物体より大きく、上下左右が逆の像','ウ　物体と同じ大きさで、上下左右が逆の像','エ　物体と同じ向きで、物体より大きい像'],ans:1,a:'イ',e:'15cmは焦点（10cm）と焦点距離の2倍（20cm）の間です。このとき像は焦点距離の2倍より遠くにでき、物体より大きい実像になります。エは焦点の内側に置いたときの虚像です。'},
+ {q:'ある凸レンズを使い、物体とスクリーンの距離を60cmにして、凸レンズを物体とスクリーンのちょうど真ん中に置いたところ、スクリーンに物体と同じ大きさの像がうつった。この凸レンズの焦点距離は何cmか。',k:'term',acc:['15','15cm','15.0','15.0cm'],a:'15cm',e:'同じ大きさの実像→物体〜レンズ＝レンズ〜スクリーン＝焦点距離の2倍＝30cm。焦点距離はその半分の15cmです。'},
+ {q:'凸レンズでスクリーンに実像がうつっている。物体を（焦点より外側のまま）レンズに近づけたとき、はっきりした像をうつすためのスクリーンの動かし方と、像の大きさの変化の組み合わせとして正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　スクリーンをレンズに近づける・像は小さくなる','イ　スクリーンをレンズに近づける・像は大きくなる','ウ　スクリーンをレンズから遠ざける・像は小さくなる','エ　スクリーンをレンズから遠ざける・像は大きくなる'],ans:3,a:'エ',e:'物体が焦点に近づくほど、像のできる位置はレンズから遠くなり、像は大きくなります。'},
+ {q:'スクリーンに実像がうつっているとき、凸レンズの上半分を黒い紙でおおった。スクリーンの像はどうなるか。最も適当なものを、ア〜エから一つ選べ。',k:'choice',o:['ア　像の上半分が見えなくなる','イ　像の下半分が見えなくなる','ウ　像の全体がうつるが、暗くなる','エ　像がまったくうつらなくなる'],ans:2,a:'ウ',e:'物体の1点から出た光は、レンズの全体を通って像の1点に集まります。下半分を通る光だけでも像の全体ができますが、集まる光の量が減るので暗くなります。'},
+ {q:'物体を凸レンズの焦点より内側に置き、物体と反対側からレンズをのぞくと像が見えた。この像の名前を書け。',k:'term',acc:['虚像'],a:'虚像',e:'物体と同じ向きで、物体より大きく見えます。光が集まってできた像ではないので、スクリーンにはうつりません。'},
+ {q:'水を入れたコップの底にあるコインが、水を入れる前より浮き上がって見える。その理由を「屈折」の語を用いて簡単に書け。',k:'essay',a:'（例）コインから出た光が水面で屈折して目に届き、目には屈折した光の延長線上にコインがあるように見えるから。',e:'水から空気へ出る光は法線から離れるように曲がります。目は光がまっすぐ来たと感じるので、実際より浅い位置に見えます。'}]},
+'P1-02':{t:'音の性質',
+ exLead:'音の性質について、次の1〜8の問いに答えなさい。',
+ qa:[['音を出している物体を何という？','音源（発音体）'],['音を出している物体はどうなっている？','振動している'],['音が伝わるとき、空気そのものは移動する？','移動しない（振動が伝わる）'],['音が伝わらないのはどんな所？','真空中'],['容器の空気をぬいていくと、中のブザーの音はどうなる？','小さくなる（聞こえにくくなる）'],['音は水や金属の中を伝わる？','伝わる'],['空気中の音の速さはおよそ何m/s？','340m/s'],['雷の光が見えて2秒後に音。距離は？','680m'],['壁に向かって音を出し0.4秒後に反射音。壁までの距離は？','68m'],['音の大きさを決める振動の幅を何という？','振幅'],['1秒間に振動する回数を何という？','振動数'],['振動数の単位は？','ヘルツ（Hz）'],['振幅が大きいほど音は？','大きい'],['振動数が多いほど音は？','高い'],['1回の振動に0.002秒かかる音の振動数は？','500Hz'],['モノコードで音を高くするには弦の長さを？','短くする'],['モノコードで音を高くするには弦のはり方を？','強くはる'],['弦を強くはじくと何が変わる？','音の大きさ（振幅）'],['同じ高さの音を出すおんさの一方を鳴らすと他方も鳴りだす現象は？','共鳴']],
+ ex:[
+ {q:'振動して音を出している物体を何というか。漢字2字で書け。',k:'term',acc:['音源','発音体'],a:'音源',e:'発音体ともいいます。振動を止めると音も止まります。'},
+ {q:'容器の中でブザーを鳴らし、真空ポンプで容器内の空気をぬいていった。ブザーの音の聞こえ方として最も適当なものを、ア〜エから一つ選べ。',k:'choice',o:['ア　しだいに大きくなる','イ　しだいに小さくなる','ウ　しだいに高くなる','エ　変わらない'],ans:1,a:'イ',e:'音は空気の振動として伝わるので、空気が少なくなるほど伝わりにくくなります。真空中では音は伝わりません。'},
+ {q:'雷の光が見えてから4.5秒後に雷の音が聞こえた。雷が発生した場所までの距離は何mか。音の速さを340m/sとし、光が届くまでの時間は考えないものとする。',k:'term',acc:['1530','1530m'],a:'1530m',e:'340×4.5＝1530m です。'},
+ {q:'校舎の壁に向かって立ち、手を1回たたいたところ、0.30秒後に壁ではね返った音が聞こえた。壁までの距離は何mか。音の速さを340m/sとする。',k:'term',acc:['51','51m'],a:'51m',e:'340×0.30＝102m は音が往復した距離です。壁までは半分の51mです。'},
+ {q:'図1の波形の音と比べて、大きさは同じで、より高い音の波形を、ア〜エから一つ選べ。ただし、目盛りのとり方はすべて同じである。',k:'choice',o:['ア<span class="mini" data-wave="18,4"></span>','イ<span class="mini" data-wave="32,2"></span>','ウ<span class="mini" data-wave="18,1"></span>','エ<span class="mini" data-wave="32,1"></span>'],ans:0,a:'ア',e:'大きさが同じ→振幅が同じ（アかウ）。高い音→同じ時間に入る波の数が多い（ア）。ウは振動数が少ないので低い音です。',
+  fig:`<div data-wave="18,2" style="max-width:240px"></div><p class="cap" style="margin:4px 0 0">図1（ア〜エと同じ目盛り）</p>`},
+ {q:'図は、おんさの音をコンピュータで表示した波形である。横軸の1目盛りは0.0005秒を表す。この音の振動数は何Hzか。',k:'term',acc:['500','500Hz','500ヘルツ'],a:'500Hz',e:'1回の振動（山1つと谷1つ）は4目盛り分で、0.0005×4＝0.002秒。振動数は 1÷0.002＝500Hz です。',
+  fig:`<div data-wave="18,2,8"></div><p class="cap" style="margin:4px 0 0">縦の線が横軸の目盛り（1目盛り＝0.0005秒）</p>`},
+ {q:'モノコードの弦をはじいて、もとの音より高い音を出すための方法として正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　ことじを動かして、振動する弦を長くする','イ　弦をはる強さを強くする','ウ　弦をより強くはじく','エ　より太い弦にかえる'],ans:1,a:'イ',e:'高い音にするには、弦を短く・強くはる・細くする。強くはじくと音が大きくなりますが、高さは変わりません。'},
+ {q:'容器の中で鳴っているブザーの音が、空気をぬいていくと聞こえにくくなった。このことから、音の伝わり方についてわかることを簡単に書け。',k:'essay',a:'（例）音は空気などの物質の振動によって伝わり、空気がないと伝わらない。',e:'「空気が音を伝えている」「真空中では伝わらない」のどちらかの内容が入っていれば○です。'}]},
+'P1-03':{t:'力の働き',
+ exLead:'力のはたらきについて、次の1〜9の問いに答えなさい。ただし、質量100gの物体にはたらく重力の大きさを1Nとする。',
+ qa:[['力のはたらきを3つ挙げると？','形を変える・運動の状態を変える・支える'],['地球が物体を地球の中心に向かって引く力は？','重力'],['変形した物体がもとにもどろうとする力は？','弾性力'],['面が物体を垂直におし返す力は？','垂直抗力'],['ふれ合う面で運動をさまたげる向きにはたらく力は？','摩擦力'],['はなれていてもはたらく力を3つ挙げると？','重力・磁力・電気の力'],['力の三要素は？','作用点・向き・大きさ'],['力の大きさの単位は？','ニュートン（N）'],['質量100gの物体にはたらく重力はおよそ何N？','1N'],['物体にはたらく重力の大きさを何という？','重さ'],['物体そのものの量を何という？','質量'],['重さをはかる道具は？','ばねばかり'],['質量をはかる道具は？','上皿てんびん'],['月面で重さはどうなる？','約6分の1になる'],['月面で質量はどうなる？','変わらない'],['ばねの伸びが力の大きさに比例するという法則は？','フックの法則'],['力とばねの伸びのグラフはどんな形？','原点を通る直線'],['1Nで4cm伸びるばねに200gのおもり。伸びは？','8cm'],['2力がつり合う条件は？','一直線上・逆向き・大きさが等しい'],['机の上で静止した本で、重力とつり合っている力は？','垂直抗力']],
+ ex:[
+ {q:'力を矢印で表すとき、矢印の始点にあたる、力がはたらく点を何というか。',k:'term',acc:['作用点'],a:'作用点',e:'矢印の向きが力の向き、長さが力の大きさを表します。'},
+ {q:'1.0Nの力で4.0cm伸びるばねに、質量150gのおもりをつるした。ばねの伸びは何cmか。',k:'term',acc:['6','6cm','6.0','6.0cm'],a:'6.0cm',e:'150gのおもりにはたらく重力は1.5N。伸びは力に比例するので 4.0×1.5＝6.0cm です。'},
+ {q:'もとの長さが8.0cmで、1.0Nの力で5.0cm伸びるばねがある。このばねに物体をつるすと、ばねの長さが11.0cmになった。物体の質量は何gか。',k:'term',acc:['60','60g'],a:'60g',e:'伸びは11.0−8.0＝3.0cm。力は 1.0×3.0÷5.0＝0.6N なので質量は60gです。「長さ」をそのまま使わないこと。'},
+ {q:'地球上で質量600gの物体を月面に持っていった。月面での、ばねばかりの示す値と、上皿てんびんでつり合う分銅の質量の組み合わせとして最も適当なものを、ア〜エから一つ選べ。ただし、月面での重力は地球上の6分の1とする。',k:'choice',o:['ア　ばねばかり 6N・分銅 600g','イ　ばねばかり 1N・分銅 100g','ウ　ばねばかり 1N・分銅 600g','エ　ばねばかり 6N・分銅 100g'],ans:2,a:'ウ',e:'重さ（重力の大きさ）は6Nの6分の1で1Nになりますが、質量は変わらず600gです。上皿てんびんは両側に同じように重力がはたらくので、月面でも600gの分銅とつり合います。'},
+ {q:'物体どうしがはなれていてもはたらく力の組み合わせとして正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　重力・磁力・電気の力','イ　重力・摩擦力・弾性力','ウ　磁力・垂直抗力・電気の力','エ　摩擦力・弾性力・垂直抗力'],ans:0,a:'ア',e:'摩擦力・弾性力・垂直抗力は、物体がふれ合っているときにはたらきます。'},
+ {q:'図のア〜エは、物体（□）にはたらく2つの力を矢印で表したものである。2力がつり合っているものを一つ選べ。ただし、矢印の長さは力の大きさを表している。',k:'choice',o:['ア','イ','ウ','エ'],ans:0,a:'ア',e:'つり合う条件は「一直線上・逆向き・大きさが等しい」。イは大きさがちがい、ウは一直線上になく、エは同じ向きです。',
+  fig:`<svg viewBox="0 0 440 110" role="img" aria-label="物体にはたらく2つの力の4つの例"><g><rect class="body" x="35" y="40" width="40" height="40"/><line class="force" x1="35" y1="60" x2="5" y2="60" marker-end="url(#ar)"/><line class="force" x1="75" y1="60" x2="105" y2="60" marker-end="url(#ar)"/><text x="55" y="24" text-anchor="middle">ア</text></g><g><rect class="body" x="145" y="40" width="40" height="40"/><line class="force" x1="145" y1="60" x2="115" y2="60" marker-end="url(#ar)"/><line class="force" x1="185" y1="60" x2="200" y2="60" marker-end="url(#ar)"/><text x="165" y="24" text-anchor="middle">イ</text></g><g><rect class="body" x="255" y="40" width="40" height="40"/><line class="force" x1="255" y1="47" x2="225" y2="47" marker-end="url(#ar)"/><line class="force" x1="295" y1="73" x2="325" y2="73" marker-end="url(#ar)"/><text x="275" y="24" text-anchor="middle">ウ</text></g><g><rect class="body" x="365" y="40" width="40" height="40"/><line class="force" x1="335" y1="60" x2="363" y2="60" marker-end="url(#ar)"/><line class="force" x1="405" y1="60" x2="435" y2="60" marker-end="url(#ar)"/><text x="385" y="24" text-anchor="middle">エ</text></g></svg>`},
+ {q:'机の上に置いた本が、机の面から垂直に受ける力を何というか。',k:'term',acc:['垂直抗力'],a:'垂直抗力',e:'本にはたらく重力とつり合っています。'},
+ {q:'ばねの伸びは、ばねを引く力の大きさに（　）する。（　）に当てはまる語を漢字2字で書け。',k:'term',acc:['比例'],a:'比例',e:'フックの法則です。グラフは原点を通る直線になります。'},
+ {q:'机の上に置いた本が静止している。本が動かない理由を、本にはたらく2つの力の名前を用いて簡単に書け。',k:'essay',a:'（例）本にはたらく重力と、机が本をおす垂直抗力がつり合っているから。',e:'「重力」「垂直抗力」「つり合っている」の3つがそろえば○です。'}]},
+'P2-01':{t:'電流・電圧・抵抗とオームの法則',
+ exLead:'電流・電圧・抵抗について、次の1〜10の問いに答えなさい。',
+ qa:[['電流は電源の何極から出て何極へもどる？','＋極から出て－極へ'],['電源の記号で長い線は何極？','＋極'],['電流の単位は？','アンペア（A）'],['1Aは何mA？','1000mA'],['電流計は回路にどうつなぐ？','直列'],['電圧計は回路にどうつなぐ？','並列'],['電流の大きさが予想できないとき、最初につなぐ電流計の－端子は？','5A'],['電圧の大きさが予想できないとき、最初につなぐ電圧計の－端子は？','300V'],['500mAの端子で針が「2」をさしている。電流は？','200mA'],['電圧の単位は？','ボルト（V）'],['抵抗の単位は？','オーム（Ω）'],['電流が電圧に比例するという法則は？','オームの法則'],['電圧・抵抗・電流の関係式は？','電圧＝抵抗×電流'],['10Ωの抵抗に3Vを加えたときの電流は？','0.3A'],['4Ωの抵抗に2Aが流れているときの電圧は？','8V'],['12Vで0.4Aが流れる抵抗は？','30Ω'],['電圧と電流のグラフで傾きが大きいほど抵抗は？','小さい'],['電流を通しやすい物質を何という？','導体'],['ガラスやゴムのように電流をほとんど通さない物質は？','不導体（絶縁体）'],['導体と不導体の中間の性質をもつ物質は？','半導体']],
+ ex:[
+ {q:'1.5Aは何mAか。',k:'term',acc:['1500','1500mA'],a:'1500mA',e:'1A＝1000mA なので 1.5×1000＝1500mA です。'},
+ {q:'回路の一部の電流と電圧をはかるときの、電流計と電圧計のつなぎ方の組み合わせとして正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　電流計は直列、電圧計は直列','イ　電流計は直列、電圧計は並列','ウ　電流計は並列、電圧計は直列','エ　電流計は並列、電圧計は並列'],ans:1,a:'イ',e:'電流計は回路の1本道の中に（直列）、電圧計ははかりたい部分の両はしに（並列）つなぎます。'},
+ {q:'回路に流れる電流の大きさが予想できないとき、電流計の－端子はどれに最初につなぐか。ア〜ウから一つ選べ。',k:'choice',o:['ア　50mAの端子','イ　500mAの端子','ウ　5Aの端子'],ans:2,a:'ウ',e:'予想より大きな電流が流れると、針が振り切れて電流計がこわれるおそれがあります。まず最大の5Aにつなぎ、振れが小さければつなぎかえます。'},
+ {q:'電流計の50mAの－端子につないで電流をはかったところ、針が図の位置で止まった。流れている電流は何mAか。',k:'term',acc:['24','24mA','24.0','24.0mA'],a:'24.0mA',e:'50mAの端子では目盛りの「5」が50mAです。針は「2.4」の位置なので 24.0mA です。',fig:`<svg viewBox="0 0 400 240" role="img" aria-label="電流計の目盛り"><path class="thin" d="M52.8,137.0 A170,170 0 0,1 347.2,137.0"/><line class="thin" x1="52.8" y1="137.0" x2="70.1" y2="147.0"/><line class="thin" x1="56.5" y1="130.9" x2="62.4" y2="134.7"/><line class="thin" x1="60.4" y1="125.0" x2="66.2" y2="129.0"/><line class="thin" x1="64.6" y1="119.2" x2="70.2" y2="123.5"/><line class="thin" x1="69.0" y1="113.6" x2="74.4" y2="118.1"/><line class="thin" x1="73.7" y1="108.2" x2="83.3" y2="116.9"/><line class="thin" x1="78.5" y1="103.1" x2="83.5" y2="108.0"/><line class="thin" x1="83.6" y1="98.1" x2="88.4" y2="103.2"/><line class="thin" x1="88.9" y1="93.3" x2="93.5" y2="98.6"/><line class="thin" x1="94.4" y1="88.8" x2="98.8" y2="94.3"/><line class="thin" x1="100.1" y1="84.5" x2="111.8" y2="100.6"/><line class="thin" x1="105.9" y1="80.4" x2="109.8" y2="86.2"/><line class="thin" x1="111.9" y1="76.6" x2="115.6" y2="82.6"/><line class="thin" x1="118.1" y1="73.0" x2="121.5" y2="79.2"/><line class="thin" x1="124.4" y1="69.7" x2="127.5" y2="76.0"/><line class="thin" x1="130.9" y1="66.7" x2="136.1" y2="78.6"/><line class="thin" x1="137.4" y1="63.9" x2="140.0" y2="70.4"/><line class="thin" x1="144.1" y1="61.5" x2="146.4" y2="68.1"/><line class="thin" x1="150.9" y1="59.3" x2="152.9" y2="66.0"/><line class="thin" x1="157.7" y1="57.3" x2="159.5" y2="64.1"/><line class="thin" x1="164.7" y1="55.7" x2="168.8" y2="75.3"/><line class="thin" x1="171.6" y1="54.4" x2="172.8" y2="61.3"/><line class="thin" x1="178.7" y1="53.3" x2="179.6" y2="60.3"/><line class="thin" x1="185.8" y1="52.6" x2="186.4" y2="59.6"/><line class="thin" x1="192.9" y1="52.1" x2="193.2" y2="59.1"/><line class="thin" x1="200.0" y1="52.0" x2="200.0" y2="65.0"/><line class="thin" x1="207.1" y1="52.1" x2="206.8" y2="59.1"/><line class="thin" x1="214.2" y1="52.6" x2="213.6" y2="59.6"/><line class="thin" x1="221.3" y1="53.3" x2="220.4" y2="60.3"/><line class="thin" x1="228.4" y1="54.4" x2="227.2" y2="61.3"/><line class="thin" x1="235.3" y1="55.7" x2="231.2" y2="75.3"/><line class="thin" x1="242.3" y1="57.3" x2="240.5" y2="64.1"/><line class="thin" x1="249.1" y1="59.3" x2="247.1" y2="66.0"/><line class="thin" x1="255.9" y1="61.5" x2="253.6" y2="68.1"/><line class="thin" x1="262.6" y1="63.9" x2="260.0" y2="70.4"/><line class="thin" x1="269.1" y1="66.7" x2="263.9" y2="78.6"/><line class="thin" x1="275.6" y1="69.7" x2="272.5" y2="76.0"/><line class="thin" x1="281.9" y1="73.0" x2="278.5" y2="79.2"/><line class="thin" x1="288.1" y1="76.6" x2="284.4" y2="82.6"/><line class="thin" x1="294.1" y1="80.4" x2="290.2" y2="86.2"/><line class="thin" x1="299.9" y1="84.5" x2="288.2" y2="100.6"/><line class="thin" x1="305.6" y1="88.8" x2="301.2" y2="94.3"/><line class="thin" x1="311.1" y1="93.3" x2="306.5" y2="98.6"/><line class="thin" x1="316.4" y1="98.1" x2="311.6" y2="103.2"/><line class="thin" x1="321.5" y1="103.1" x2="316.5" y2="108.0"/><line class="thin" x1="326.3" y1="108.2" x2="316.7" y2="116.9"/><line class="thin" x1="331.0" y1="113.6" x2="325.6" y2="118.1"/><line class="thin" x1="335.4" y1="119.2" x2="329.8" y2="123.5"/><line class="thin" x1="339.6" y1="125.0" x2="333.8" y2="129.0"/><line class="thin" x1="343.5" y1="130.9" x2="337.6" y2="134.7"/><line class="thin" x1="347.2" y1="137.0" x2="329.9" y2="147.0"/><text x="82.2" y="158.0" text-anchor="middle">0</text><text x="120.1" y="116.0" text-anchor="middle">1</text><text x="171.7" y="93.0" text-anchor="middle">2</text><text x="228.3" y="93.0" text-anchor="middle">3</text><text x="279.9" y="116.0" text-anchor="middle">4</text><text x="317.8" y="158.0" text-anchor="middle">5</text><text x="101.3" y="169.0" text-anchor="middle" class="s">0</text><text x="133.0" y="133.8" text-anchor="middle" class="s">100</text><text x="176.3" y="114.5" text-anchor="middle" class="s">200</text><text x="223.7" y="114.5" text-anchor="middle" class="s">300</text><text x="267.0" y="133.8" text-anchor="middle" class="s">400</text><text x="298.7" y="169.0" text-anchor="middle" class="s">500</text><text x="118.6" y="179.0" text-anchor="middle" class="s">0</text><text x="144.7" y="150.0" text-anchor="middle" class="s">10</text><text x="180.5" y="134.1" text-anchor="middle" class="s">20</text><text x="219.5" y="134.1" text-anchor="middle" class="s">30</text><text x="255.3" y="150.0" text-anchor="middle" class="s">40</text><text x="281.4" y="179.0" text-anchor="middle" class="s">50</text><text x="352" y="150" class="s">5A</text><text x="352" y="166" class="s">500mA</text><text x="352" y="182" class="s">50mA</text><text x="236" y="214" text-anchor="middle" font-weight="700">A</text><line x1="200" y1="222" x2="192.7" y2="48.2" stroke="var(--red)" stroke-width="2.5"/><circle class="dot" cx="200" cy="222" r="6"/></svg>`},
+ {q:'抵抗が15Ωの抵抗器に3.0Vの電圧を加えた。流れる電流は何Aか。',k:'term',acc:['0.2','0.2A','0.20','0.20A'],a:'0.20A',e:'電流＝電圧÷抵抗＝3.0÷15＝0.20A です。'},
+ {q:'電熱線に6.0Vの電圧を加えたところ、300mAの電流が流れた。この電熱線の抵抗は何Ωか。',k:'term',acc:['20','20Ω','20オーム'],a:'20Ω',e:'300mA＝0.3A に直してから、抵抗＝6.0÷0.3＝20Ω。mAのまま計算すると0.02Ωになってしまいます。'},
+ {q:'抵抗が25Ωの電熱線に0.40Aの電流が流れている。電熱線の両はしに加わっている電圧は何Vか。',k:'term',acc:['10','10V','10.0','10.0V'],a:'10V',e:'電圧＝抵抗×電流＝25×0.40＝10V です。'},
+ {q:'図は、抵抗器P、Qに加えた電圧と流れた電流の関係を表したグラフである。抵抗器Pの抵抗の値は何Ωか。',k:'term',acc:['30','30Ω'],a:'30Ω',e:'Pは6Vで0.2A（3Vで0.1A）なので 6÷0.2＝30Ω。Qは6Vで0.4Aなので15Ωで、傾きの大きいQの方が抵抗は小さいです。',
+  fig:`<svg viewBox="0 0 400 240" role="img" aria-label="抵抗器PとQの電圧と電流のグラフ"><g class="grid"><line x1="100" y1="40" x2="100" y2="190"/><line x1="150" y1="40" x2="150" y2="190"/><line x1="200" y1="40" x2="200" y2="190"/><line x1="250" y1="40" x2="250" y2="190"/><line x1="300" y1="40" x2="300" y2="190"/><line x1="350" y1="40" x2="350" y2="190"/><line x1="50" y1="160" x2="350" y2="160"/><line x1="50" y1="130" x2="350" y2="130"/><line x1="50" y1="100" x2="350" y2="100"/><line x1="50" y1="70" x2="350" y2="70"/><line x1="50" y1="40" x2="350" y2="40"/></g><line class="ln" x1="50" y1="190" x2="360" y2="190"/><line class="ln" x1="50" y1="190" x2="50" y2="30"/><line class="ln" x1="50" y1="190" x2="350" y2="130"/><line class="ln" x1="50" y1="190" x2="350" y2="70"/><g class="dot"><circle cx="200" cy="160" r="3.5"/><circle cx="350" cy="130" r="3.5"/><circle cx="200" cy="130" r="3.5"/><circle cx="350" cy="70" r="3.5"/></g><text x="356" y="134">P</text><text x="356" y="74">Q</text><g text-anchor="middle"><text x="50" y="206" class="s">0</text><text x="100" y="206" class="s">1</text><text x="150" y="206" class="s">2</text><text x="200" y="206" class="s">3</text><text x="250" y="206" class="s">4</text><text x="300" y="206" class="s">5</text><text x="350" y="206" class="s">6</text></g><g text-anchor="end"><text x="44" y="164" class="s">0.1</text><text x="44" y="134" class="s">0.2</text><text x="44" y="104" class="s">0.3</text><text x="44" y="74" class="s">0.4</text><text x="44" y="44" class="s">0.5</text></g><text x="200" y="230" text-anchor="middle">電圧〔V〕</text><text x="12" y="115" text-anchor="middle" transform="rotate(-90 12 115)">電流〔A〕</text></svg>`},
+ {q:'電流をほとんど通さない物質の組み合わせとして正しいものを、ア〜エから一つ選べ。',k:'choice',o:['ア　銅・アルミニウム','イ　ガラス・ゴム','ウ　鉄・ニクロム','エ　銀・ケイ素'],ans:1,a:'イ',e:'ガラスやゴムは不導体（絶縁体）です。金属は導体、ケイ素は半導体です。'},
+ {q:'電圧の大きさが予想できないとき、電圧計の－端子をまず300Vの端子につなぐのはなぜか。簡単に書け。',k:'essay',a:'（例）予想より大きな電圧が加わると、針が振り切れて電圧計がこわれるおそれがあるから。',e:'「針が振り切れる」「電圧計がこわれる」のどちらかの内容があれば○です。'}]}
+};
+const IDS=PLAN.map(p=>p[0]).filter(id=>U[id]);
+
+/* ---------- 図の補助（波形） ---------- */
+const waveSVG=(A,n,g=0,w=220,h=96)=>{let p=[];for(let i=0;i<=220;i++){const x=10+w*i/220,y=h/2-A*Math.sin(2*Math.PI*n*i/220);p.push(x.toFixed(1)+','+y.toFixed(1))}
+ let v='';for(let k=0;k<=g&&g;k++){const x=(10+w*k/g).toFixed(1);v+=`<line class="grid" x1="${x}" y1="6" x2="${x}" y2="${h-6}"/>`}
+ return `<svg viewBox="0 0 ${w+20} ${h}" role="img" aria-label="音の波形">${v}<line class="grid" x1="10" y1="${h/2}" x2="${w+10}" y2="${h/2}"/><line class="grid" x1="10" y1="${h/2-36}" x2="${w+10}" y2="${h/2-36}"/><line class="grid" x1="10" y1="${h/2+36}" x2="${w+10}" y2="${h/2+36}"/><polyline class="wv" points="${p.join(' ')}"/></svg>`};
+const figFill=root=>root.querySelectorAll('[data-wave]').forEach(el=>{const [A,n,g]=el.dataset.wave.split(',').map(Number);el.innerHTML=waveSVG(A,n,g||0)});
+
+/* ---------- 状態 ---------- */
+let cur=IDS.includes(location.hash.slice(1))?location.hash.slice(1):store.get('unit',IDS[0]);
+if(!U[cur])cur=IDS[0];
+/* ---------- 学習の記録（開いた日・学習した日） ---------- */
+const esc0=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const DAY=864e5,FADE=90,VK='uvisit';
+let VIS=store.get(VK,null);
+if(!VIS||typeof VIS!=='object'){VIS={};store.set(VK,VIS)}
+const fresh=t=>t?Math.max(0,1-(Date.now()-t)/DAY/FADE):0;
+const lvl=id=>{const r=VIS[id]||{},fs=fresh(r.s),fo=fresh(r.o);return fs>0?{k:'s',f:fs,t:r.s}:fo>0?{k:'o',f:fo,t:r.o}:{k:'n',f:0,t:0}};
+const optTxt=id=>{const L=lvl(id);return (L.k==='s'?'● ':L.k==='o'?'○ ':'　')+id+' '+U[id].t};
+const ago=t=>{const d=Math.floor((Date.now()-t)/DAY);return d<=0?'今日':d+'日前'};
+const GRP=[['物理','P'],['化学','C'],['生物','B'],['地学','G'],['その他・入試演習','S']];
+const mapDraw=()=>{const ch={},cnt={s:0,o:0,n:0};PLAN.forEach(([id])=>{const c=id.split('-')[0];(ch[c]=ch[c]||[]).push(id)});
+ const body=GRP.map(([nm,p])=>`<h3>${nm}</h3>`+Object.keys(ch).filter(c=>c[0]===p).map(c=>`<div class="urow"><span class="uch">${c}</span><div class="uchips">${ch[c].map(id=>{
+  const nm2=PLAN.find(x=>x[0]===id)[1];
+  if(!U[id])return `<button class="uc soon" disabled aria-label="${id} ${esc0(nm2)}、準備中"><b>${id}</b><span>${nm2}</span><small>準備中</small></button>`;
+  const L=lvl(id);cnt[L.k]++;
+  const pct=L.k==='s'?Math.round(22+68*L.f):L.k==='o'?Math.round(6+18*L.f):0,st=L.k==='s'?ago(L.t)+'に学習':L.k==='o'?ago(L.t)+'に表示':'まだ';
+  return `<button class="uc ${L.k}${pct>=55?' dk':''}${id===cur?' cur':''}" data-u="${id}" style="--p:${pct}%" aria-label="${id} ${esc0(U[id].t)}、${st}"><b>${id}</b><span>${U[id].t}</span><small>${st}</small></button>`}).join('')}</div></div>`).join('')).join('');
+ $('#usum').innerHTML=`3か月以内に学習：<b>${cnt.s}</b>単元　開いただけ：<b>${cnt.o}</b>単元　まだ：<b>${cnt.n}</b>単元（公開中${IDS.length}単元／全${PLAN.length}単元）`;
+ $('#umapIn').innerHTML=body};
+const optMark=id=>{const o=$('#usel').querySelector(`option[value="${id}"]`);if(o)o.textContent=optTxt(id)};
+const touch=(id,k)=>{const r=VIS[id]||(VIS[id]={}),n=Date.now();r[k]=n;if(k==='s')r.o=n;store.set(VK,VIS);optMark(id);if(!$('#umap').hidden)mapDraw()};
+$('#usel').innerHTML=IDS.map(id=>`<option value="${id}">${esc0(optTxt(id))}</option>`).join('');
+
+/* ---------- タブ ---------- */
+const tabs=[...document.querySelectorAll('.tabs button')];
+const show=p=>{if(!['text','qa','ex'].includes(p))p='text';tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));document.querySelectorAll('.pane').forEach(x=>x.hidden=x.id!=='p-'+p);store.set('tab',p)};
+tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.p)));
+
+/* ---------- 隠し語句 ---------- */
+document.addEventListener('click',e=>{const t=e.target.closest('.sm');if(t)t.classList.toggle('hid')});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.sm')){e.preventDefault();e.target.classList.toggle('hid')}});
+const all=h=>document.querySelectorAll('#p-text .sm').forEach(x=>x.classList.toggle('hid',h));
+$('#showAll').onclick=()=>all(false);$('#hideAll').onclick=()=>all(true);
+
+/* ---------- 一問一答 ---------- */
+let rec={},order=[],pos=0,QA=[];
+const qaSet=idx=>{order=idx;pos=0;qaDraw()};
+const qaDraw=()=>{const n=order.length;$('#qaBar').style.width=(n?pos/n*100:0)+'%';
+ const v=Object.values(rec);$('#qaInfo').textContent=`全${QA.length}問　○ ${v.filter(x=>x===1).length}　× ${v.filter(x=>x===0).length}`;
+ if(pos>=n){$('#qaCard').innerHTML=`<div class="qt">${n?'おつかれさま！このセットは終わりです。':'×の問題はありません。'}</div><p>「×だけ復習」で、まちがえた問題だけをもう一度できます。</p>`;return}
+ const i=order[pos],[q,a]=QA[i];
+ $('#qaCard').innerHTML=`<div class="qn">${pos+1} / ${n}　（問題番号 ${i+1}）</div><div class="qt">${q}</div><div class="ans hid" id="qaAns">${a}</div><div class="row" id="qaBtns"><button class="btn fill" id="qaShow">答えを見る</button></div>`;
+ $('#qaShow').onclick=()=>{$('#qaAns').classList.remove('hid');$('#qaBtns').innerHTML='<button class="btn ok" id="qaO">○ できた</button><button class="btn ng" id="qaX">× まだ</button>';$('#qaO').onclick=()=>mark(i,1);$('#qaX').onclick=()=>mark(i,0)}};
+const mark=(i,v)=>{rec[i]=v;store.set('qa-'+cur,rec);touch(cur,'s');pos++;qaDraw()};
+const seq=()=>QA.map((_,i)=>i);
+$('#qaStart').onclick=()=>qaSet(seq());
+$('#qaShuf').onclick=()=>{const a=seq();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}qaSet(a)};
+$('#qaWrong').onclick=()=>qaSet(seq().filter(i=>rec[i]===0));
+
+/* ---------- 本番形式 ---------- */
+const norm=s=>s.normalize('NFKC').replace(/[\s（）()「」]/g,'').replace(/[ｃc][ｍm]$/i,'cm');
+let EX=[],ans={};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const draw=()=>{$('#exam').innerHTML=EX.map((x,i)=>{let b='';
+ if(x.k==='choice')b=`<div class="opts">${x.o.map((o,j)=>`<button data-i="${i}" data-j="${j}" class="${ans[i]===j?'on':''}">${o}</button>`).join('')}</div>`;
+ if(x.k==='term')b=`<input type="text" id="ex${i}" data-i="${i}" value="${esc(ans[i]||'')}" placeholder="答えを入力" autocomplete="off">`;
+ if(x.k==='order'){const c=ans[i]||[];b=`<div class="row">${x.o.map(o=>`<button class="btn ${c.includes(o)?'fill':''}" data-oi="${i}" data-o="${o}">${o}</button>`).join('')}</div><p>あなたの答え：<b>${c.join(' → ')||'—'}</b></p>`}
+ if(x.k==='essay')b=`<textarea id="ex${i}" data-i="${i}" placeholder="答えを書く">${esc(ans[i]||'')}</textarea>`;
+ const f=x.fig?`<figure class="fg">${x.fig}</figure>`:'';
+ return `<div class="q"><div><span class="no">${i+1}</span>　${x.q}</div>${f}${b}<div class="fb" id="fb${i}"></div></div>`}).join('');figFill($('#exam'))};
+$('#exam').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.j!==undefined){ans[t.dataset.i]=+t.dataset.j;store.set('ex-'+cur,ans);draw()}
+ if(t.dataset.oi!==undefined){const i=t.dataset.oi,c=ans[i]||[],o=t.dataset.o;ans[i]=c.includes(o)?c.filter(v=>v!==o):[...c,o];store.set('ex-'+cur,ans);draw()}
+ if(t.dataset.self!==undefined){ans['s'+t.dataset.i]=+t.dataset.self;store.set('ex-'+cur,ans);grade()}});
+$('#exam').addEventListener('input',e=>{const i=e.target.dataset.i;if(i!==undefined){ans[i]=e.target.value;store.set('ex-'+cur,ans)}});
+const grade=()=>{let sc=0,need=false;
+ EX.forEach((x,i)=>{let r=false;const v=ans[i];
+  if(x.k==='choice')r=v===x.ans;
+  if(x.k==='term')r=!!v&&x.acc.some(a=>norm(v)===norm(a));
+  if(x.k==='order')r=JSON.stringify(v||[])===JSON.stringify(x.ans);
+  const fb=$('#fb'+i);
+  if(x.k==='essay'){const s=ans['s'+i];r=s===1;if(s===undefined)need=true;
+   fb.innerHTML=`<span class="exp">模範解答：${x.a}</span><span class="exp">${x.e}</span><div class="row" style="margin-top:6px"><button class="btn ok" data-self="1" data-i="${i}">○ 書けた</button><button class="btn ng" data-self="0" data-i="${i}">× 書けなかった</button></div>${s===undefined?'':s?'<span style="color:var(--ok)">自己採点：○</span>':'<span style="color:var(--red)">自己採点：×</span>'}`}
+  else fb.innerHTML=`<span style="color:${r?'var(--ok)':'var(--red)'}">${r?'○ 正解':'× 正解は「'+x.a+'」'}</span><span class="exp">${x.e}</span>`;
+  if(r)sc++});
+ $('#result').innerHTML=`<div class="box"><span class="score">${sc} / ${EX.length}</span>　${need?'記述問題は模範解答と比べて自己採点してください。':sc===EX.length?'満点です。次の単元へ進みましょう。':'まちがえた問題はテキストで確認しましょう。'}</div>`};
+$('#grade').onclick=()=>{grade();touch(cur,'s')};
+$('#reset').onclick=()=>{ans={};store.set('ex-'+cur,ans);draw();$('#result').innerHTML=''};
+
+/* ---------- 単元の切り替え ---------- */
+const load=id=>{cur=id;const u=U[id];store.set('unit',id);touch(id,'o');
+ try{if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id)}catch(e){}
+ $('#usel').value=id;$('#ttl').textContent=`${id} ${u.t}`;document.title=`${id} ${u.t}｜愛媛入試 理科ドリル`;
+ $('#txt').innerHTML=$('#tx-'+id).innerHTML.replace(/\{\{(.+?)\}\}/g,'<span class="sm hid" tabindex="0" role="button">$1</span>')+'<p class="src">出典：愛媛県教育委員会 公立高校入試問題・正答（2014、2016〜2024年度）、文部科学省「中学校学習指導要領（平成29年告示）解説 理科編」'+(u.src?'、'+u.src:'')+'。過去問の紹介は要約で、練習問題と図はすべて自作です。</p>';
+ figFill($('#txt'));
+ QA=u.qa;rec=store.get('qa-'+id,{});qaSet(seq());
+ EX=u.ex;ans=store.get('ex-'+id,{});$('#exTtl').textContent=`本番形式 練習（${id}）`;$('#exLead').textContent=u.exLead;
+ draw();$('#result').innerHTML='';
+ const k=IDS.indexOf(id);$('#prevU').disabled=k===0;$('#nextU').disabled=k===IDS.length-1};
+$('#usel').onchange=e=>{load(e.target.value);window.scrollTo(0,0)};
+$('#mapU').onclick=()=>{const m=$('#umap'),open=m.hidden;m.hidden=!open;$('#mapU').setAttribute('aria-expanded',open);if(open){mapDraw();m.scrollIntoView({block:'start'})}};
+$('#umap').addEventListener('click',e=>{const b=e.target.closest('.uc');if(!b||!b.dataset.u)return;load(b.dataset.u);$('#umap').hidden=true;$('#mapU').setAttribute('aria-expanded','false');window.scrollTo(0,0)});
+$('#prevU').onclick=()=>{const k=IDS.indexOf(cur);if(k>0){load(IDS[k-1]);window.scrollTo(0,0)}};
+$('#nextU').onclick=()=>{const k=IDS.indexOf(cur);if(k<IDS.length-1){load(IDS[k+1]);window.scrollTo(0,0)}};
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(U[h]&&h!==cur)load(h)});
+
+load(cur);show(store.get('tab','text'));
+}
+</script>
+</body>
+</html>
