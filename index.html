@@ -87,7 +87,7 @@ footer p{margin:0 0 6px}
 <section class="band">
 <div class="wrap">
 <h2>教科を選ぶ</h2>
-<p class="sec-lead">いま使えるのは社会・国語・理科・英語です（理科は単元を順に追加中）。ほかの教科は順に追加していきます。</p>
+<p class="sec-lead">国語・数学・英語・理科・社会の5教科すべてが使えます。</p>
 <div class="list" id="list"></div>
 </div>
 </section>
@@ -131,7 +131,7 @@ footer p{margin:0 0 6px}
 const RIKA_PUB=47;
 const S=[
  {k:'koku',name:'国語',cls:'',h:256,href:'kokugo.html',desc:'愛媛10年分と全国5年分の入試から集めた漢字の書き取り・読み取りと、知識の一問一答。',chips:['漢字 779語','知識 603問','よく出る順','愛媛で出た']},
- {k:'suu',name:'数学',cls:'',h:282,href:'',desc:'準備中です。',chips:[]},
+ {k:'suu',name:'数学',cls:'',h:282,href:'suugaku.html',desc:'数と式・関数・図形・確率とデータの88単元。要点と例題、数字が毎回変わる練習問題、各単元が過去問のどこで出たかの一覧、小問集合向けの計算ドリル。',chips:['全88単元','数字が変わる練習','過去問73試験と照合','計算ドリル']},
  {k:'ei',name:'英語',cls:'ei',h:244,href:'eigo.html',desc:'入試英単語1400語をすべて使った長文ストーリー。単語や色つきの語句をタップすると意味・文法の解説が出ます。読み上げつき。',chips:['単語1400語','文法50項目','熟語61','全45章']},
  {k:'ri',name:'理科',cls:'',h:268,href:'rika.html',desc:'物理・化学・生物・地学の47単元を順に追加中。光の道筋や回路などの図つきのテキスト、一問一答、本番形式。',chips:['公開中 '+RIKA_PUB+' / 47単元','図解つき','愛媛10年分の出題']},
  {k:'sha',name:'社会',cls:'',h:296,href:'shakai.html',desc:'地理・歴史・公民の全範囲。テキスト、一問一答、本番形式、総合模試。',chips:['地理 52単元','歴史 45単元','公民 32単元','総合模試 第1〜10回','語呂合わせ年表']}];
@@ -148,6 +148,8 @@ const prog=()=>{const r={units:0,best:null,last:null};try{const V=JSON.parse(loc
 const P=prog();
 const KP=(()=>{const r={k:0,q:0};try{const R=JSON.parse(localStorage.getItem('kk-rec')||'{}')||{},lim=Date.now()-90*864e5;for(const id in R){const v=R[id];if(v&&v[0]===1&&v[1]>lim){if(id[0]==='k')r.k++;else r.q++}}}catch(e){}return r})();
 const KOKU_K=779,KOKU_Q=603;
+const SP=(()=>{const r={units:0,last:null};try{const V=JSON.parse(localStorage.getItem('sg-uvisit')||'{}')||{},lim=Date.now()-90*864e5;for(const id in V){if(V[id]&&V[id].s>lim)r.units++}const u=JSON.parse(localStorage.getItem('sg-unit')||'null');if(typeof u==='string')r.last=u}catch(e){}return r})();
+const SUU_UNITS=88;
 const RP=(()=>{const r={units:0,last:null};try{const V=JSON.parse(localStorage.getItem('rk-uvisit')||'{}')||{},lim=Date.now()-90*864e5;for(const id in V){if(V[id]&&V[id].s>lim)r.units++}const u=JSON.parse(localStorage.getItem('rk-unit')||'null');if(typeof u==='string')r.last=u}catch(e){}return r})();
 
 /* shelf picture */
@@ -189,8 +191,10 @@ document.getElementById('list').innerHTML=order.map(k=>{const s=S.find(x=>x.k===
   extra=`<div class="prog">この端末での記録：3か月以内に学習した単元 <b>${RP.units}</b> / ${RIKA_PUB}（公開中）<div class="meter" aria-hidden="true"><i style="width:${pct}%;background:var(--ri)"></i></div></div>`}
  if(k==='koku'){const pct=Math.round((KP.k+KP.q)/(KOKU_K+KOKU_Q)*100);
   extra=`<div class="prog">この端末での記録：3か月以内に○ 漢字 <b>${KP.k}</b> / ${KOKU_K}　知識 <b>${KP.q}</b> / ${KOKU_Q}<div class="meter" aria-hidden="true"><i style="width:${pct}%;background:var(--koku)"></i></div></div>`}
- const last=k==='sha'?P.last:k==='ri'?RP.last:null;
- const act=on?`<a class="go" style="background:var(--${s.k})" href="${s.href}${last?'#'+esc(last):''}">${last?'続きから':'はじめる'}</a>`:`<span class="soon">準備中</span>`;
+ if(k==='suu'){const pct=Math.round(SP.units/SUU_UNITS*100);
+  extra=`<div class="prog">この端末での記録：3か月以内に学習した単元 <b>${SP.units}</b> / ${SUU_UNITS}<div class="meter" aria-hidden="true"><i style="width:${pct}%;background:var(--suu)"></i></div></div>`}
+ const last=k==='sha'?P.last:k==='ri'?RP.last:k==='suu'?SP.last:null;
+ const act=on?`<a class="go" style="background:var(--${s.k})" href="${s.href}${last?'#'+esc(encodeURIComponent(last)):''}">${last?'続きから':'はじめる'}</a>`:`<span class="soon">準備中</span>`;
  return `<article class="sj${on?'':' off'}"><div class="${tabCls}" style="background:var(--${s.k})">${[...s.name].join('<br>')}</div><div><h3>${s.name}</h3><p>${s.desc}</p>${s.chips.length?`<div class="chips">${s.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div>`:''}${extra}</div><div class="act">${act}</div></article>`}).join('');
 }
 </script>
