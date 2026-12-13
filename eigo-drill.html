@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>愛媛入試 英語ドリル</title>
+<meta name="claude:search" content="愛媛県立高校入試の英語を、過去問11年分の出題の型から作った28単元で学ぶドリル。聞き取り（読み上げつき）、並べかえと和文英訳の文法、英作文、対話文と長文の読解。各単元に要点、一問一答、本番形式、過去問の一覧。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
+<style>
+/* VOICE everyday study: calm, clear, encouraging
+   IDEA an English notebook built from the real exam's patterns: key points, quick cards, then exam-style questions
+   PICTURE dialogue lines like a script; answers behind mist you tap; a play button for listening
+   COLOUR amber leads (the top page's English colour), answer red, ok green
+   TYPE Zen Kaku Gothic New for titles, BIZ UDPGothic for reading
+   LAYOUT title band, tabs, then content; phone stacks in that order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15120c);--ink:light-dark(#211a0c,#f1ead9);--sub:light-dark(#62584a,#b5aa95);--band:light-dark(#8a5a00,#3b2a06);--hd:light-dark(#8a5a00,#f0c35c);--red:light-dark(#cf2f27,#ff7a6e);--ok:light-dark(#1f7a4d,#5fd39a);--mist:light-dark(#c9bfae,#4d4535);--line:light-dark(#e7dfcf,#342d20);--panel:light-dark(#fbf6ea,#1f1a10);--vis:light-dark(#c98a00,#e0a823)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.8 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","BIZ UDPGothic",sans-serif;line-height:1.25;text-wrap:balance}
+.top{background:var(--band);color:#fff;padding:18px max(16px,5vw) 0}
+.home{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:700;text-decoration:none;margin:-10px 12px 2px 0}
+.home:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.top h1{margin:4px 0 12px;font-size:clamp(22px,5vw,34px)}
+.unit{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.unit select{font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;border:0;min-height:44px;max-width:100%;flex:1 1 260px}
+.unit button{min-height:44px;min-width:44px;border:0;border-radius:8px;font:700 15px "BIZ UDPGothic",sans-serif;cursor:pointer;padding:0 12px}
+#umap{background:var(--panel);border-bottom:1px solid var(--line);padding:14px max(16px,5vw) 18px}
+#umap h3{margin:16px 0 6px;font-size:18px}
+.uchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px}
+.uc{display:grid;text-align:left;min-height:44px;padding:6px 9px;border-radius:9px;border:1.5px solid var(--line);background:color-mix(in srgb,var(--vis) var(--p,0%),var(--bg));color:var(--ink);font:14px/1.35 "BIZ UDPGothic",sans-serif;cursor:pointer}
+.uc small{font-size:12.5px;opacity:.85}
+.uc.cur,.uc:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+.tabs{display:flex;gap:4px;position:sticky;top:0;z-index:5;background:var(--band);padding:0 max(16px,5vw)}
+.tabs button{flex:1;font:700 15px "BIZ UDPGothic",sans-serif;min-height:48px;border:0;border-radius:10px 10px 0 0;background:transparent;color:#fff;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tabs button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+main{max-width:860px;margin:0 auto;padding:16px max(16px,4vw) 64px}
+[hidden]{display:none!important}
+.lead{color:var(--sub);font-size:15px;margin:4px 0 12px}
+.btn{font:700 15px "BIZ UDPGothic",sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--band);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.fill{background:var(--band);color:#fff}
+.btn:focus-visible,.sm:focus-visible,.ch button:focus-visible,.wd:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn:disabled{opacity:.45;cursor:default}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+h2{font-size:22px;margin:28px 0 8px;padding-bottom:6px;border-bottom:3px solid var(--band)}
+h3{font-size:18px;margin:22px 0 6px}
+.sm{color:var(--red);font-weight:700;border-radius:4px;padding:0 2px;cursor:pointer;transition:background .2s,color .2s}
+.sm.hid{color:transparent;background:var(--mist);user-select:none}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0}
+.box.key{border-left:6px solid var(--band)}
+.box.warn{border-left:6px solid var(--red)}
+.box p{margin:4px 0}.box ul,.box ol{margin:4px 0;padding-left:1.3em}
+.en{font-family:Georgia,"Times New Roman",serif;font-size:1.06em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+th{background:var(--panel)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;background:var(--band);color:#fff;border-radius:6px;padding:0 6px;margin-right:4px;white-space:nowrap}
+.dlg{margin:8px 0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px}
+.dlg b{white-space:nowrap}
+/* 練習カード */
+.card{border:2px solid var(--band);border-radius:16px;padding:20px;min-height:220px;display:flex;flex-direction:column;gap:12px}
+.qn{font-size:13px;color:var(--sub)}
+.qt{font-size:19px;font-weight:700;line-height:1.9}
+.ans{font-size:20px;font-weight:700;color:var(--red)}
+.exp{font-size:15.5px;background:var(--panel);border-radius:10px;padding:8px 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row .btn{flex:1}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.prog i{display:block;height:100%;background:var(--band);width:0}
+.score{font-size:28px;font-weight:900;font-family:"Zen Kaku Gothic New",sans-serif}
+/* 本番形式 */
+.q{border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin:14px 0}
+.q.okq{border-color:var(--ok)}.q.ngq{border-color:var(--red)}
+.q .no{font-weight:700;color:var(--hd)}
+.psg{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:18px 0 6px;line-height:1.9}
+.psg .en{font-size:1.02em}
+.psg p{margin:6px 0}
+.ch{display:grid;gap:6px;margin-top:8px}
+.ch button{text-align:left;font:16px/1.5 "BIZ UDPGothic",sans-serif;min-height:44px;padding:6px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.ch button.ok{border-color:var(--ok);color:var(--ok);font-weight:700}
+.ch button.ng{border-color:var(--red);color:var(--red)}
+.pool,.built{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;min-height:44px}
+.built{border-bottom:2px dashed var(--line);padding-bottom:6px}
+.wd{font:16px Georgia,serif;min-height:40px;padding:4px 12px;border-radius:8px;border:1.5px solid var(--band);background:var(--bg);color:var(--ink);cursor:pointer}
+.wd i{font-style:normal;font:700 12px "BIZ UDPGothic",sans-serif;color:var(--sub);margin-right:4px}
+textarea,input[type=text]{font:17px/1.6 Georgia,serif;width:100%;border:2px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink)}
+textarea{min-height:76px}
+.cnt{font-size:13px;color:var(--sub)}
+.res{margin-top:8px}
+.res .mk{font-weight:900;font-size:18px}
+.mk.o{color:var(--ok)}.mk.x{color:var(--red)}
+.play{display:inline-flex;gap:6px;align-items:center}
+.scr{margin-top:6px;font-size:15px}
+.sumbar{position:sticky;top:48px;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 0;font-weight:700}
+/* 過去問 */
+.pl{list-style:none;padding:0;margin:0}
+.pl li{border-bottom:1px solid var(--line);padding:8px 2px}
+.im{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.im a{display:inline-flex;align-items:center;min-height:36px;padding:2px 12px;border-radius:8px;border:1.5px solid var(--band);color:var(--hd);font-weight:700;font-size:14px;text-decoration:none}
+.im a.an{border-color:var(--line);color:var(--sub)}
+#ov{position:fixed;inset:0;z-index:50;background:rgba(14,10,4,.88);display:flex;flex-direction:column}
+#ov .vb{display:flex;gap:8px;align-items:center;padding:8px 12px;color:#fff;font-weight:700}
+#ov .vb span{flex:1}
+#ov .vb button{min-height:40px;padding:0 14px;border-radius:8px;border:0;font-weight:700;background:#fff;color:#222}
+#ov .sc{flex:1;overflow:auto;padding:0 8px 16px;text-align:center}
+#ov img{max-width:min(100%,900px);background:#fff;border-radius:4px}
+.note{font-size:13px;color:var(--sub);margin-top:24px}
+@media(max-width:520px){.unit select{flex-basis:100%}}
+@media(max-width:420px){.tabs{padding:0 6px}.tabs button{font-size:13.5px}}
+@media(prefers-reduced-motion:reduce){.sm{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="home" href="index.html">← 5教科のトップへ</a><a class="home" href="eigo.html">長文ストーリーへ →</a>
+<h1>愛媛入試 英語ドリル</h1>
+<div class="unit">
+<label for="usel" class="sr" hidden>単元</label>
+<select id="usel" aria-label="単元を選ぶ"></select>
+<button id="prev" aria-label="前の単元">◀</button><button id="next" aria-label="次の単元">▶</button><button id="mapB" aria-expanded="false">単元一覧</button>
+</div>
+</header>
+<section id="umap" hidden aria-label="単元一覧"></section>
+<nav class="tabs" role="tablist">
+<button data-p="text" role="tab">要点</button><button data-p="drill" role="tab">一問一答</button><button data-p="pr" role="tab">本番形式</button><button data-p="past" role="tab">過去問</button>
+</nav>
+<main>
+<section id="p-text" class="pane"></section>
+<section id="p-drill" class="pane" hidden></section>
+<section id="p-pr" class="pane" hidden></section>
+<section id="p-past" class="pane" hidden></section>
+</main>
+<div id="ov" hidden role="dialog" aria-modal="true" aria-label="過去問の画像"><div class="vb"><button id="ovP">◀</button><span id="ovT"></span><button id="ovN">▶</button><button id="ovX">閉じる</button></div><div class="sc"><img id="ovI" alt=""></div></div>
+<script>
+const GROUPS=[['L','聞き取り','（一）〜（三）'],['G','文法','（四）1 並べかえ・（五）和文英訳・（六）語形変化'],['W','英作文','（四）2'],['R','読解','（五）対話文と資料・（六）長文']];
+const EXAMS={"2014":[["問題 1","","https://resemom.jp/feature/public-highschool-exam/ehime/2014/english/lquestion01.html",""],["問題 2","","https://resemom.jp/feature/public-highschool-exam/ehime/2014/english/question02.html",""],["問題 3","","https://resemom.jp/feature/public-highschool-exam/ehime/2014/english/question03.html",""],["問題 4","","https://resemom.jp/feature/public-highschool-exam/ehime/2014/english/question04.html",""],["問題 5","","https://resemom.jp/feature/public-highschool-exam/ehime/2014/english/question05.html",""],["問題 6","","https://resemom.jp/feature/public-highschool-exam/ehime/2014/english/question06.html",""],["正答","","https://resemom.jp/feature/public-highschool-exam/ehime/2014/english/answer01.html",""]],"2016":[["問題 1","","https://resemom.jp/feature/public-highschool-exam/ehime/2016/english/question01.html",""],["問題 2","","https://resemom.jp/feature/public-highschool-exam/ehime/2016/english/question02.html",""],["問題 3","","https://resemom.jp/feature/public-highschool-exam/ehime/2016/english/question03.html",""],["問題 4","","https://resemom.jp/feature/public-highschool-exam/ehime/2016/english/question04.html",""],["問題 5","","https://resemom.jp/feature/public-highschool-exam/ehime/2016/english/question05.html",""],["問題 6","","https://resemom.jp/feature/public-highschool-exam/ehime/2016/english/question06.html",""],["正答","","https://resemom.jp/feature/public-highschool-exam/ehime/2016/english/answer01.html",""]],"2017":[["問題 1","","https://resemom.jp/feature/public-highschool-exam/ehime/2017/english/question01.html",""],["問題 2","","https://resemom.jp/feature/public-highschool-exam/ehime/2017/english/question02.html",""],["問題 3","","https://resemom.jp/feature/public-highschool-exam/ehime/2017/english/question03.html",""],["問題 4","","https://resemom.jp/feature/public-highschool-exam/ehime/2017/english/question04.html",""],["問題 5","","https://resemom.jp/feature/public-highschool-exam/ehime/2017/english/question05.html",""],["問題 6","","https://resemom.jp/feature/public-highschool-exam/ehime/2017/english/question06.html",""],["正答","","https://resemom.jp/feature/public-highschool-exam/ehime/2017/english/answer01.html",""]],"2018":[["問題 1","","https://resemom.jp/feature/public-highschool-exam/ehime/2018/english/lquestion01.html",""],["問題 2","","https://resemom.jp/feature/public-highschool-exam/ehime/2018/english/question02.html",""],["問題 3","","https://resemom.jp/feature/public-highschool-exam/ehime/2018/english/question03.html",""],["問題 4","","https://resemom.jp/feature/public-highschool-exam/ehime/2018/english/question04.html",""],["問題 5","","https://resemom.jp/feature/public-highschool-exam/ehime/2018/english/question05.html",""],["問題 6","","https://resemom.jp/feature/public-highschool-exam/ehime/2018/english/question06.html",""],["正答","","https://resemom.jp/feature/public-highschool-exam/ehime/2018/english/answer01.html",""]],"2019":[["問題 1","","https://resemom.jp/feature/public-highschool-exam/ehime/2019/english/lquestion01.html",""],["問題 2","","https://resemom.jp/feature/public-highschool-exam/ehime/2019/english/question02.html",""],["問題 3","","https://resemom.jp/feature/public-highschool-exam/ehime/2019/english/question03.html",""],["問題 4","","https://resemom.jp/feature/public-highschool-exam/ehime/2019/english/question04.html",""],["問題 5","","https://resemom.jp/feature/public-highschool-exam/ehime/2019/english/question05.html",""],["問題 6","","https://resemom.jp/feature/public-highschool-exam/ehime/2019/english/question06.html",""],["正答","","https://resemom.jp/feature/public-highschool-exam/ehime/2019/english/answer01.html",""]],"2020":[["問題 1","","https://resemom.jp/feature/public-highschool-exam/ehime/2020/english/lquestion01.html",""],["問題 2","","https://resemom.jp/feature/public-highschool-exam/ehime/2020/english/question02.html",""],["問題 3","","https://resemom.jp/feature/public-highschool-exam/ehime/2020/english/question03.html",""],["問題 4","","https://resemom.jp/feature/public-highschool-exam/ehime/2020/english/question04.html",""],["問題 5","","https://resemom.jp/feature/public-highschool-exam/ehime/2020/english/question05.html",""],["問題 6","","https://resemom.jp/feature/public-highschool-exam/ehime/2020/english/question06.html",""],["正答","","https://resemom.jp/feature/public-highschool-exam/ehime/2020/english/answer01.html",""]],"2021":[["問題 1","","https://resemom.jp/pages/public-highschool-exam/38ehime/2021/english/lquestion01.html",""],["問題 2","","https://resemom.jp/pages/public-highschool-exam/38ehime/2021/english/question02.html",""],["問題 3","","https://resemom.jp/pages/public-highschool-exam/38ehime/2021/english/question03.html",""],["問題 4","","https://resemom.jp/pages/public-highschool-exam/38ehime/2021/english/question04.html",""],["問題 5","","https://resemom.jp/pages/public-highschool-exam/38ehime/2021/english/question05.html",""],["問題 6","","https://resemom.jp/pages/public-highschool-exam/38ehime/2021/english/question06.html",""],["正答","","https://resemom.jp/pages/public-highschool-exam/38ehime/2021/english/answer01.html",""]],"2022":[["問題 1","","https://resemom.jp/pages/public-highschool-exam/38ehime/2022/english/lquestion01.html",""],["問題 2","","https://resemom.jp/pages/public-highschool-exam/38ehime/2022/english/question02.html",""],["問題 3","","https://resemom.jp/pages/public-highschool-exam/38ehime/2022/english/question03.html",""],["問題 4","","https://resemom.jp/pages/public-highschool-exam/38ehime/2022/english/question04.html",""],["問題 5","","https://resemom.jp/pages/public-highschool-exam/38ehime/2022/english/question05.html",""],["問題 6","","https://resemom.jp/pages/public-highschool-exam/38ehime/2022/english/question06.html",""],["正答","","https://resemom.jp/pages/public-highschool-exam/38ehime/2022/english/answer01.html",""]],"2023":[["問題 1","","https://resemom.jp/pages/public-highschool-exam/38ehime/2023/english/question01.html",""],["問題 2","","https://resemom.jp/pages/public-highschool-exam/38ehime/2023/english/question02.html",""],["問題 3","","https://resemom.jp/pages/public-highschool-exam/38ehime/2023/english/question03.html",""],["問題 4","","https://resemom.jp/pages/public-highschool-exam/38ehime/2023/english/question04.html",""],["問題 5","","https://resemom.jp/pages/public-highschool-exam/38ehime/2023/english/question05.html",""],["問題 6","","https://resemom.jp/pages/public-highschool-exam/38ehime/2023/english/question06.html",""],["正答","","https://resemom.jp/pages/public-highschool-exam/38ehime/2023/english/answer01.html",""]],"2024":[["問題 1","","https://resemom.jp/pages/public-highschool-exam/38ehime/2024/english/question01.html",""],["問題 2","","https://resemom.jp/pages/public-highschool-exam/38ehime/2024/english/question02.html",""],["問題 3","","https://resemom.jp/pages/public-highschool-exam/38ehime/2024/english/question03.html",""],["問題 4","","https://resemom.jp/pages/public-highschool-exam/38ehime/2024/english/question04.html",""],["問題 5","","https://resemom.jp/pages/public-highschool-exam/38ehime/2024/english/question05.html",""],["問題 6","","https://resemom.jp/pages/public-highschool-exam/38ehime/2024/english/question06.html",""],["正答","","https://resemom.jp/pages/public-highschool-exam/38ehime/2024/english/answer01.html",""]],"2025":[["問題 1","","",""],["問題 2","","",""],["問題 3","","",""],["問題 4","","",""],["問題 5","","",""],["問題 6","","",""],["問題 7","","",""],["正答","","",""]]};
+const U={
+'L1-01':{t:'絵を見て答える（大問一）',w:'対話と質問を2回ずつ聞き、4つの絵から答えを選ぶ。毎年3問。',
+pt:`<div class="box key"><p><b>出題の形</b>：短い対話（2〜5行）のあとに <span class="en">Question</span> が読まれる。問題用紙には絵が4つだけ。</p>
+<p><b>先に絵を見る</b>：放送の前に「4つの絵の違い」を確かめておく。乗り物か、持ち物か、天気か、時刻か。違いが分かれば、聞くべき語が決まる。</p></div>
+<h3>よく出る質問と、聞きとる語</h3>
+<div class="scroll"><table><tr><th>質問</th><th>答えになる語</th></tr>
+<tr><td class="en">How did ～ go there?</td><td>交通手段 {{by train / by bus / by bike / by car}}、歩きは {{on foot}}</td></tr>
+<tr><td class="en">What did ～ give her?</td><td>もらった物。<span class="en">I got this bag {{from}} them.</span> の「from＋人」に注意</td></tr>
+<tr><td class="en">What will ～ take to school?</td><td>最後の <span class="en">Don’t forget to take {{this}}.</span> の this が何か、前後の文（雨が降る→{{傘}}）から決める</td></tr>
+<tr><td class="en">What time ～?</td><td>時刻。<span class="en">half past seven ＝ {{7:30}}</span>、<span class="en">a quarter to nine ＝ {{8:45}}</span></td></tr>
+<tr><td class="en">Where is ～?</td><td>場所の前置詞 {{on / under / by / next to / between}}</td></tr></table></div>
+<div class="box warn"><p><b>ひっかけ</b>：対話には絵の4つのうち2つ以上が出てくることが多い。2025年度は、かばん（もらった物）と、コンピュータの本（兄がもらった物）が両方出た。<b>質問の主語</b>（だれが・だれに）を聞き分ける。</p></div>`,
+ex:[['<span class="en">How did you go there?</span> に「電車で」と答える。','<span class="en">By train.</span>','by＋乗り物（a や the を付けない）。歩きは on foot。'],
+['「7時半」を英語の時刻で2通り。','<span class="en">seven thirty / half past seven</span>',''],
+['<span class="en">I got this bag from my parents.</span> 両親は何をした？','かばんをくれた（話し手がもらった）','get A from B ＝ BからAをもらう。'],
+['<span class="en">You will need it when it rains.</span> の it に当てはまる物は？','傘（umbrella）',''],
+['<span class="en">The cat is under the table.</span> ねこはどこ？','テーブルの下',''],
+['<span class="en">It’s cloudy now. It will be rainy in the afternoon.</span> 午後の天気は？','雨','will の後ろが未来のこと。now は今。'],
+['「8時45分」を a quarter を使って言う。','<span class="en">a quarter to nine</span>','to ＝ ～まであと。15分前。'],
+['質問 <span class="en">What did Ken’s brother get?</span> を聞いたら、何に注意して聞く？','Ken ではなく<b>Kenの兄</b>がもらった物','質問の主語を必ず確かめる。']],
+prl:'▶を押すと対話と質問が読み上げられます（端末の読み上げ機能を使います）。2回聞いてから選んでください。',
+pr:[{t:'l',s:[['A','I visited my grandmother in Kyoto last Sunday.'],['B','Nice. How did you go there, Yui?'],['A','My father drove me there.']],qs:'How did Yui go to Kyoto?',ch:['🚃 電車','🚲 自転車','🚌 バス','🚗 車'],a:3,e:'drove（drive の過去形）＝車で連れて行った。by car と言わなくても分かる。'},
+{t:'l',s:[['A','Happy birthday, Kenta! This is for you.'],['B','Thank you, Emma. Oh, a cap! I wanted one.'],['A','I also made a cake for you. Let\'s eat it together.']],qs:'What did Emma give Kenta first?',ch:['🎂 ケーキ','🧢 ぼうし','📕 本','⌚ うで時計'],a:1,e:'最初に渡したのは cap（ぼうし）。ケーキは後から。first を聞き逃さない。'},
+{t:'l',s:[['A','Dad, where is my racket? I have tennis practice today.'],['B','I saw it on the sofa this morning.'],['A','It\'s not there.'],['B','Oh, sorry. I put it under your desk.']],qs:'Where is the racket now?',ch:['ソファの上','机の上','机の下','ベッドの下'],a:2,e:'最後に父が under your desk に置いたと言っている。'},
+{t:'l',s:[['A','What time does the movie start?'],['B','At six thirty. We should leave home thirty minutes before that.'],['A','OK.']],qs:'What time will they leave home?',ch:['5:30','6:00','6:30','7:00'],a:1,e:'6:30 の30分前＝6:00。時刻の計算は毎年のように出る。'},
+{t:'l',s:[['A','Look, it\'s snowing!'],['B','Really? It was sunny this morning.'],['A','The news says it will be snowy until tomorrow.']],qs:'How is the weather now?',ch:['☀ 晴れ','☁ くもり','☂ 雨','❄ 雪'],a:3,e:'It\'s snowing＝今、雪が降っている。sunny は朝のこと。'}]},
+'L1-02':{t:'対話の応答を選ぶ（大問二・チャイム）',w:'対話の最後の発言（チャイム）に入る受け答えを選ぶ。毎年2問。',
+pt:`<div class="box key"><p><b>出題の形</b>：A→B→A（チャイム）。<b>チャイムの直前の発言</b>が質問になっていて、その答えを選ぶ。</p>
+<p><b>コツ</b>：直前の文の<b>最初の語（疑問詞）</b>を聞き取る。選択肢は「ほかの疑問詞への答え」が並んでいる。</p></div>
+<h3>疑問詞と答えの形</h3>
+<div class="scroll"><table><tr><th>疑問詞</th><th>答えの例</th></tr>
+<tr><td class="en">How long ～?（期間・長さ）</td><td class="en">{{For six days.}}</td></tr>
+<tr><td class="en">How many ～?（数）</td><td class="en">{{Three.}}</td></tr>
+<tr><td class="en">How often ～?（回数）</td><td class="en">{{Twice a week.}}</td></tr>
+<tr><td class="en">When ～?（時）</td><td class="en">{{Three months ago. / Last Sunday.}}</td></tr>
+<tr><td class="en">What time ～?（時刻）</td><td class="en">{{At 9:30.}}</td></tr>
+<tr><td class="en">Where ～?（場所）</td><td class="en">{{At a shop near my house.}}</td></tr>
+<tr><td class="en">Who ～?（人）</td><td class="en">{{My sister did.}}</td></tr>
+<tr><td class="en">Why ～?（理由）</td><td class="en">{{Because ～.}}</td></tr>
+<tr><td class="en">Which ～?（どちら）</td><td class="en">{{The red one.}}</td></tr></table></div>
+<div class="box warn"><p>2025年度：<span class="en">How long are you going to stay there?</span> → {{For six days.}}、<span class="en">Where did you buy it?</span> → {{At a shop near my house.}}。どちらも疑問詞が分かれば解ける。</p></div>
+<h3>疑問文でないときの決まった受け答え</h3>
+<ul><li><span class="en">Can I use your pen?</span> → {{Sure. / Of course.}}</li><li><span class="en">Thank you.</span> → {{You’re welcome.}}</li><li><span class="en">I’m sorry I’m late.</span> → {{That’s OK.}}</li><li><span class="en">Here you are.</span>（物をわたす）→ {{Thank you.}}</li></ul>`,
+ex:[['<span class="en">How long ～?</span> の答え方は？','<span class="en">For ～</span>（期間）','For two weeks. など。'],
+['<span class="en">How often ～?</span> の答え方は？','回数：<span class="en">once / twice / three times a week</span>',''],
+['<span class="en">When did you get it?</span> に合うのは「At 9:30.」「Three months ago.」のどちら？','<span class="en">Three months ago.</span>','When に時刻の答えも合いそうだが、did（過去）の質問には「いつ」＝過去の時点で答える。'],
+['<span class="en">Who made this cake?</span> に「母です」と答える。','<span class="en">My mother did.</span>','did は made の代わり。'],
+['<span class="en">Can I open the window?</span> に「いいですよ」。','<span class="en">Sure.</span>（Of course. / Go ahead.）',''],
+['<span class="en">Why do you like it?</span> の答えの最初の語は？','<span class="en">Because</span>',''],
+['<span class="en">Which do you like better, tea or coffee?</span> に「紅茶」。','<span class="en">I like tea better.</span>',''],
+['<span class="en">How many brothers do you have?</span> に「2人」。','<span class="en">I have two.</span>（Two.）','']],
+prl:'▶で対話が読まれます。最後の（チャイム）の部分に入る受け答えを選んでください。',
+pr:[{t:'l',s:[['A','I joined the English speech contest last week.'],['B','Great. How many students joined it?'],['A','(chime)']],ch:['For two hours.','About twenty.','Last Friday.','In the gym.'],a:1,e:'How many ＝ 数。About twenty（約20人）。'},
+{t:'l',s:[['A','Your bike looks new.'],['B','Yes. My uncle gave it to me.'],['A','When did he give it to you?'],['B','(chime)']],ch:['Because I like it.','By train.','On my birthday.','At the station.'],a:2,e:'When ＝ いつ。On my birthday.'},
+{t:'l',s:[['A','I practice the piano every day.'],['B','Wow. How long do you practice it?'],['A','(chime)']],ch:['For an hour.','Twice a week.','Three years ago.','With my sister.'],a:0,e:'How long ＝ どのくらいの時間。For an hour.'},
+{t:'l',s:[['A','Mom, I can\'t find my notebook.'],['B','Where did you use it last?'],['A','(chime)']],ch:['At nine.','In my room.','It\'s blue.','Yes, I did.'],a:1,e:'Where ＝ どこで。In my room.'},
+{t:'l',s:[['A','Excuse me. Can I borrow your eraser?'],['B','(chime)']],ch:['You\'re welcome.','No, I don\'t.','Sure. Here you are.','It\'s mine.'],a:2,e:'Can I ～? への承諾は Sure. 物を渡すときは Here you are.'}]},
+'L1-03':{t:'まとまった英文の聞き取り（大問三）',w:'スピーチなど1つの英文を2回聞き、4つの英語の質問に答える。',
+pt:`<div class="box key"><p><b>出題の形</b>：生徒のスピーチや先生の話（約1分）。質問は英語で4つ。選択肢は問題用紙に書いてある。</p>
+<p><b>放送前</b>に選択肢を読んで、「数」「曜日・月」「理由」「人の気持ち・考え」のどれを聞くのかを決めておく。</p></div>
+<h3>毎年出る4つの型</h3>
+<ol><li><b>数・年齢の計算</b>：「18歳の妹」「兄は26歳で2年前に働き始めた」→ 働き始めたのは {{24}} 歳。2025・2023年度。</li>
+<li><b>曜日・日付</b>：「2日目は木曜日」「毎週火曜と木曜は動物にさわれる」→ どの日か。2025・2021年度。</li>
+<li><b>理由（Why ～? → Because ～.）</b>：本文の <span class="en">to ～</span>（～するために）や <span class="en">because</span> の後ろが答え。</li>
+<li><b>考え・願い</b>：<span class="en">What does ～ want them to do?</span> → {{want 人 to ～}} の「～」が答え。最後の質問で多い。</li></ol>
+<div class="box warn"><p>数の問題は、本文に出てきた数字が選択肢にそのまま並ぶ（18・22・24・26）。<b>計算した数</b>が答えのことが多い。メモを取る。</p></div>
+<h3>メモの取り方</h3><p>人の名前・数字・曜日を、出てきた順に縦に書く。例：<span class="en">Susan 18 / Mike 26, 2 yrs ago / zoo Thu / Tue&amp;Thu touch</span></p>`,
+ex:[['「兄は20歳で、3年前に大学に入った」。大学に入ったときは何歳？','17歳','20−3。'],
+['<span class="en">The day before yesterday was Monday.</span> 今日は何曜日？','水曜日','the day before yesterday＝おととい。'],
+['<span class="en">Why did she go to the library?</span> 本文 <span class="en">She went there to borrow some books.</span> 答えは？','<span class="en">To borrow some books.</span>（Because she wanted to borrow some books.）',''],
+['<span class="en">He wants us to read more books.</span> 彼の願いは？','私たちがもっと本を読むこと','want 人 to ～ ＝ 人に～してほしい。'],
+['<span class="en">twice a month</span> の意味は？','月に2回',''],
+['<span class="en">the second day</span> とは？','2日目',''],
+['<span class="en">I’ll never forget ～.</span> の意味は？','～を決して忘れない',''],
+['<span class="en">fifteen</span> と <span class="en">fifty</span> の聞き分けは？','fifTEEN は後ろを強く、FIFty は前を強く読む','']],
+prl:'▶で英文と4つの質問が続けて読まれます。何度でも聞けます。',
+pr:[{t:'l',tag:'放送',s:[['S','Hello, everyone. Last month, I stayed with a family in Canada for ten days.'],['S','The family has two children, Lucy and Ben. Lucy is fifteen years old, and Ben is three years younger than Lucy.'],['S','On the first Saturday, we went to a lake. On Sunday, we made a pizza together. Ben taught me how to make it, because he works at a pizza shop on weekends.'],['S','On the last day, Lucy gave me a letter. She wrote, "Please come back again." I want to study English harder to talk more with them.'],['S','Question one. How old is Ben?']],ch:['Ten years old.','Twelve years old.','Fifteen years old.','Eighteen years old.'],a:1,e:'Lucy は15歳、Ben はその3歳年下＝12歳。'},
+{t:'l',s:[['S','Question two. When did they go to the lake?']],ch:['On the first Saturday.','On Sunday.','On the last day.','On weekends.'],a:0,e:'問1の放送の2段落目。On the first Saturday, we went to a lake.'},
+{t:'l',s:[['S','Question three. Why did Ben teach the speaker how to make a pizza?']],ch:['Because he likes eating pizza.','Because he works at a pizza shop.','Because Lucy asked him.','Because the speaker wanted to be a cook.'],a:1,e:'because he works at a pizza shop on weekends.'},
+{t:'l',s:[['S','Question four. What does the speaker want to do?']],ch:['To write a letter to Ben.','To go to the lake again.','To study English harder.','To work at a pizza shop.'],a:2,e:'最後の文 I want to study English harder.'}]},
+'G1-01':{t:'不定詞①　名詞・形容詞・副詞の3用法',w:'to＋動詞の原形。並べかえ・和文英訳でほぼ毎年どれかが出る。',
+pt:`<div class="box key"><p><b>to＋動詞の原形</b>は文の中で3つの働きをする。</p>
+<div class="scroll"><table><tr><th>用法</th><th>意味</th><th>例</th></tr>
+<tr><td>名詞的</td><td>～すること</td><td class="en">My dream is {{to be a nurse}}.<br>I want {{to visit}} Kyoto.</td></tr>
+<tr><td>形容詞的</td><td>～するための・～すべき</td><td class="en">I have a lot of homework {{to do}}.<br>something {{to drink}}</td></tr>
+<tr><td>副詞的</td><td>～するために／～して（感情）</td><td class="en">I went to the park {{to play}} soccer.<br>I’m glad {{to hear}} that.</td></tr></table></div></div>
+<h3>入試での出方</h3><ul><li>並べかえ：<b>something＋to＋動詞</b>（2019）。「何か食べる物」＝ <span class="en">something {{to eat}}</span></li>
+<li>和文英訳：「私の夢は～になることです」（2017）、「～するために最善をつくす」（2024）、「いちばん大切なことは～することです」（2025）</li></ul>
+<div class="box warn"><p><b>something に形容詞を付けるとき</b>は後ろ：<span class="en">something {{hot}} to drink</span>（温かい飲み物）。2023年度の和文英訳に「何か新しいこと」＝ <span class="en">something {{new}}</span>。</p></div>`,
+ex:[['「私は医者になりたい」','<span class="en">I want to be a doctor.</span>','want to ～＝～したい（名詞的）。'],
+['「彼は写真をとるためにそこへ行った」','<span class="en">He went there to take pictures.</span>','副詞的（目的）。'],
+['「私には読む本がない」','<span class="en">I have no books to read.</span>','形容詞的。名詞の後ろに to ～。'],
+['「何か冷たい飲み物」','<span class="en">something cold to drink</span>','形容詞→to不定詞の順。'],
+['「あなたに会えてうれしい」','<span class="en">I’m happy to see you.</span>','感情の原因（副詞的）。'],
+['「私の夢は世界中を旅することです」','<span class="en">My dream is to travel around the world.</span>',''],
+['「いちばん大切なことは友だちを信じることです」','<span class="en">The most important thing is to believe in your friends.</span>','The most important thing is to ～ は2025年度の英訳と同じ形。'],
+['<span class="en">I started to learn the guitar.</span> の to learn は何用法？','名詞的（～すること）','start to ～＝～し始める。']],
+pr:[{t:'o',q:'並べかえ：A: I’m hungry. B: Do you want ( ア eat イ to ウ something エ ) ?',w:['something','to','eat'],e:'something to eat＝何か食べる物。'},
+{t:'o',q:'並べかえ：I went to the library ( ア study イ to ウ for エ math ) the test.',w:['to','study','math','for'],e:'to study math（数学を勉強するために）for the test。'},
+{t:'o',q:'並べかえ：Is there ( ア do イ anything ウ I エ to オ can ) help you?',w:['anything','I','can','do','to'],e:'anything I can do＝私にできること（接触節）。to help you は副詞的。'},
+{t:'i',q:'和文英訳：（彼女に会いに行ったとき）「私はあなたにこの本をあげるために来ました。」を、I came で始めて書きなさい。',a:['I came to give you this book.','I came to give this book to you.'],e:'目的の to不定詞。give 人 物 ／ give 物 to 人。'},
+{t:'c',q:'「何か温かい食べ物がほしい。」に合う英文は？',ch:['I want hot something to eat.','I want something hot to eat.','I want something to eat hot.','I want to eat hot something.'],a:1,e:'something＋形容詞＋to 動詞。'}]},
+'G1-02':{t:'不定詞②　want 人 to・let 人 原形・疑問詞＋to・It is ～ to',w:'「人」が間に入る形と、疑問詞と組む形。並べかえで繰り返し出る。',
+pt:`<div class="box key"><div class="scroll"><table><tr><th>形</th><th>意味</th><th>例</th></tr>
+<tr><td class="en">want 人 to ～</td><td>人に～してほしい</td><td class="en">I want {{you to help}} me.</td></tr>
+<tr><td class="en">tell 人 to ～</td><td>人に～するように言う</td><td class="en">She told {{me to wait}}.</td></tr>
+<tr><td class="en">ask 人 to ～</td><td>人に～するように頼む</td><td class="en">I asked {{him to open}} the door.</td></tr>
+<tr><td class="en">let 人 原形</td><td>人に～させる（許す）</td><td class="en">Let {{me introduce}} myself.</td></tr>
+<tr><td class="en">help 人 原形</td><td>人が～するのを手伝う</td><td class="en">He helped {{me carry}} the bag.</td></tr>
+<tr><td class="en">疑問詞＋to ～</td><td>どう～すべきか など</td><td class="en">{{how to}} use ／ {{where to}} go ／ {{what to}} buy</td></tr>
+<tr><td class="en">It is … (for 人) to ～</td><td>（人が）～することは…だ</td><td class="en">{{It is}} easy {{for me to}} swim.</td></tr></table></div></div>
+<div class="box warn"><p><b>let・help・make は to を付けない</b>（原形）。want・tell・ask は to を付ける。</p></div>
+<p>入試：want 人 to（2017並べかえ）、let 人 原形（2024並べかえ）、where to ～（2024英訳）、It is important to ～（2019英訳）、聞き取りの最後の質問「want them to ～」も毎年のように出る。</p>`,
+ex:[['「私はあなたに歌ってほしい」','<span class="en">I want you to sing.</span>',''],
+['「先生は私たちに静かにするように言った」','<span class="en">Our teacher told us to be quiet.</span>','be quiet。形容詞の前は be。'],
+['「あなたの写真を見せてください」を Let を使って','<span class="en">Let me see your pictures.</span>','let 人 原形。'],
+['「このカメラの使い方」','<span class="en">how to use this camera</span>',''],
+['「どこへ行けばよいか決めましたか」','<span class="en">Have you decided where to go?</span>','2024年度の英訳と同じ形。'],
+['「英語を話すことは私には難しい」を It で始めて','<span class="en">It is difficult for me to speak English.</span>',''],
+['「母は私が料理するのを手伝ってくれた」','<span class="en">My mother helped me cook.</span>','help 人 原形。'],
+['<span class="en">Let’s</span> と <span class="en">Let me</span> の違いは？','Let’s ～＝いっしょに～しよう／Let me ～＝私に～させて','']],
+pr:[{t:'o',q:'並べかえ：A: This box is heavy. B: Do you ( ア me イ want ウ carry エ to ) it?',w:['want','me','to','carry'],e:'want 人 to ～。'},
+{t:'o',q:'並べかえ：I don’t know ( ア to イ what ウ for エ buy ) my mother.',w:['what','to','buy','for'],e:'what to buy＝何を買えばよいか。'},
+{t:'o',q:'並べかえ：Please ( ア me イ let ウ the photo エ see ).',w:['let','me','see','the photo'],e:'let 人 原形。'},
+{t:'o',q:'並べかえ：It ( ア important イ to ウ is エ read オ for us ) books.',w:['is','important','for us','to','read'],e:'It is … for 人 to ～。'},
+{t:'i',q:'和文英訳：「私は彼にもっとゆっくり話すように頼んだ。」 I asked で始めて。',a:['I asked him to speak more slowly.','I asked him to talk more slowly.'],e:'ask 人 to ～。'},
+{t:'c',q:'My father ( ) me use his computer.',ch:['wanted','told','let','asked'],a:2,e:'後ろが use（原形）なので let。ほかは to use になる。'}]},
+'G2-01':{t:'動名詞（-ing）',w:'「～すること」の -ing。前置詞の後ろ、enjoy・finish の後ろで使う。',
+pt:`<div class="box key"><p><b>動詞の -ing</b> が「～すること」の意味で名詞として使われる。</p>
+<ul><li>主語：<span class="en">{{Reading}} books is fun.</span></li>
+<li>動詞の目的語：<span class="en">I enjoy {{playing}} tennis.</span>（enjoy・finish・stop は -ing だけ）</li>
+<li>前置詞の後ろ：<span class="en">I’m good at {{cooking}}.</span>／<span class="en">Thank you for {{helping}} me.</span>／<span class="en">How about {{going}} there?</span></li></ul></div>
+<div class="scroll"><table><tr><th>-ing だけ</th><th>to だけ</th><th>どちらも</th></tr><tr><td class="en">enjoy, finish, stop</td><td class="en">want, hope, decide</td><td class="en">like, start, begin, love</td></tr></table></div>
+<p>入試：「～はどうですか」How about -ing（2016英訳）、「私は英語を話すのが得意ではない」be good at -ing（2023英訳）、（六）の語形変化で -ing にする問題（2017 watching、2021 living、2022 making、2023 asking）。</p>
+<div class="box warn"><p>語形変化では、<b>前置詞の後ろ</b>・<b>enjoy／finish の後ろ</b>・<b>be動詞の後ろ（進行形）</b>・<b>名詞の後ろ（分詞）</b>が -ing のサイン。</p></div>`,
+ex:[['「歌うことは楽しい」を -ing で','<span class="en">Singing is fun.</span>',''],
+['「私はピアノをひくのをやめた」','<span class="en">I stopped playing the piano.</span>','stop -ing＝～するのをやめる。'],
+['「来てくれてありがとう」','<span class="en">Thank you for coming.</span>','前置詞 for の後ろは -ing。'],
+['「私は泳ぐのが得意だ」','<span class="en">I’m good at swimming.</span>','swim→swimming（m を重ねる）。'],
+['「公園でテニスをするのはどうですか」','<span class="en">How about playing tennis in the park?</span>',''],
+['<span class="en">I finished ( do ) my homework.</span>','<span class="en">doing</span>',''],
+['<span class="en">She is interested in ( learn ) Japanese.</span>','<span class="en">learning</span>','in の後ろ。'],
+['「私は英語を話すのが得意ではない」','<span class="en">I am not good at speaking English.</span>','2023年度の英訳と同じ形。']],
+pr:[{t:'c',q:'I enjoyed ( ) with my friends last night.',ch:['talk','to talk','talking','talked'],a:2,e:'enjoy -ing。'},
+{t:'c',q:'Thank you for ( ) me the way.',ch:['tell','telling','told','to tell'],a:1,e:'前置詞 for の後ろ。'},
+{t:'o',q:'並べかえ：( ア about イ how ウ a cake エ making ) for her?',w:['how','about','making','a cake'],e:'How about -ing ～?'},
+{t:'i',q:'（ ）の語を正しい形に：Before ( go ) to bed, I read a book.',a:['going'],e:'Before は前置詞。'},
+{t:'i',q:'和文英訳：「私の趣味は写真をとることです。」',a:['My hobby is taking pictures.','My hobby is taking photos.','My hobby is to take pictures.'],e:'is の後ろに -ing でも to ～でもよい。'}]},
+'G3-01':{t:'分詞の後置修飾（名詞＋-ing／過去分詞）',w:'並べかえの最頻出。2014・2018・2020・2025年度に出た。',
+pt:`<div class="box key"><p>名詞を<b>後ろから</b>説明する。</p>
+<ul><li><b>-ing（～している）</b>：<span class="en">the boy {{playing}} soccer</span>（サッカーをしている少年）</li>
+<li><b>過去分詞（～された）</b>：<span class="en">a book {{written}} in English</span>（英語で書かれた本）</li></ul>
+<p>1語だけなら前に置く：<span class="en">a {{running}} dog</span>／<span class="en">a {{used}} car</span></p></div>
+<h3>主語が長くなる文に注意</h3><p class="en">The girl {{standing by the door}} is my sister.</p><p>動詞は <b>is</b>。the girl から door までが主語のかたまり。並べかえでは「名詞＋分詞＋その他」をまとめてから、動詞を後ろに置く。</p>
+<div class="box warn"><p><b>疑問文になる形</b>（2025）：<span class="en">Who is that boy {{playing}} the guitar?</span>「ギターをひいているあの男の子はだれ？」<br><b>過去分詞＋受け身</b>（2020）：<span class="en">The cars {{made}} in Japan {{are}} used ～.</span>「日本で作られた車は～使われている」</p></div>`,
+ex:[['「本を読んでいる少女」','<span class="en">the girl reading a book</span>',''],
+['「中国で作られたかばん」','<span class="en">a bag made in China</span>','made は make の過去分詞。'],
+['「あそこで走っている男の人は私の父です」','<span class="en">The man running over there is my father.</span>','run→running。'],
+['「彼が使っている言語」を分詞で → 「話されている言語」','<span class="en">the language spoken in Brazil</span>（ブラジルで話されている言語）',''],
+['「こわれた窓」（1語で前から）','<span class="en">a broken window</span>',''],
+['<span class="en">Look at the baby ( sleep ) on the bed.</span>','<span class="en">sleeping</span>','眠っている（能動）。'],
+['<span class="en">This is a picture ( take ) by my uncle.</span>','<span class="en">taken</span>','とられた（受け身）。'],
+['「ピアノをひいているあの女の子はだれ？」','<span class="en">Who is that girl playing the piano?</span>','']],
+pr:[{t:'o',q:'並べかえ：( ア the boy イ sitting ウ next to エ Ken ) is my brother.',w:['the boy','sitting','next to','Ken'],e:'名詞＋-ing＋語句、の後に is。'},
+{t:'o',q:'並べかえ：I have a watch ( ア in イ made ウ Switzerland ).',w:['made','in','Switzerland'],e:'過去分詞の後置。'},
+{t:'o',q:'並べかえ：Who ( ア that イ is ウ singing エ woman ) on the stage?',w:['is','that','woman','singing'],e:'Who is ＋名詞＋-ing ～?'},
+{t:'o',q:'並べかえ：The songs ( ア by イ written ウ are エ him ) loved by young people.',w:['written','by','him','are'],e:'The songs written by him が主語、are loved が受け身。'},
+{t:'i',q:'（ ）の語を正しい形に：The language ( speak ) in Australia is English.',a:['spoken'],e:'話されている＝過去分詞。'},
+{t:'i',q:'和文英訳：「公園でサッカーをしている男の子たちは私の友だちです。」',a:['The boys playing soccer in the park are my friends.'],e:'主語は The boys ～ park。複数なので are。'}]},
+'G3-02':{t:'関係代名詞・接触節',w:'名詞の後ろに「主語＋動詞」を続けて説明する形。和文英訳で多い。',
+pt:`<div class="box key"><div class="scroll"><table><tr><th>形</th><th>例</th></tr>
+<tr><td>人＋<b>who</b>＋動詞</td><td class="en">a friend {{who}} lives in Osaka</td></tr>
+<tr><td>物＋<b>which</b>＋動詞</td><td class="en">a bus {{which}} goes to the station</td></tr>
+<tr><td>人・物＋<b>that</b>＋動詞</td><td class="en">the train {{that}} left at nine</td></tr>
+<tr><td>名詞＋(that/which)＋<b>主語＋動詞</b></td><td class="en">the book (that) {{I bought}}</td></tr></table></div>
+<p>最後の形は that・which を省略できる＝<b>接触節</b>。<span class="en">the movie {{we saw}} yesterday</span></p></div>
+<p>入試：「私たちが必要な本」（2014並べかえ）、「彼女が書いた本は多くの国で読まれている」（2017英訳）、「私が会いたい選手はそこに住んでいる」（2022英訳）。いずれも<b>接触節が主語</b>になる長い文。</p>
+<div class="box warn"><p>主語が長いとき、動詞の形は<b>先頭の名詞</b>に合わせる：<span class="en">The player I want to meet {{lives}} there.</span>（I ではなく player に合わせて lives）</p></div>`,
+ex:[['「私には京都に住んでいるおじがいる」','<span class="en">I have an uncle who lives in Kyoto.</span>',''],
+['「これは私が昨日買ったペンです」','<span class="en">This is the pen I bought yesterday.</span>','接触節。'],
+['「駅へ行くバス」','<span class="en">the bus which (that) goes to the station</span>',''],
+['「私がいちばん好きな歌手」','<span class="en">the singer I like the best</span>',''],
+['「私が会いたい人は東京に住んでいる」','<span class="en">The person I want to meet lives in Tokyo.</span>','動詞は lives（三単現）。'],
+['<span class="en">The cake ( ) my mother made was delicious.</span> に入らないのは who / which / that？','who','物なので which か that（省略も可）。'],
+['「彼が書いた本はおもしろい」','<span class="en">The book he wrote is interesting.</span>',''],
+['「速く走ることができる犬」','<span class="en">a dog that can run fast</span>','']],
+pr:[{t:'o',q:'並べかえ：The picture ( ア drew イ she ウ was エ ) beautiful.',w:['she','drew','was'],e:'The picture she drew が主語。'},
+{t:'o',q:'並べかえ：I know a girl ( ア can イ who ウ play エ the violin ).',w:['who','can','play','the violin'],e:''},
+{t:'o',q:'並べかえ：Is this ( ア the bag イ looking ウ were エ you オ for ) ?',w:['the bag','you','were','looking','for'],e:'the bag you were looking for＝あなたが探していたかばん。'},
+{t:'i',q:'和文英訳：「私たちが昨日見た映画はとてもおもしろかった。」 The movie で始めて。',a:['The movie we saw yesterday was very interesting.','The movie that we saw yesterday was very interesting.','The movie which we saw yesterday was very interesting.','The movie we watched yesterday was very interesting.'],e:'接触節が主語。動詞は was。'},
+{t:'c',q:'The students ( ) in this town go to the same school.',ch:['who live','who lives','which live','lives'],a:0,e:'students（人・複数）→ who live。'}]},
+'G4-01':{t:'現在完了・現在完了進行',w:'have＋過去分詞。経験・完了・継続の3つと、have been -ing。',
+pt:`<div class="box key"><div class="scroll"><table><tr><th>用法</th><th>よく使う語</th><th>例</th></tr>
+<tr><td>継続（ずっと～している）</td><td class="en">for, since, How long</td><td class="en">I {{have lived}} here {{for}} ten years.</td></tr>
+<tr><td>経験（～したことがある）</td><td class="en">ever, never, before, ～ times</td><td class="en">{{Have}} you {{ever been}} to Tokyo?</td></tr>
+<tr><td>完了（もう～した）</td><td class="en">already, just, yet</td><td class="en">I {{have already finished}} it.</td></tr>
+<tr><td>現在完了進行（ずっと～し続けている）</td><td class="en">for, since</td><td class="en">It {{has been raining}} since morning.</td></tr></table></div></div>
+<p>入試：「10年間ずっと動物園にいる」（2016英訳・継続）、「何をずっと探しているのですか」What have you been looking for?（2022並べかえ・完了進行）、「どこへ行くか決めましたか」（2024英訳・完了）。</p>
+<div class="box warn"><p><b>過去を表す語</b>（yesterday・ago・last ～・When）とは一緒に使えない。<br>have been to ～＝行ったことがある／have gone to ～＝行ってしまった（もういない）</p></div>`,
+ex:[['「私は3年間英語を勉強している」','<span class="en">I have studied English for three years.</span>',''],
+['「あなたは沖縄に行ったことがありますか」','<span class="en">Have you ever been to Okinawa?</span>',''],
+['「私はちょうど宿題を終えたところだ」','<span class="en">I have just finished my homework.</span>',''],
+['「彼はもう家を出ましたか」','<span class="en">Has he left home yet?</span>','疑問文の yet＝もう。'],
+['「どのくらいの間ここに住んでいるのですか」','<span class="en">How long have you lived here?</span>',''],
+['「私は朝からずっとこの本を読んでいる」','<span class="en">I have been reading this book since this morning.</span>','現在完了進行。'],
+['<span class="en">see</span> の過去分詞は？','<span class="en">seen</span>','see-saw-seen。'],
+['「私は一度もパンダを見たことがない」','<span class="en">I have never seen a panda.</span>','']],
+pr:[{t:'o',q:'並べかえ：A: You look tired. B: I ( ア been イ have ウ studying エ ) for five hours.',w:['have','been','studying'],e:'現在完了進行。'},
+{t:'o',q:'並べかえ：( ア many イ how ウ have エ times オ you ) visited Kyoto?',w:['how','many','times','have','you'],e:'How many times＝何回（経験）。'},
+{t:'c',q:'I ( ) in this town since I was a child.',ch:['live','lived','have lived','am living'],a:2,e:'since があるので現在完了（継続）。'},
+{t:'c',q:'他の3つと使えない語は？「I have visited Nara ( ).」',ch:['twice','before','last year','many times'],a:2,e:'last year は過去を表すので現在完了と使えない。'},
+{t:'i',q:'和文英訳：「あなたはどこに行くか決めましたか。」',a:['Have you decided where to go?','Did you decide where to go?'],e:'Have you decided ～? と疑問詞＋to。'}]},
+'G4-02':{t:'受動態（受け身）',w:'be動詞＋過去分詞。「～される・～されている」。',
+pt:`<div class="box key"><p><b>be動詞＋過去分詞</b>（＋<span class="en">by 人</span>）</p>
+<ul><li><span class="en">English {{is spoken}} in many countries.</span>（話されている）</li>
+<li><span class="en">This temple {{was built}} 500 years ago.</span>（建てられた）</li>
+<li><span class="en">The room {{will be cleaned}} tomorrow.</span>（未来）</li>
+<li><span class="en">{{Is}} this song {{loved}} by young people?</span>（疑問文：be動詞を前へ）</li></ul></div>
+<h3>by 以外を使う受け身</h3><ul><li><span class="en">be known {{to}}</span> ～に知られている</li><li><span class="en">be covered {{with}}</span> ～でおおわれている</li><li><span class="en">be made {{of}}</span>（材料）／<span class="en">be made {{from}}</span>（原料）</li><li><span class="en">be interested {{in}}</span> ～に興味がある</li><li><span class="en">be surprised {{at}}</span> ～に驚く</li></ul>
+<p>入試：「彼女が書いた本は多くの国で読まれている」（2017英訳）、「日本で作られたカメラは世界中で使われている」（2020並べかえ）。長文では「紙から作られた素材」（2024）のように過去分詞の後置と組み合わさる。</p>`,
+ex:[['「この本は多くの人に読まれている」','<span class="en">This book is read by many people.</span>','read の過去分詞は read（発音は red）。'],
+['「この家は100年前に建てられた」','<span class="en">This house was built 100 years ago.</span>',''],
+['「その山は雪でおおわれている」','<span class="en">The mountain is covered with snow.</span>',''],
+['「このいすは木でできている」','<span class="en">This chair is made of wood.</span>','材料が見える→of。'],
+['「彼の名前は世界中で知られている」','<span class="en">His name is known all over the world.</span>',''],
+['「この部屋は毎日掃除されますか」','<span class="en">Is this room cleaned every day?</span>',''],
+['<span class="en">write</span> の過去分詞は？','<span class="en">written</span>',''],
+['「チーズは牛乳から作られる」','<span class="en">Cheese is made from milk.</span>','原料が形を変える→from。']],
+pr:[{t:'o',q:'並べかえ：This song ( ア sung イ is ウ by エ many ) people.',w:['is','sung','by','many'],e:'be＋過去分詞＋by。'},
+{t:'o',q:'並べかえ：The pictures ( ア taken イ by ウ were エ my father ) last year.',w:['were','taken','by','my father'],e:''},
+{t:'c',q:'Many stars can ( ) from this hill at night.',ch:['see','seeing','be seen','be saw'],a:2,e:'助動詞＋be＋過去分詞。'},
+{t:'i',q:'（ ）の語を正しい形に：This bridge was ( build ) in 1990.',a:['built'],e:''},
+{t:'i',q:'和文英訳：「英語は多くの国で使われている。」',a:['English is used in many countries.'],e:''}]},
+'G5-01':{t:'SVOO・SVOC（give 人 物／make 人 形容詞／call A B）',w:'並べかえで毎年のように出る文型。',
+pt:`<div class="box key"><h3 style="margin-top:0">SVOO：人に物を～する</h3>
+<p class="en">My aunt gave {{me a book}}. ＝ My aunt gave {{a book to me}}.</p>
+<p>物が <b>it・them</b> のときは「物 to 人」の形だけ：<span class="en">She gave {{it to me}}.</span>（She gave me it とは言わない）</p>
+<ul><li>to を使う：<span class="en">give, show, tell, send, bring, teach</span></li><li>for を使う：<span class="en">buy, make, cook</span>（<span class="en">I made a cake {{for}} her.</span>）</li></ul>
+<h3>SVOC：O を C にする・呼ぶ</h3>
+<ul><li><span class="en">The news made {{me happy}}.</span>（その知らせは私を幸せにした）</li>
+<li><span class="en">We call {{the dog Pochi}}.</span>（その犬をポチと呼ぶ）</li>
+<li><span class="en">Please keep {{the room clean}}.</span>（部屋をきれいにしておく）</li></ul></div>
+<p>入試：give it to me（2014）、make me happy（2019）、bring it to you（2021）、call it ～（2023）、make them happy（2025英訳）。</p>`,
+ex:[['「父は私に自転車を買ってくれた」（2通り）','<span class="en">My father bought me a bike. / My father bought a bike for me.</span>','buy は for。'],
+['「それを私に見せてください」','<span class="en">Please show it to me.</span>','it のときは to 人。'],
+['「その手紙は彼女を悲しくさせた」','<span class="en">The letter made her sad.</span>',''],
+['「私たちは彼をケンと呼ぶ」','<span class="en">We call him Ken.</span>',''],
+['「これらの言葉は彼らを幸せにするだろう」','<span class="en">These words will make them happy.</span>','2025年度の英訳と同じ形。'],
+['「窓を開けたままにしておいて」','<span class="en">Keep the window open.</span>',''],
+['「あなたにそれを持っていきます」','<span class="en">I’ll bring it to you.</span>',''],
+['「この花を英語で何と呼びますか」','<span class="en">What do you call this flower in English?</span>','']],
+pr:[{t:'o',q:'並べかえ：A: Where did you get the cap? B: My brother ( ア it イ gave ウ me エ to ).',w:['gave','it','to','me'],e:'it は「物 to 人」の形。'},
+{t:'o',q:'並べかえ：His speech ( ア us イ made ウ excited ).',w:['made','us','excited'],e:'make O C。'},
+{t:'o',q:'並べかえ：People ( ア the bird イ call ウ in エ Japan オ tsubame ) .',w:['in','Japan','call','the bird','tsubame'],e:'People in Japan call the bird tsubame.'},
+{t:'c',q:'I\'ll make a sandwich ( ) you.',ch:['to','for','of','with'],a:1,e:'make は for。'},
+{t:'i',q:'和文英訳：「その映画は私を悲しくさせた。」',a:['The movie made me sad.'],e:''}]},
+'G5-02':{t:'比較（as ～ as・比較級・最上級・one of）',w:'並べかえ・英訳・長文の空所で出る。',
+pt:`<div class="box key"><div class="scroll"><table><tr><th>形</th><th>例</th></tr>
+<tr><td>as＋原級＋as（同じくらい）</td><td class="en">Tom is {{as tall as}} Ken.</td></tr>
+<tr><td>not as ～ as（…ほど～でない）</td><td class="en">This bag is {{not as big as}} that one.</td></tr>
+<tr><td>比較級＋than</td><td class="en">Ken runs {{faster than}} me.</td></tr>
+<tr><td>the＋最上級＋in/of</td><td class="en">She is {{the tallest in}} her class.</td></tr>
+<tr><td>one of the＋最上級＋複数形</td><td class="en">It is {{one of the most popular}} {{songs}}.</td></tr>
+<tr><td>Which ～ better, A or B?</td><td class="en">Which do you like {{better}}, tea or coffee?</td></tr></table></div></div>
+<p><b>in と of</b>：in＋場所・集団（in Japan, in my family）、of＋複数・数（of the three, of all）</p>
+<p>入試：「～の間で野球と同じくらい人気がある」as popular as ～ among（2023並べかえ）、「私のお気に入りの授業の1つ」（2020英訳）、「いちばん大切なこと」（2025英訳）。</p>
+<div class="box warn"><p>長い語は more・most：<span class="en">more interesting, the most important</span>。不規則：<span class="en">good/well – better – best</span>、<span class="en">many/much – more – most</span>。</p></div>`,
+ex:[['「この本はあの本と同じくらいおもしろい」','<span class="en">This book is as interesting as that one.</span>',''],
+['「私は兄ほど背が高くない」','<span class="en">I am not as tall as my brother.</span>',''],
+['「富士山は日本でいちばん高い山だ」','<span class="en">Mt. Fuji is the highest mountain in Japan.</span>',''],
+['「これは私のいちばん好きな歌の1つです」','<span class="en">This is one of my favorite songs.</span>','one of の後ろは複数形。'],
+['<span class="en">good</span> の比較級・最上級','<span class="en">better – best</span>',''],
+['「サッカーは若者の間で野球と同じくらい人気がある」','<span class="en">Soccer is as popular as baseball among young people.</span>','among＝（3つ以上）の間で。'],
+['「3人の中でだれがいちばん速く走りますか」','<span class="en">Who runs the fastest of the three?</span>',''],
+['「数学と英語ではどちらが好きですか」','<span class="en">Which do you like better, math or English?</span>','']],
+pr:[{t:'o',q:'並べかえ：This question is ( ア difficult イ more ウ than エ that ) one.',w:['more','difficult','than','that'],e:''},
+{t:'o',q:'並べかえ：Basketball is ( ア popular イ as ウ as エ tennis ) in my school.',w:['as','popular','as','tennis'],e:''},
+{t:'o',q:'並べかえ：Kyoto is ( ア the イ one ウ of エ cities オ oldest ) in Japan.',w:['one','of','the','oldest','cities'],e:'one of the 最上級＋複数形。'},
+{t:'c',q:'This is the most beautiful lake ( ) all.',ch:['in','of','than','as'],a:1,e:'all（すべての中で）は of。'},
+{t:'i',q:'和文英訳：「理科は私の好きな教科の1つです。」',a:['Science is one of my favorite subjects.'],e:''}]},
+'G6-01':{t:'間接疑問（Do you know where ～?）',w:'疑問詞のあとが「主語＋動詞」の順になる。2021・2024年度の並べかえ。',
+pt:`<div class="box key"><p>疑問文を文の中に入れると、疑問詞の後ろは<b>ふつうの文の順（主語＋動詞）</b>になる。</p>
+<ul><li><span class="en">Where does he live?</span> → <span class="en">I know {{where he lives}}.</span></li>
+<li><span class="en">When will she come?</span> → <span class="en">Do you know {{when she will come}}?</span></li>
+<li><span class="en">What is this?</span> → <span class="en">Tell me {{what this is}}.</span></li></ul></div>
+<h3>道をたずねる決まった形</h3><ul><li><span class="en">Could you tell me {{the way to}} the station?</span>（駅への行き方）</li><li><span class="en">Could you tell me {{how to get to}} the station?</span></li><li><span class="en">Do you know {{where}} the station {{is}}?</span></li></ul>
+<div class="box warn"><p>does・did は消えて、動詞に -s や過去形が付く：<span class="en">Where did you buy it?</span> → <span class="en">Tell me where you {{bought}} it.</span></p></div>`,
+ex:[['「彼がどこに住んでいるか知っていますか」','<span class="en">Do you know where he lives?</span>',''],
+['「これが何か教えて」','<span class="en">Tell me what this is.</span>',''],
+['「彼女がいつ帰ってくるか知りません」','<span class="en">I don’t know when she will come back.</span>',''],
+['「駅への行き方を教えていただけますか」','<span class="en">Could you tell me the way to the station?</span>',''],
+['「あなたがどこでそれを買ったか教えて」','<span class="en">Tell me where you bought it.</span>','did が消えて bought。'],
+['「だれがこの絵をかいたか知っていますか」','<span class="en">Do you know who painted this picture?</span>','who が主語ならそのまま動詞。'],
+['「彼が何歳か知っていますか」','<span class="en">Do you know how old he is?</span>',''],
+['「私は何をすべきか分からない」（2通り）','<span class="en">I don’t know what to do. / I don’t know what I should do.</span>','']],
+pr:[{t:'o',q:'並べかえ：Do you know ( ア the bus イ when ウ will エ arrive ) ?',w:['when','the bus','will','arrive'],e:'疑問詞＋主語＋動詞。'},
+{t:'o',q:'並べかえ：Could ( ア me イ you ウ tell エ the way オ to ) the hospital?',w:['you','tell','me','the way','to'],e:''},
+{t:'o',q:'並べかえ：I want to know ( ア she イ what ウ likes エ ) .',w:['what','she','likes'],e:''},
+{t:'c',q:'Please tell me where ( ).',ch:['is the library','the library is','does the library','the library does'],a:1,e:'主語＋動詞の順。'},
+{t:'i',q:'和文英訳：「あなたは彼がなぜ遅れたか知っていますか。」',a:['Do you know why he was late?','Do you know why he came late?'],e:''}]},
+'G7-01':{t:'助動詞・会話の決まった表現',w:'have to・need to・Shall we・Why don\'t you など。（五）の英訳と並べかえで出る。',
+pt:`<div class="box key"><div class="scroll"><table><tr><th>表現</th><th>意味</th></tr>
+<tr><td class="en">have to ～／has to ～</td><td>～しなければならない</td></tr>
+<tr><td class="en">don’t have to ～</td><td>{{～する必要はない}}（must not＝～してはいけない とちがう）</td></tr>
+<tr><td class="en">need to ～</td><td>～する必要がある</td></tr>
+<tr><td class="en">Shall we ～?</td><td>{{（いっしょに）～しましょうか}}</td></tr>
+<tr><td class="en">Shall I ～?</td><td>（私が）～しましょうか</td></tr>
+<tr><td class="en">Why don’t you ～?</td><td>{{～したらどう？}}</td></tr>
+<tr><td class="en">Will you ～? ／ Could you ～?</td><td>～してくれますか／～していただけますか</td></tr>
+<tr><td class="en">May I ～?</td><td>～してもいいですか</td></tr>
+<tr><td class="en">I think so, too.</td><td>私もそう思う</td></tr>
+<tr><td class="en">What are you talking about?</td><td>何について話しているの？</td></tr>
+<tr><td class="en">look＋形容詞</td><td>～に見える（<span class="en">You look {{happy}}.</span>）</td></tr></table></div></div>
+<p>入試：have to take care of（2017）、don’t have to（2020）、need to get up（2022）の並べかえ、Shall we（2020）、Why don’t you（2018）、I think so too（2018）、look interesting（2021）の英訳。</p>`,
+ex:[['「あなたは今日、学校へ行く必要はない」','<span class="en">You don’t have to go to school today.</span>',''],
+['「ここで泳いではいけない」','<span class="en">You must not swim here.</span>',''],
+['「いっしょに昼ご飯を食べましょうか」','<span class="en">Shall we eat lunch?</span>',''],
+['「窓を開けましょうか」','<span class="en">Shall I open the window?</span>',''],
+['「先生に聞いてみたらどう？」','<span class="en">Why don’t you ask your teacher?</span>',''],
+['「この博物館はおもしろそうだ」','<span class="en">This museum looks interesting.</span>','look＋形容詞。'],
+['「私は6時に起きる必要がある」','<span class="en">I need to get up at six.</span>',''],
+['「何について話しているの？」','<span class="en">What are you talking about?</span>','']],
+pr:[{t:'o',q:'並べかえ：You ( ア have イ don\'t ウ to エ bring ) lunch tomorrow.',w:['don\'t','have','to','bring'],e:''},
+{t:'o',q:'並べかえ：She ( ア to イ has ウ care エ take オ of ) her sister.',w:['has','to','take','care','of'],e:'take care of＝世話をする。'},
+{t:'c',q:'A: I\'m tired. B: ( ) take a rest?',ch:['Shall I','Why don\'t you','May I','Do you have to'],a:1,e:'～したらどう？'},
+{t:'c',q:'A: Shall we play tennis after school? B: ( )',ch:['Yes, let\'s.','Yes, I shall.','No, I don\'t.','You\'re welcome.'],a:0,e:'Shall we ～? には Yes, let\'s. / No, let\'s not.'},
+{t:'i',q:'和文英訳：「このケーキはおいしそうに見える。」',a:['This cake looks delicious.','This cake looks good.'],e:'look＋形容詞。'}]},
+'G7-02':{t:'There is・前置詞・接続詞',w:'場所の前置詞を含む並べかえ（2018・2025）と、文をつなぐ語。',
+pt:`<div class="box key"><h3 style="margin-top:0">There is ／ There are</h3>
+<p class="en">{{There is}} a cat under the table.／{{There are}} two parks near my house.</p><p>後ろの名詞が単数なら is、複数なら are。疑問文は <span class="en">Is there ～?</span></p>
+<h3>2語以上の前置詞</h3><ul><li><span class="en">{{in front of}}</span> ～の前に</li><li><span class="en">{{next to}}</span> ～のとなりに</li><li><span class="en">{{between}} A {{and}} B</span> AとBの間に（2人・2つ）</li><li><span class="en">{{among}}</span> （3つ以上の）間で</li><li><span class="en">{{because of}}</span> ～のために（原因）</li></ul>
+<h3>接続詞</h3><ul><li><span class="en">when</span>（～するとき）、<span class="en">if</span>（もし～なら）、<span class="en">because</span>（～なので）、<span class="en">before／after</span>、<span class="en">though</span>（～だけれど）</li>
+<li><span class="en">I think {{(that)}} he is kind.</span>／<span class="en">I hope {{(that)}} your dream will come true.</span></li></ul></div>
+<div class="box warn"><p><b>if・when の中は未来でも現在形</b>：<span class="en">If it {{rains}} tomorrow, I’ll stay home.</span></p></div>`,
+ex:[['「駅の前に本屋がある」','<span class="en">There is a bookstore in front of the station.</span>',''],
+['「この町には寺がいくつありますか」','<span class="en">How many temples are there in this town?</span>',''],
+['「ケンとユミの間に座っている」','<span class="en">sitting between Ken and Yumi</span>',''],
+['「もしあした晴れたら、海へ行こう」','<span class="en">If it is sunny tomorrow, let’s go to the sea.</span>','if の中は現在形。'],
+['「雨のために試合は中止された」','<span class="en">The game was canceled because of the rain.</span>',''],
+['「あなたの夢がかなうことを願う」','<span class="en">I hope your dream will come true.</span>','come true＝実現する。'],
+['「私が帰ったとき、母は料理をしていた」','<span class="en">When I came home, my mother was cooking.</span>',''],
+['「疲れていたけれど、宿題をした」','<span class="en">Though I was tired, I did my homework.</span>','']],
+pr:[{t:'o',q:'並べかえ：There ( ア a big tree イ is ウ in front エ of ) my school.',w:['is','a big tree','in front','of'],e:''},
+{t:'o',q:'並べかえ：I will watch the soccer game ( ア Japan イ between ウ and エ Brazil ) tonight.',w:['between','Japan','and','Brazil'],e:''},
+{t:'c',q:'If it ( ) tomorrow, we will not go camping.',ch:['rain','rains','will rain','rained'],a:1,e:'if の中は未来でも現在形。'},
+{t:'c',q:'This song is popular ( ) young people.',ch:['between','among','next','during'],a:1,e:'3人以上の集団の間で→among。'},
+{t:'i',q:'和文英訳：「私の家の近くには公園が2つある。」 There で始めて。',a:['There are two parks near my house.'],e:''}]},
+'G8-01':{t:'語形変化（7語から選んで正しい形に）',w:'（六）で2語を選び、文に合う形に変える。2016・2017・2020〜2024年度。',
+pt:`<div class="box key"><p><b>出題の形</b>：長文に空所が2つ。7つの動詞（原形）から1つずつ選び、<b>必要なら形を変えて</b>書く。2語以上になることもある。</p>
+<p><b>手順</b>：①意味で動詞を選ぶ → ②空所の前後から形を決める。</p></div>
+<h3>形を決めるサイン</h3><div class="scroll"><table><tr><th>空所の前後</th><th>形</th><th>例（入試で出た形）</th></tr>
+<tr><td>過去の文（last ～, ～ ago, 話の流れが過去）</td><td>過去形</td><td>{{chose / became / met / borrowed}}</td></tr>
+<tr><td>主語が3人称単数・現在</td><td>-s</td><td>{{gets / goes}}</td></tr>
+<tr><td>be動詞の後ろ（受け身）・have の後ろ</td><td>過去分詞</td><td>{{written / seen / taught}}</td></tr>
+<tr><td>名詞の後ろで「～された」</td><td>過去分詞</td><td>{{bought}}（買われた）</td></tr>
+<tr><td>名詞の後ろで「～している」・前置詞の後ろ・enjoy の後ろ</td><td>-ing</td><td>{{watching / living / making / asking}}</td></tr></table></div>
+<h3>まちがえやすい変化</h3><p class="en">choose–{{chose}}–{{chosen}}　teach–{{taught}}–{{taught}}　buy–{{bought}}–{{bought}}　meet–{{met}}–{{met}}　see–{{saw}}–{{seen}}　write–{{wrote}}–{{written}}　become–{{became}}–{{become}}　live–{{living}}　make–{{making}}　stop–{{stopped}}　study–{{studied}}</p>
+<div class="box warn"><p>2025年度はこの形がなく、形容詞の組み合わせを選ぶ問題になった。どちらが出ても、<b>空所の前後の文法</b>を見る力は同じ。</p></div>`,
+ex:[['<span class="en">choose</span> の過去形・過去分詞','<span class="en">chose – chosen</span>',''],
+['<span class="en">teach</span> の過去形','<span class="en">taught</span>',''],
+['<span class="en">Last year, my sister ( become ) a nurse.</span>','<span class="en">became</span>','Last year→過去形。'],
+['<span class="en">This is the bag ( buy ) by my aunt.</span>','<span class="en">bought</span>','名詞の後ろで「買われた」。'],
+['<span class="en">My brother ( go ) to school by bike every day.</span>','<span class="en">goes</span>','3人称単数・現在。'],
+['<span class="en">Have you ever ( see ) a koala?</span>','<span class="en">seen</span>','have＋過去分詞。'],
+['<span class="en">I’m interested in ( make ) robots.</span>','<span class="en">making</span>','前置詞の後ろ。'],
+['<span class="en">The man ( live ) next door is kind.</span>','<span class="en">living</span>','名詞の後ろで「住んでいる」。']],
+prl:'（ ）に入る語を、下の7語から選び、正しい形にして書きなさい。〔 buy / choose / go / live / meet / see / teach 〕',
+pr:[{t:'p',p:'<p class="en">Last spring, I (1) to join the brass band. Mr. Ito, our music teacher, has (2) us how to play since then. Now I enjoy (3) to concerts with my friends in the band. My grandmother, who (4) in Kochi, came to our concert in July. She said, "The trumpet (5) by your father long ago still sounds good." I was glad because I (6) many people at the concert.</p>'},
+{t:'i',q:'(1)',a:['chose'],e:'Last spring→過去形。choose–chose。'},
+{t:'i',q:'(2)',a:['taught'],e:'has＋過去分詞。teach–taught–taught。'},
+{t:'i',q:'(3)',a:['going'],e:'enjoy -ing。go to concerts＝演奏会に行く。'},
+{t:'i',q:'(4)',a:['lives'],e:'who の前は grandmother（単数）、今も住んでいる→lives。'},
+{t:'i',q:'(5)',a:['bought'],e:'名詞 trumpet の後ろで「父によって買われた」。'},
+{t:'i',q:'(6)',a:['met'],e:'過去の話。meet–met。'}]},
+'W1-01':{t:'英作文①　経験と気持ち（したこと＋どう思ったか）',w:'（四）2(1)の①②。「①何をしたか ②どう感じたか・どうなったか」を1文ずつ。',
+pt:`<div class="box key"><p><b>出題の形</b>：会話や発表の場面で、①②の2つの質問に1文ずつ答える。<b>各6語以上</b>（2024は8語以上）。主語と動詞のある文で。</p>
+<p>題材：英語を使ってしたこと（2018）、夏休み（2021）、学校生活で努力したこと（2025）。</p></div>
+<h3>書き方の型</h3><ol><li><b>①したこと（過去形）</b>：<span class="en">I {{practiced}} the piano every day for the chorus contest.</span></li>
+<li><b>②気持ち・結果</b>：<span class="en">I {{was happy because}} our class won the contest.</span>／<span class="en">I {{learned that}} working together is important.</span></li></ol>
+<div class="scroll"><table><tr><th>使える表現</th><th>意味</th></tr>
+<tr><td class="en">I tried hard to ～.</td><td>～しようと一生けんめいがんばった</td></tr>
+<tr><td class="en">I was able to ～.</td><td>～することができた</td></tr>
+<tr><td class="en">I felt ～ when ….</td><td>…したとき～と感じた</td></tr>
+<tr><td class="en">It was a good experience for me.</td><td>よい経験だった</td></tr>
+<tr><td class="en">I learned that ～.</td><td>～ということを学んだ</td></tr>
+<tr><td class="en">～ made me happy.</td><td>～で幸せな気持ちになった</td></tr></table></div>
+<div class="box warn"><p><b>減点されやすい点</b>：過去のことなのに現在形／三単現の s 忘れ／語数不足（I’m、don’t は1語）／書けない単語を使う。<b>知っている単語で書ける内容</b>を選ぶのが一番。</p></div>`,
+ex:[['「私は毎朝、英単語を勉強した」','<span class="en">I studied English words every morning.</span>',''],
+['「試合に勝てたのでうれしかった」','<span class="en">I was happy because we won the game.</span>',''],
+['「私は仲間と協力することが大切だと学んだ」','<span class="en">I learned that working with my friends is important.</span>',''],
+['「私はALTと英語で話そうとがんばった」','<span class="en">I tried hard to talk with our ALT in English.</span>',''],
+['「それは私にとってよい経験だった」','<span class="en">It was a good experience for me.</span>',''],
+['「私は100メートルを前より速く走ることができた」','<span class="en">I was able to run 100 meters faster than before.</span>',''],
+['「夏休みに祖父母を訪ねた」','<span class="en">I visited my grandparents during the summer vacation.</span>','during＝～の間に。'],
+['「自分を信じることの大切さを学んだ」','<span class="en">I learned the importance of believing in myself.</span>','']],
+prl:'自分のことを英語で書き、模範解答の例と見くらべて、自分で○×をつけます。語数は自動で数えます。',
+pr:[{t:'w',tag:'6語以上',q:'学校生活で一生けんめい取り組んだことについて、ALTに話す。①何をがんばったか。',a:'I practiced the trumpet for two hours every day.',e:'過去形で書く。「いつ・どれくらい」を足すと語数が増える。'},
+{t:'w',tag:'6語以上',q:'②その結果どうなったか、またはどう思ったか。',a:'Our band got a prize at the contest, so I was very happy.',e:'結果＋気持ちを so や because でつなぐ。'},
+{t:'w',tag:'6語以上',q:'夏休みの思い出について。①何をしたか。',a:'I went to the sea with my family.',e:''},
+{t:'w',tag:'6語以上',q:'②そのときどう感じたか。',a:'I felt very happy when I swam with my little brother.',e:'felt＋形容詞＋when ～。'}]},
+'W1-02':{t:'英作文②　意見と理由（したいこと＋なぜ）',w:'（四）2(1)。「①考え・したいこと ②その理由・方法」を1文ずつ。',
+pt:`<div class="box key"><p>題材：就きたい仕事（2020）、思い出に残る行事（2019）、学校で学んで大切だと思うこと（2022）、外国の人に伝えたい日本のこと（2023）、町をよくするためにできること（2024）。</p></div>
+<h3>書き方の型</h3><ol><li><b>①考え</b>：<span class="en">I want to {{be a teacher}} in the future.</span>／<span class="en">I {{would like to}} tell them about Japanese food.</span>／<span class="en">I will {{clean the park}} with my friends.</span></li>
+<li><b>②理由・どうなるか</b>：<span class="en">{{Because}} I like teaching children.</span>は文として不完全になりやすいので、<span class="en">{{I want to ～ because ～.}}</span> か <span class="en">{{This is because ～.}}</span> にする。結果なら <span class="en">{{Then}} many people will ～.</span></li></ol>
+<div class="scroll"><table><tr><th>使える表現</th><th>意味</th></tr>
+<tr><td class="en">I want to be ～ in the future.</td><td>将来～になりたい</td></tr>
+<tr><td class="en">I think (that) ～ is important.</td><td>～が大切だと思う</td></tr>
+<tr><td class="en">I want to tell them about ～.</td><td>彼らに～について伝えたい</td></tr>
+<tr><td class="en">I will ～ to make our town better.</td><td>町をよくするために～する</td></tr>
+<tr><td class="en">If I ～, many people will ….</td><td>私が～すれば多くの人が…するだろう</td></tr></table></div>`,
+ex:[['「将来、私は看護師になりたい」','<span class="en">I want to be a nurse in the future.</span>',''],
+['「人の役に立ちたいからです」','<span class="en">This is because I want to help people.</span>',''],
+['「外国の人に和食について伝えたい」','<span class="en">I want to tell people from other countries about Japanese food.</span>',''],
+['「私は町の道のごみを拾うつもりだ」','<span class="en">I will pick up trash on the streets in my town.</span>','pick up＝拾う。'],
+['「そうすれば町がもっときれいになる」','<span class="en">Then our town will become cleaner.</span>',''],
+['「あいさつすることが大切だと思う」','<span class="en">I think saying hello is important.</span>',''],
+['「インターネットで情報を集めて準備する」','<span class="en">I will get information on the Internet to prepare.</span>',''],
+['「友だちと話すことで多くを学んだ」','<span class="en">I learned a lot by talking with my friends.</span>','by -ing＝～することによって。']],
+prl:'自分の考えを英語で書き、模範解答の例と見くらべて○×をつけます。',
+pr:[{t:'w',tag:'8語以上',q:'自分たちの町をよりよくするために、あなたがしたいこと。',a:'I want to tell foreign people about good places in my town.',e:'8語以上。「だれに・何を」を入れると語数がそろう。'},
+{t:'w',tag:'8語以上',q:'それをすると、町はどうなるか。',a:'Then more people will visit our town and enjoy it.',e:'Then ～ will ….'},
+{t:'w',tag:'6語以上',q:'将来つきたい仕事。',a:'I want to be a doctor in the future.',e:''},
+{t:'w',tag:'6語以上',q:'その理由。',a:'This is because I want to help sick people.',e:'Because だけの文にしない。'}]},
+'W1-03':{t:'英作文③　相手に尋ねる文',w:'（四）2(2)などで「～を尋ねる英文を書く」。疑問文の形が正しいかが勝負。',
+pt:`<div class="box key"><p>題材：ALTへのインタビューの質問（2017）、放課後の予定を尋ねる（2020）、高校生に質問する（2023）。</p>
+<p><b>疑問文の形</b>を確実に：</p><ul><li>be動詞：<span class="en">{{Are you}} interested in ～?</span></li><li>一般動詞：<span class="en">{{Do you}} like ～?／{{What do you}} do ～?</span></li><li>過去：<span class="en">{{What did you}} ～?</span></li><li>未来・予定：<span class="en">{{What are you going to}} do after school?</span>／<span class="en">{{Will you}} ～?</span></li><li>助言を求める：<span class="en">{{What should I}} do to ～?</span></li></ul></div>
+<div class="box warn"><p>「6語以上」なら <span class="en">What do you do?</span>（4語）では足りない。<b>目的語や時・場所を足す</b>：<span class="en">What do you usually do on weekends?</span></p></div>`,
+ex:[['「放課後、何をするつもりですか」','<span class="en">What are you going to do after school?</span>',''],
+['「高校生活で何がいちばん楽しいですか」','<span class="en">What is the most fun in your high school life?</span>',''],
+['「あなたの国でどんなスポーツが人気ですか」','<span class="en">What sports are popular in your country?</span>',''],
+['「英語を上手に話すには何をすべきですか」','<span class="en">What should I do to speak English well?</span>',''],
+['「日本に来てどのくらいですか」','<span class="en">How long have you been in Japan?</span>',''],
+['「日本の食べ物で何がいちばん好きですか」','<span class="en">What Japanese food do you like the best?</span>',''],
+['「なぜ日本に来ようと決めたのですか」','<span class="en">Why did you decide to come to Japan?</span>',''],
+['「中学生のころ、どの教科が好きでしたか」','<span class="en">Which subject did you like when you were a junior high school student?</span>','']],
+prl:'場面に合う質問を英語で書き、模範解答の例と見くらべます。',
+pr:[{t:'w',tag:'6語以上',q:'友だちに、放課後の予定を尋ねる。',a:'What are you going to do after school today?',e:''},
+{t:'w',tag:'6語以上',q:'新しく来たALTに、出身の国について尋ねる。',a:'What is your country famous for?',e:'be famous for ～＝～で有名だ。6語。'},
+{t:'w',tag:'6語以上',q:'ビデオメッセージで高校生に、高校で何を頑張っているか尋ねる。',a:'What do you work hard on in your high school life?',e:'What are you trying hard to do in high school? なども可。'}]},
+'W1-04':{t:'英作文④　場面に合う1文（メール・招待状の空所）',w:'（四）2(2)。メールや招待状などの空所に、流れに合う1文（8語以上が多い）を書く。',
+pt:`<div class="box key"><p>題材：愛媛のよいところ（2017）、学校のよいところ（2021）、ALTのお別れ会でクラスがすること（2022・招待状）、日本語の学び方のアイデア（2024・メール返信）、ホームステイに来る留学生に伝えたいこと（2025）。</p>
+<p><b>空所の前後をよく読む</b>：空所の後ろに <span class="en">So</span> や <span class="en">Please</span> があれば、それとつながる内容にする。</p></div>
+<h3>使いやすい型</h3><ul><li>提案：<span class="en">{{You should}} ～.／{{How about}} -ing ～?／{{Why don’t you}} ～?</span></li>
+<li>紹介：<span class="en">{{We have}} a lot of ～ in our town.／{{You can}} enjoy ～ there.</span></li>
+<li>予定：<span class="en">{{We are going to}} sing a song for you.</span></li>
+<li>相手へ：<span class="en">{{I hope}} you will enjoy ～.</span></li></ul>
+<div class="box warn"><p>「8語以上」は、<b>場所・時・相手</b>を足すと届く：<span class="en">You can enjoy delicious oranges.</span>（5語）→ <span class="en">You can enjoy delicious oranges in Ehime in winter.</span>（9語）</p></div>`,
+ex:[['「日本のアニメを日本語で見るといいですよ」','<span class="en">You should watch Japanese anime in Japanese.</span>',''],
+['「私たちはあなたのために歌を歌う予定です」','<span class="en">We are going to sing a song for you.</span>',''],
+['「愛媛ではおいしいみかんを食べることができる」','<span class="en">You can eat delicious oranges in Ehime.</span>',''],
+['「私の学校にはとても大きな図書館がある」','<span class="en">My school has a very big library.</span>',''],
+['「いっしょに夏祭りに行きましょう」','<span class="en">Let\'s go to the summer festival together.</span>',''],
+['「日本にいる間、楽しんでほしい」','<span class="en">I hope you will enjoy your stay in Japan.</span>',''],
+['「毎日、日本語で日記を書いたらどう？」','<span class="en">Why don\'t you write a diary in Japanese every day?</span>',''],
+['「生徒たちはみんな親切で、よくあいさつする」','<span class="en">All the students are kind and often say hello.</span>','']],
+prl:'場面に合う1文を英語で書き、模範解答の例と見くらべます。',
+pr:[{t:'p',p:'<p class="en">Hi, Mika.<br>I\'m studying Japanese, but it\'s difficult to remember kanji. Do you have any good ideas?<br>Tom</p><p class="en">Hi, Tom.<br>Thank you for your e-mail. (　　　　　　) I hope it helps you.<br>Mika</p>'},
+{t:'w',tag:'8語以上',q:'Mika になって、（　）に漢字を覚えるためのアイデアを書く。',a:'You should write each kanji five times in your notebook.',e:'You should ～ や How about -ing ～? で提案する。'},
+{t:'p',p:'<p>あなたのクラスに、アメリカから留学生が来る。歓迎のメッセージカードに一言書く。</p>'},
+{t:'w',tag:'8語以上',q:'留学生に、あなたの町について伝えたいこと。',a:'There is a beautiful castle near our school, so let\'s go together.',e:'There is ～, so let\'s ～. で紹介と誘いを1文に。'}]},
+'R1-01':{t:'対話文の空所に合う文を選ぶ',w:'（五）1の①〜③。対話の流れに合う1文を4つから選ぶ。毎年出る。',
+pt:`<div class="box key"><p><b>空所の直後</b>を見るのが最優先。後ろの人の返事が、空所の文への答えになっている。</p>
+<ul><li>後ろが <span class="en">Yes／No</span> → 空所は {{Yes/No で答える疑問文}}</li><li>後ろが <span class="en">Sure. / OK.</span> → 空所は {{依頼・提案}}（Can you ～? / Shall we ～?）</li><li>後ろが <span class="en">Because ～</span> → 空所は {{Why ～?}}</li><li>後ろが <span class="en">Really? / That’s great.</span> → 空所は {{驚く内容・よい知らせ}}</li></ul></div>
+<h3>会話でよく使う文（選択肢に出る）</h3><div class="scroll"><table><tr><th>英文</th><th>意味</th></tr>
+<tr><td class="en">That’s a good idea.</td><td>それはいい考えだ</td></tr><tr><td class="en">I see. ／ I got it.</td><td>なるほど／分かった</td></tr>
+<tr><td class="en">What do you mean?</td><td>どういう意味？</td></tr><tr><td class="en">Me, too.</td><td>私も</td></tr>
+<tr><td class="en">I’m not sure.</td><td>よく分からない</td></tr><tr><td class="en">How was it?</td><td>どうだった？</td></tr>
+<tr><td class="en">Can you tell me more about it?</td><td>もっと教えて</td></tr><tr><td class="en">That sounds fun.</td><td>楽しそう</td></tr></table></div>`,
+ex:[['空所の後ろが <span class="en">Because I wanted to see you.</span> のとき、空所は？','<span class="en">Why did you come here?</span> など Why の疑問文',''],
+['<span class="en">What do you mean?</span> の意味','どういう意味ですか',''],
+['<span class="en">That sounds interesting.</span> の意味','おもしろそうですね','sound＋形容詞＝～に聞こえる。'],
+['空所の後ろが <span class="en">Sure. Here you are.</span> のとき、空所は？','<span class="en">Can I borrow your pen?</span> など物を求める依頼',''],
+['<span class="en">I’m not sure.</span> の意味','よく分からない／確かではない',''],
+['<span class="en">How was your trip?</span> に合う答えは？','<span class="en">It was great.</span> など感想',''],
+['<span class="en">I got it.</span> の意味','分かりました',''],
+['<span class="en">Me, neither.</span> はどんな文への返事？','否定文（I don\'t ～.）への「私も～ない」','']],
+pr:[{t:'p',p:'<div class="dlg en"><b>Saki:</b><span>Hi, Mr. Brown. What are you doing?</span><b>Mr. Brown:</b><span>I\'m making a poster for the English Day at our school. ( ① )</span><b>Saki:</b><span>Sure. What can I do?</span><b>Mr. Brown:</b><span>Can you draw some pictures on it?</span><b>Saki:</b><span>OK. ( ② )</span><b>Mr. Brown:</b><span>Because many students will come to the event if the poster looks fun.</span><b>Saki:</b><span>I see. I\'ll draw some animals speaking English.</span><b>Mr. Brown:</b><span>( ③ ) Thank you, Saki.</span></div>'},
+{t:'c',q:'( ① )',ch:['Can you help me?','Did you make it?','Where is the poster?','What is English Day?'],a:0,e:'直後が Sure. What can I do? → 手伝いの依頼。'},
+{t:'c',q:'( ② )',ch:['When is the event?','Why do you need pictures?','Who will come?','How many pictures?'],a:1,e:'直後が Because ～ → Why の質問。'},
+{t:'c',q:'( ③ )',ch:['I\'m not sure.','That\'s a good idea.','Me, neither.','How was it?'],a:1,e:'サキの案に賛成する返事。'}]},
+'R1-02':{t:'資料と対話を照合する（順番・日程・料金）',w:'（五）のチラシ・プログラム・グラフを読み、対話と合わせて答える。',
+pt:`<div class="box key"><p><b>出題の形</b>：対話文の中に資料（Handout／Flyer／Program／Graph）が付き、「資料の内容に合うものを選ぶ」「金額を数字で書く」「順番に並べる」「組み合わせを選ぶ」。</p>
+<p>入試：料金の計算（2021）、グラフの組み合わせ（2022）、コースを選ぶ（2023）、発表の順番（2024）、日程と時刻（2025）。</p></div>
+<h3>手順</h3><ol><li>先に<b>問い</b>を読み、資料のどこを見るか決める。</li><li>対話の中の<b>条件</b>（「土曜は行けない」「1,000円以内」「2人分」）に線を引く。</li><li>資料の数字に条件を当てはめて計算する。</li></ol>
+<div class="box warn"><p><b>割引・追加料金</b>（<span class="en">students: half price</span>、<span class="en">free for children under 6</span>）、<b>締め切り</b>（<span class="en">by</span> ～＝～までに）、<b>曜日の例外</b>（<span class="en">except Monday</span>）を見落としやすい。</p></div>`,
+ex:[['<span class="en">half price</span> の意味','半額',''],
+['<span class="en">free for children under 6</span>','6歳未満の子どもは無料',''],
+['<span class="en">Please sign up by Friday.</span>','金曜日までに申し込んでください','by＝期限。until＝ずっと～まで。'],
+['<span class="en">open every day except Monday</span>','月曜日以外は毎日開いている',''],
+['<span class="en">The tour takes about two hours.</span>','ツアーは約2時間かかる',''],
+['<span class="en">Tickets: adults $10, students $6.</span> 大人1人と学生2人でいくら？','22ドル','10＋6×2。'],
+['グラフの <span class="en">percentage</span> とは','割合（％）',''],
+['<span class="en">the number of visitors</span>','訪問者の数','']],
+pr:[{t:'p',p:'<p><b>資料（Flyer）</b></p><div class="box en"><p><b>Green Park Farm — Fruit Picking</b></p><p>Strawberries: January – May　／　Blueberries: June – August　／　Pears: September – October</p><p>Price (60 minutes): Adults 1,200 yen, Junior high students 800 yen, Children under 6 free</p><p>Open: 9:00 – 16:00 (closed on Wednesdays)</p></div><div class="dlg en"><b>Ken:</b><span>Let\'s go fruit picking with my sister next month. It will be July.</span><b>Lucy:</b><span>Nice! Your sister is four, right?</span><b>Ken:</b><span>Yes. And my father will drive us. We are free on Wednesday and Saturday.</span><b>Lucy:</b><span>Then we should go on Saturday.</span></div>'},
+{t:'c',q:'どの果物をとることができるか。',ch:['strawberries','blueberries','pears','apples'],a:1,e:'7月は June – August の blueberries。'},
+{t:'i',q:'Ken、Lucy（中学生2人）、Ken の妹（4歳）、父（大人）の4人の料金の合計（円）を数字で。',a:['2800','2,800'],e:'800×2＋1,200＋0＝2,800。'},
+{t:'c',q:'なぜ土曜日に行くのか。',ch:['水曜日は雨だから','水曜日は農園が休みだから','父が土曜日しか運転できないから','妹が水曜日に学校があるから'],a:1,e:'closed on Wednesdays。'}]},
+'R2-01':{t:'下線部・指示語の内容を日本語で説明する',w:'（五）（六）で「下線部の指す内容を日本語で具体的に書く」。2018〜2025年度ほぼ毎年。',
+pt:`<div class="box key"><p><b>it／this／that／do so／do that</b> などが指す内容は、たいてい<b>直前の文</b>にある。</p>
+<ol><li>下線部の直前の1〜2文を読む。</li><li>指す部分を日本語にし、下線部の位置に入れて意味が通るか確かめる。</li><li>答えの最後を問いに合わせる：「～すること。」「～という考え。」</li></ol></div>
+<p>入試で答えになった内容の型（要約）：何かに色をぬること、ある区間を一人で走ること、紙を使って物を作ること、特別な素材を使うこと、水と電気を使うこと。<b>「何を」「どうする」</b>の両方を書くのがポイント。</p>
+<div class="box warn"><p><b>減点されやすい</b>：「それ」「これ」を答えの中に残す／「何を」が抜ける／字数の目安を大きくこえる。</p></div>`,
+ex:[['<span class="en">I want to make a cake for her. My mother will help me do that.</span> do that は？','彼女のためにケーキを作ること',''],
+['<span class="en">He cleans the beach every morning. I think it is great.</span> it は？','彼が毎朝浜辺を掃除すること',''],
+['<span class="en">Some people throw away food. We should stop doing so.</span> doing so は？','食べ物を捨てること',''],
+['日本語で答えるときの文末は？','「～こと。」など、問いに合う形にする',''],
+['<span class="en">My friend said, "Let\'s use both sides of paper." That idea was good.</span> That idea は？','紙の両面を使うという考え',''],
+['答えに「それ」を残してよい？','残さない。具体的な語に置きかえる',''],
+['指す内容はふつうどこにある？','下線部の直前（前の文）',''],
+['<span class="en">this problem</span> を答えるときの文末は？','「～という問題。」','']],
+pr:[{t:'p',p:'<p class="en">My town has a small river. Ten years ago, people threw a lot of trash into it, and the fish disappeared. My grandfather started to pick up trash from the river every Sunday. At first, he <u>did it</u> alone. But one day, some children joined him. Now many people in the town clean the river together, and we can see fish again.</p>'},
+{t:'c',q:'下線部 did it が指す内容として最も適当なもの。',ch:['川に魚を放すこと','毎週日曜日に川からごみを拾うこと','子どもたちと遊ぶこと','川にごみを捨てること'],a:1,e:'直前の文 pick up trash from the river every Sunday。'},
+{t:'c',q:'Now many people in the town clean the river together. の理由として本文から分かることは？',ch:['町が掃除の日を決めたから','魚がいなくなったから','祖父の活動に人々が加わっていったから','子どもたちが川で泳ぎたかったから'],a:2,e:'祖父が一人で始め、子どもたちが加わり、今は多くの人が掃除している。'}]},
+'R2-02':{t:'本文から語句を抜き出す',w:'「○語で本文から抜き出す」「要約文の空所に本文の語を入れる」。2016・2018・2019・2021〜2023・2025年度。',
+pt:`<div class="box key"><p><b>出題の形</b></p><ul><li>指すものを「連続する○語で」抜き出す（2025は6語）。</li><li>本文の内容をまとめた英文の空所に、本文中の1〜2語を入れる。</li><li>グラフや話の中の語を答える。</li></ul></div>
+<h3>手順</h3><ol><li>語数をまず確認。<b>ちょうどその語数</b>の連続したかたまりを探す。</li><li>空所の前後の文法（a の後ろは単数名詞、to の後ろは動詞の原形 など）で形をしぼる。</li><li>本文の<b>つづりをそのまま</b>写す。複数の s・過去形の ed も本文どおり。</li></ol>
+<div class="box warn"><p>要約文では、本文の表現が<b>言いかえ</b>られていることが多い（<span class="en">was glad</span>→<span class="en">felt happy</span>）。言いかえに気づくと答えの場所が見つかる。</p></div>`,
+ex:[['抜き出しで最初に確かめることは？','語数（ちょうど何語か）',''],
+['空所の前が <span class="en">a</span> のとき、入るのは？','単数の名詞（形容詞＋名詞）',''],
+['空所の前が <span class="en">to</span> で「～するために」なら？','動詞の原形',''],
+['要約文の <span class="en">felt happy</span> は本文のどんな語の言いかえ？','glad, was happy, was excited など',''],
+['本文の語の形を変えてよい？','抜き出しなら変えない（本文どおり）',''],
+['<span class="en">many kinds of ～</span> の意味','多くの種類の～',''],
+['抜き出しの語はどこを探す？','下線部や空所に関係する段落の中',''],
+['数え方：<span class="en">don\'t</span> は何語？','1語','']],
+pr:[{t:'p',p:'<p class="en">I joined a volunteer program at a library last summer. My job was to read picture books to small children. At first, I was nervous and spoke too fast. Then a librarian told me, "Look at the children\'s faces when you read." I tried it, and the children started to listen to me with big smiles. I learned that <u>watching the people who listen</u> is important when we talk.</p>'},
+{t:'i',q:'筆者の仕事は何だったか。本文から連続する7語で抜き出しなさい。（to で始める）',a:['to read picture books to small children'],e:'My job was to read picture books to small children. の to 以下。'},
+{t:'i',q:'要約：The writer was ( ) at first, but the librarian\'s advice helped. （本文から1語）',a:['nervous'],e:'At first, I was nervous。'}]},
+'R3-01':{t:'1文を入れる場所（ア〜エ）',w:'（六）で、与えられた1文が入る場所を4つから選ぶ。2017〜2025年度毎年。',
+pt:`<div class="box key"><p><b>手がかりは入れる文の中の「つなぎの語」</b>：</p><ul><li><span class="en">But／However</span> → 前と{{反対の内容}}</li><li><span class="en">So</span> → 前が{{原因・理由}}</li><li><span class="en">For example</span> → 前が{{まとめ}}、自分が具体例</li><li><span class="en">It／They／This</span> → 前に{{指すもの}}がある</li><li><span class="en">First／Then／Finally</span> → 順番</li></ul></div>
+<p>入れたあと、<b>前後の文と自然につながるか</b>を読んで確かめる。入れる文の代名詞（they・it）が、直前のどの名詞を指すかが決まれば正解。</p>`,
+ex:[['入れる文が <span class="en">But it was not easy.</span> のとき、直前は？','何かを始めた・やろうとした内容（反対の流れ）',''],
+['入れる文が <span class="en">For example, ～</span> のとき直前は？','まとめ・一般的な内容',''],
+['入れる文に <span class="en">they</span> があるとき確かめることは？','直前に複数の名詞（指すもの）があるか',''],
+['<span class="en">However</span> の意味','しかし',''],
+['<span class="en">As a result</span> の意味','その結果',''],
+['<span class="en">So I decided to ～.</span> の直前は？','決めた理由',''],
+['<span class="en">In addition</span> の意味','さらに',''],
+['入れた後にすることは？','前後の文とつながるか読み直す','']],
+pr:[{t:'p',p:'<p class="en">Last year, our class decided to grow rice. 〔ア〕 We planted the rice in June with farmers in our town. 〔イ〕 In summer, it was very hot, and we had to pull weeds many times. 〔ウ〕 In October, we cut the rice and ate it together. 〔エ〕 It was the most delicious rice in my life.</p>'},
+{t:'c',q:'次の1文が入る最も適当な場所：「They taught us how to do it.」',ch:['〔ア〕','〔イ〕','〔ウ〕','〔エ〕'],a:1,e:'They＝直前の farmers。do it＝植えること。'},
+{t:'c',q:'次の1文が入る最も適当な場所：「It was hard work, but we didn\'t give up.」',ch:['〔ア〕','〔イ〕','〔ウ〕','〔エ〕'],a:2,e:'暑い中で何度も草取り→大変だった、の後。'}]},
+'R3-02':{t:'空所に入る語・文を選ぶ（語の組み合わせ）',w:'長文の空所に入る語の組み合わせや1文を選ぶ。2019・2024・2025年度。',
+pt:`<div class="box key"><p>2025年度は、2つの空所に入る形容詞の組み合わせ（悲しい／うれしい、易しい／難しい のような対の語）を選ぶ形。</p>
+<ol><li>それぞれの空所の<b>前後1文</b>から、プラスかマイナスかを決める。</li><li>But・so・because で話の向きが変わるかを見る。</li><li>2つ目の空所で選択肢をしぼる。</li></ol></div>
+<h3>対になる形容詞</h3><p class="en">{{easy}} ↔ difficult　{{glad}} ↔ sad　{{same}} ↔ different　{{safe}} ↔ dangerous　{{full}} ↔ empty　{{interesting}} ↔ boring　{{useful}} ↔ useless</p>`,
+ex:[['<span class="en">difficult</span> の反対','<span class="en">easy</span>',''],
+['<span class="en">dangerous</span> の反対','<span class="en">safe</span>',''],
+['<span class="en">different</span> の反対','<span class="en">same</span>',''],
+['<span class="en">It was ( ) for me, but I practiced and finally did it.</span> 入るのは easy / difficult？','<span class="en">difficult</span>','but の後で「ついにできた」。'],
+['<span class="en">empty</span> の意味','からっぽの',''],
+['<span class="en">boring</span> の意味','退屈な',''],
+['<span class="en">I was ( ) because my friend moved away.</span>','<span class="en">sad</span>',''],
+['<span class="en">useful</span> の意味','役に立つ','']],
+pr:[{t:'p',p:'<p class="en">When I started to learn the guitar, playing it was ( A ) for me. My fingers hurt, and I wanted to stop. But my brother said, "Practice ten minutes every day." I did so for three months. Then I could play my favorite song, and I was very ( B ).</p>'},
+{t:'c',q:'( A )( B ) に入る組み合わせ',ch:['A easy － B sad','A easy － B glad','A difficult － B sad','A difficult － B glad'],a:3,e:'指が痛くてやめたかった→difficult。好きな歌がひけた→glad。'}]},
+'R4-01':{t:'内容一致（〔 〕から選ぶ・ア〜キから2つ）',w:'（五）の最後の3問と、（六）のア〜キから2つ選ぶ問題。毎年出る。',
+pt:`<div class="box key"><p><b>（五）</b>：英文の前半が与えられ、続きを〔ア〜エ〕から選ぶ。<b>（六）</b>：ア〜キの7つの英文から本文に合うものを2つ選ぶ。</p>
+<ol><li>選択肢の<b>人名・数字・場所</b>を手がかりに本文の場所を探す。</li><li>その段落だけを丁寧に読み、主語・時制・否定を確かめる。</li><li>一部だけ合っている選択肢（前半は正しいが後半がちがう）に注意。</li></ol></div>
+<div class="box warn"><p>ひっかけの型：<b>主語のすりかえ</b>（したのは兄なのに筆者）、<b>数字のずれ</b>（3回→2回）、<b>本文にない理由</b>、<b>all／never などの言い過ぎ</b>。</p></div>`,
+ex:[['選択肢を本文と照らすとき最初に探すのは？','人名・数字・場所などの目印',''],
+['ひっかけの型を2つ','主語のすりかえ、数字のずれ（ほかに本文にない理由、言い過ぎ）',''],
+['<span class="en">all／always／never</span> が選択肢にあるとき注意することは？','本文がそこまで言い切っているか',''],
+['「前半は正しいが後半がちがう」選択肢は？','×（全部合っていないといけない）',''],
+['7つから2つ選ぶ問題で、本文の順番は？','選択肢はほぼ本文の順に並ぶ','【推論】愛媛の過去問ではそうなっていることが多い。'],
+['<span class="en">not only A but also B</span>','AだけでなくBも',''],
+['<span class="en">at first</span>','最初は',''],
+['<span class="en">for the first time</span>','初めて','']],
+pr:[{t:'p',p:'<p class="en">Aya is a junior high school student. Her grandmother runs a small shop that sells Japanese sweets. Last spring, Aya noticed that few young people came to the shop. She talked with her friends and made an English menu and a website for the shop. Then many foreign tourists and young people started to visit. Her grandmother said, "You gave my shop new life." Aya now wants to study business at a university.</p>'},
+{t:'m',q:'本文の内容に合うものを2つ選びなさい。',ch:['Aya\'s grandmother sells cakes from other countries.','Aya noticed that young people did not often come to the shop.','Aya made the website alone.','After Aya\'s work, more people visited the shop.','Aya\'s grandmother asked Aya to make a menu.','Aya wants to work at the shop after high school.'],a:[1,3],e:'ウは with her friends なので×、オは本文にない、カは大学で経営を学びたい。'},
+{t:'c',q:'Aya made an English menu because 〔 〕',ch:['her grandmother could not speak English.','she wanted more people to visit the shop.','her teacher told her to do so.','she wanted to study English.'],a:1,e:'若い人が少ないことに気づいて行動した。'}]},
+'R4-02':{t:'題名・要旨を選ぶ',w:'（六）の「本文の題名として最も適当なもの」。2017・2020〜2025年度。',
+pt:`<div class="box key"><p>題名は<b>本文全体</b>をまとめたもの。一部の段落だけの内容や、細かすぎるものは×。</p><ol><li>最初と最後の段落に、筆者の<b>言いたいこと</b>（I learned ～／I want to ～／We should ～）がある。</li><li>何度も出てくる語（キーワード）が題名に入ることが多い。</li></ol></div>
+<div class="box warn"><p>まちがいの選択肢：<b>広すぎる</b>（「日本の文化」だけ）、<b>狭すぎる</b>（途中で1回出た話題）、<b>本文と逆</b>。</p></div>`,
+ex:[['題名を選ぶとき、特によく読む段落は？','最初と最後の段落',''],
+['筆者の主張が出やすい表現','<span class="en">I learned ～／We should ～／I want to ～</span>',''],
+['途中の段落だけの話題は題名になる？','ならない（狭すぎる）',''],
+['何度も出てくる語は？','キーワード。題名に入りやすい',''],
+['<span class="en">The Power of ～</span>','～の力',''],
+['<span class="en">A Small Step for ～</span>','～への小さな一歩',''],
+['広すぎる題名とは？','本文の話題を含むが具体性がないもの',''],
+['<span class="en">Lessons from ～</span>','～から学んだこと','']],
+pr:[{t:'p',p:'<p class="en">When I was in the first year, I couldn\'t talk to new people. One day, I joined a cleaning activity in my town. An old man there smiled at me and said, "Thank you for coming." I was happy, and I talked with him a lot. After that, I tried to say hello to people around me. Now I have many friends. A small smile can change a person.</p>'},
+{t:'c',q:'本文の題名として最も適当なもの',ch:['Cleaning My Town','A Smile That Changed Me','My Friends at School','How to Clean a Park'],a:1,e:'最後の A small smile can change a person がまとめ。掃除は場面の一部。'}]},
+
+};
+const PAST={"L1-01":[[2025,"（一）1〜3","絵を見て対話と質問に答える",1],[2024,"（一）1〜3","絵を見て対話と質問に答える",1],[2023,"（一）1〜3","絵を見て対話と質問に答える",1],[2022,"（一）1〜3","絵を見て対話と質問に答える",1],[2021,"（一）1〜3","絵を見て対話と質問に答える",1],[2020,"（一）1〜3","絵を見て対話と質問に答える",1],[2019,"（一）1〜3","絵を見て対話と質問に答える",1],[2018,"（一）1〜3","絵を見て対話と質問に答える",1],[2017,"（一）1〜3","絵を見て対話と質問に答える",1],[2016,"（一）","聞き取り（旧形式・4問）",1],[2014,"（一）","聞き取り（旧形式・4問）",1]],"L1-02":[[2025,"（二）1・2","チャイム部分の応答を選ぶ",1],[2024,"（二）1・2","チャイム部分の応答を選ぶ",1],[2023,"（二）1・2","チャイム部分の応答を選ぶ",1],[2022,"（二）1・2","チャイム部分の応答を選ぶ",1],[2021,"（二）1・2","チャイム部分の応答を選ぶ",1],[2020,"（二）1・2","チャイム部分の応答を選ぶ",1],[2019,"（二）1・2","チャイム部分の応答を選ぶ",1],[2018,"（二）1・2","チャイム部分の応答を選ぶ",1],[2017,"（二）1・2","チャイム部分の応答を選ぶ",1]],"L1-03":[[2025,"（三）1〜4","スピーチを聞いて4つの質問に答える",2],[2024,"（三）1〜4","スピーチを聞いて4つの質問に答える",2],[2023,"（三）1〜4","スピーチを聞いて4つの質問に答える",2],[2022,"（三）1〜4","スピーチを聞いて4つの質問に答える",2],[2021,"（三）1〜4","スピーチを聞いて4つの質問に答える",2],[2020,"（三）1〜4","スピーチを聞いて4つの質問に答える",2],[2019,"（三）1〜4","スピーチを聞いて4つの質問に答える",2],[2018,"（三）1〜4","スピーチを聞いて4つの質問に答える",2],[2017,"（三）1〜4","スピーチを聞いて4つの質問に答える",2],[2016,"（二）","まとまった英文の聞き取り（旧形式）",2],[2014,"（二）","まとまった英文の聞き取り（旧形式）",2]],"R1-01":[[2025,"（五）1","対話の空所に合う文を選ぶ",3],[2024,"（五）1","対話の空所に合う文を選ぶ",3],[2023,"（五）1","対話の空所に合う文を選ぶ",3],[2022,"（五）1","対話の空所に合う文を選ぶ",3],[2021,"（五）1","対話の空所に合う文を選ぶ",3],[2020,"（五）1","対話の空所に合う文を選ぶ",3],[2019,"（五）1","対話の空所に合う文を選ぶ",3],[2018,"（五）1","対話の空所に合う文を選ぶ",3],[2017,"（五）1","対話の空所に合う文を選ぶ",3]],"R4-01":[[2025,"（五）最後・（六）","〔〕から選ぶ内容一致、ア〜キから2つ",3],[2024,"（五）最後・（六）","〔〕から選ぶ内容一致、ア〜キから2つ",3],[2023,"（五）最後・（六）","〔〕から選ぶ内容一致、ア〜キから2つ",3],[2022,"（五）最後・（六）","〔〕から選ぶ内容一致、ア〜キから2つ",3],[2021,"（五）最後・（六）","〔〕から選ぶ内容一致、ア〜キから2つ",3],[2020,"（五）最後・（六）","〔〕から選ぶ内容一致、ア〜キから2つ",3],[2019,"（五）最後・（六）","〔〕から選ぶ内容一致、ア〜キから2つ",3],[2018,"（五）最後・（六）","〔〕から選ぶ内容一致、ア〜キから2つ",3],[2017,"（五）最後・（六）","〔〕から選ぶ内容一致、ア〜キから2つ",3],[2016,"（五）","長文の内容一致",5],[2014,"（五）","長文の内容一致",5]],"R3-01":[[2025,"（六）","1文を入れる場所を選ぶ",5],[2024,"（六）","1文を入れる場所を選ぶ",5],[2023,"（六）","1文を入れる場所を選ぶ",5],[2022,"（六）","1文を入れる場所を選ぶ",5],[2021,"（六）","1文を入れる場所を選ぶ",5],[2020,"（六）","1文を入れる場所を選ぶ",5],[2019,"（六）","1文を入れる場所を選ぶ",5],[2018,"（六）","1文を入れる場所を選ぶ",5],[2017,"（六）","1文を入れる場所を選ぶ",5]],"G3-02":[[2022,"（五）2(イ)","和文英訳：接触節が主語の文",3],[2017,"（五）2(ア)","和文英訳：接触節＋受け身",3],[2014,"（三）2(1)","並べかえ：接触節が主語の文",2]],"G5-01":[[2025,"（五）2(ア)","和文英訳：make 人 形容詞",3],[2023,"（四）1(2)","並べかえ：call A B",2],[2021,"（四）1(2)","並べかえ：bring it to 人",2],[2019,"（四）1(2)","並べかえ：make 人 形容詞",2],[2014,"（三）2(2)","並べかえ：give it to 人",2]],"G1-02":[[2024,"（四）1(1)","並べかえ：let 人 原形",2],[2019,"（五）2(イ)","和文英訳：It is ～ to …",3],[2017,"（四）1(2)","並べかえ：want 人 to ～",2],[2016,"（三）2(1)","並べかえ：be kind to ～",2]],"G5-02":[[2023,"（四）1(1)","並べかえ：as ～ as ＋ among",2],[2020,"（五）2(ア)","和文英訳：one of ～",3],[2019,"（五）2(ア)","和文英訳：How many ～",3],[2016,"（三）2(2)","並べかえ：Which ～ do you like",2]],"G7-01":[[2022,"（四）1(1)","並べかえ：need to ～",2],[2022,"（五）2(ア)","和文英訳：What are you talking about",3],[2021,"（五）2(ア)","和文英訳：look＋形容詞",3],[2020,"（四）1(2)","並べかえ：don't have to",2],[2020,"（五）2(イ)","和文英訳：Shall we ～",3],[2018,"（五）2(ア)","和文英訳：I think so, too",3],[2018,"（五）2(イ)","和文英訳：Why don't you ～",3],[2017,"（四）1(1)","並べかえ：have to take care of",2]],"G7-02":[[2025,"（四）1(1)","並べかえ：between A and B",2],[2018,"（四）1(1)","並べかえ：There is ～ in front of",2],[2014,"（四）2(イ)","和文英訳：I hope ～",3]],"G3-01":[[2025,"（四）1(2)","並べかえ：Who is ～＋-ing",2],[2020,"（四）1(1)","並べかえ：過去分詞の後置＋受け身",2],[2018,"（四）1(2)","並べかえ：名詞＋-ing の主語",2],[2014,"（四）2(ア)","和文英訳：分詞の後置",3]],"G1-01":[[2025,"（五）2(イ)","和文英訳：最上級＋to不定詞",3],[2024,"（五）2(イ)","和文英訳：do my best to ～",3],[2023,"（五）2(ア)","和文英訳：something＋形容詞",3],[2021,"（五）2(イ)","和文英訳：to不定詞（目的）",3],[2019,"（四）1(1)","並べかえ：something to ～",2],[2017,"（五）2(イ)","和文英訳：My dream is to ～",3]],"G6-01":[[2024,"（四）1(2)","並べかえ：tell 人 the way to",2],[2021,"（四）1(1)","並べかえ：Do you know when ～",2]],"G4-01":[[2024,"（五）2(ア)","和文英訳：現在完了＋疑問詞＋to",3],[2022,"（四）1(2)","並べかえ：現在完了進行の疑問文",2],[2016,"（四）2(イ)","和文英訳：現在完了（継続）",3]],"G2-01":[[2023,"（五）2(イ)","和文英訳：be good at -ing",3],[2016,"（四）2(ア)","和文英訳：How about -ing",3]],"G8-01":[[2024,"（六）1","語形変化：met／goes",5],[2023,"（六）1","語形変化：asking／seen",5],[2022,"（六）1","語形変化：borrowed／making",5],[2021,"（六）1","語形変化：chose／living",5],[2020,"（六）1","語形変化：became／taught",5],[2017,"（六）1","語形変化：watching／bought",5],[2016,"（五）","語形変化：gets／written",5]],"W1-01":[[2025,"（四）2(1)","努力したこと・結果",2],[2021,"（四）2(1)","夏休みにしたこと・思い",2],[2018,"（四）2(1)","英語を使ってしたこと・思い",2]],"W1-02":[[2024,"（四）2(1)","町をよくすること・どうなるか",2],[2023,"（四）2(1)","日本について伝えること・準備",2],[2022,"（四）2(1)","学んで大切なこと・理由",2],[2020,"（四）2(1)","就きたい仕事・理由",2],[2019,"（四）2(1)","思い出・理由",2],[2019,"（四）2(2)","充実した学校生活のための心がけ",2],[2018,"（四）2(2)","英語で将来したいこと",2]],"W1-03":[[2023,"（四）2(2)","高校生への質問",2],[2020,"（四）2(2)","放課後の予定を尋ねる",2],[2017,"（四）2(2)","ALTに尋ねる質問2つ",2]],"W1-04":[[2025,"（四）2(2)","留学生に伝えること（8語以上）",2],[2024,"（四）2(2)","メールの返信で提案（8語以上）",2],[2022,"（四）2(2)","お別れ会の招待状（8語以上）",2],[2021,"（四）2(2)","学校のよいところ（8語以上）",2],[2017,"（四）2(2)","愛媛のよいところ",2],[2016,"（四）5","案内・計画について書く（旧形式）",3],[2014,"（四）6","行事について書く（旧形式）",3]],"R1-02":[[2025,"（五）","日程・時刻",3],[2024,"（五）","発表の順番",3],[2023,"（五）","コースの選択",3],[2022,"（五）","グラフの組み合わせ",3],[2021,"（五）","チラシの料金を数字で",3],[2019,"（五）","グラフつきの配布資料",3]],"R2-01":[[2025,"（五）・（六）","下線部の内容を日本語で説明",3],[2024,"（五）・（六）","下線部の内容を日本語で説明",3],[2023,"（五）・（六）","下線部の内容を日本語で説明",3],[2022,"（五）・（六）","下線部の内容を日本語で説明",3],[2020,"（五）・（六）","下線部の内容を日本語で説明",3],[2019,"（五）・（六）","下線部の内容を日本語で説明",3],[2018,"（五）・（六）","下線部の内容を日本語で説明",3]],"R2-02":[[2025,"（五）・（六）","連続6語の抜き出し・要約文の空所",3],[2023,"（五）・（六）","要約文の空所",3],[2022,"（五）・（六）","指すものを抜き出す",3],[2021,"（五）・（六）","指すものを抜き出す",3],[2019,"（五）・（六）","指すもの・言いかえを抜き出す",3],[2018,"（五）・（六）","指すものを抜き出す",3],[2016,"（五）・（六）","抜き出し",5]],"R3-02":[[2025,"（六）","形容詞の組み合わせ（sad/glad・easy/difficult）",5],[2024,"（六）","空所に入る文",5],[2023,"（六）","空所に入る文",5],[2019,"（五）","good／bad の選択",4],[2018,"（六）","空所に入る文",5]],"R4-02":[[2025,"（六）","題名を選ぶ",5],[2024,"（六）","題名を選ぶ",5],[2023,"（六）","題名を選ぶ",5],[2022,"（六）","題名を選ぶ",5],[2021,"（六）","題名を選ぶ",5],[2020,"（六）","題名を選ぶ",5],[2017,"（六）","題名を選ぶ",5]]};
+const $=s=>document.querySelector(s);
+const PFX='eg-';
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(PFX+k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(PFX+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const fmt=s=>String(s).replace(/\{\{(.+?)\}\}/g,'<span class="sm hid" tabindex="0" role="button" aria-label="タップで表示">$1</span>');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const KANA='アイウエオカキクケコ';
+const IDS=Object.keys(U);
+const DAY=864e5,FADE=90;
+let VIS=store.get('uvisit',{});
+const fresh=t=>t?Math.max(0,1-(Date.now()-t)/DAY/FADE):0;
+const touch=(id,k)=>{const r=VIS[id]||(VIS[id]={}),n=Date.now();r[k]=n;if(k==='s')r.o=n;store.set('uvisit',VIS);optFill()};
+const optFill=()=>{$('#usel').innerHTML=GROUPS.map(([g,gn])=>`<optgroup label="${g} ${gn}">`+IDS.filter(id=>id[0]===g).map(id=>{const r=VIS[id]||{},m=fresh(r.s)>0?'● ':fresh(r.o)>0?'○ ':'　';return `<option value="${id}">${m}${id} ${esc(U[id].t)}</option>`}).join('')+'</optgroup>').join('');$('#usel').value=cur};
+const mapDraw=()=>{$('#umap').innerHTML='<p class="lead">●＝3か月以内に一問一答か本番形式をした単元、○＝開いただけ。色が濃いほど最近です。</p>'+GROUPS.map(([g,gn,gw])=>`<h3>${g} ${gn}<small>　${gw}</small></h3><div class="uchips">`+IDS.filter(id=>id[0]===g).map(id=>{const r=VIS[id]||{},fs=fresh(r.s),fo=fresh(r.o),p=fs>0?Math.round(22+60*fs):fo>0?Math.round(6+14*fo):0;
+ return `<button class="uc${id===cur?' cur':''}" style="--p:${p}%" data-id="${id}"><b>${id}</b><span>${esc(U[id].t)}</span><small>${(PAST[id]||[]).length?'愛媛 '+(PAST[id]||[]).length+'問':'愛媛 出題なし'}</small></button>`}).join('')+'</div>').join('');
+ $('#umap').querySelectorAll('.uc').forEach(b=>b.onclick=()=>{go(b.dataset.id);$('#umap').hidden=true;$('#mapB').setAttribute('aria-expanded','false')})};
+/* 読み上げ */
+const TTS=(()=>{let vs=[];const load=()=>{vs=speechSynthesis.getVoices().filter(v=>/^en(-|_)/i.test(v.lang));vs.sort((a,b)=>(/US/.test(b.lang)-/US/.test(a.lang)))};if('speechSynthesis' in window){load();speechSynthesis.onvoiceschanged=load}
+ const say=(lines,done)=>{if(!('speechSynthesis' in window)){alert('この端末では読み上げが使えません。「放送文を見る」で読んでください。');return}speechSynthesis.cancel();const sp=[...new Set(lines.map(l=>l[0]))];
+  lines.forEach((l,i)=>{const u=new SpeechSynthesisUtterance(l[1].replace(/<[^>]+>/g,''));u.lang='en-US';u.rate=.88;const vi=sp.indexOf(l[0]);if(vs.length)u.voice=vs[(vi*(vs.length>2?2:1))%vs.length];if(vs.length<2&&vi%2)u.pitch=1.35;if(i===lines.length-1&&done)u.onend=done;speechSynthesis.speak(u)})};
+ return {say,stop:()=>{if('speechSynthesis' in window)speechSynthesis.cancel()}}})();
+/* 要点 */
+const drawText=id=>{const u=U[id];$('#p-text').innerHTML=`<h2>${id} ${esc(u.t)}</h2><p class="lead">${u.w||''}</p>`+fmt(u.pt)+'<p class="note">赤い字の部分は灰色で隠れています。タップすると表示されます。問題文・例文はすべてこのドリル用に作ったもので、入試の文そのままではありません（入試の出題は「過去問」タブに一覧があります）。</p>';
+ $('#p-text').querySelectorAll('.sm').forEach(s=>{const f=()=>s.classList.toggle('hid');s.onclick=f;s.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+ $('#p-text').querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>TTS.say([['A',b.dataset.say]]))};
+/* 一問一答 */
+let D=null;
+const drawDrill=id=>{const ex=U[id].ex||[];if(!ex.length){$('#p-drill').innerHTML='<p class="lead">この単元には一問一答はありません。</p>';return}
+ const rec=store.get('rec',{});const r=rec[id]||{};
+ $('#p-drill').innerHTML=`<p class="lead">全${ex.length}問。答えを思いうかべてから「答えを見る」。</p><div class="bar"><button class="btn fill" data-m="all">全部（順番どおり）</button><button class="btn" data-m="rnd">ランダム</button><button class="btn" data-m="ng">×だけ（${Object.values(r).filter(v=>v===0).length}問）</button></div><div id="dc"></div>`;
+ $('#p-drill').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>startDrill(id,b.dataset.m));startDrill(id,'all')};
+const startDrill=(id,m)=>{const ex=U[id].ex,r=(store.get('rec',{})[id])||{};let ord=ex.map((_,i)=>i);if(m==='rnd')ord=shuffle(ord);if(m==='ng')ord=ord.filter(i=>r[i]===0);if(!ord.length){$('#dc').innerHTML='<p class="lead">×の問題はありません。</p>';return}D={id,ord,k:0,ok:0};cardDraw()};
+const cardDraw=()=>{const {id,ord,k}=D;if(k>=ord.length){$('#dc').innerHTML=`<div class="card"><p class="score">${D.ok} / ${ord.length}</p><p>おつかれさま。×だった問題は「×だけ」でもう一度できます。</p></div>`;return}
+ const [q,a,e]=U[id].ex[ord[k]];$('#dc').innerHTML=`<div class="card"><div class="prog"><i style="width:${k/ord.length*100}%"></i></div><div class="qn">${k+1} / ${ord.length}</div><div class="qt">${q}</div><div id="ca" hidden><div class="ans">${a}</div>${e?`<div class="exp">${e}</div>`:''}</div><div class="row" id="cb"><button class="btn fill" id="show">答えを見る</button></div></div>`;
+ $('#show').onclick=()=>{$('#ca').hidden=false;$('#cb').innerHTML='<button class="btn ok" id="cO">○ できた</button><button class="btn ng" id="cX">× まちがえた</button>';const mark=v=>{const rec=store.get('rec',{});(rec[id]||(rec[id]={}))[ord[k]]=v;store.set('rec',rec);if(v)D.ok++;touch(id,'s');D.k++;cardDraw()};$('#cO').onclick=()=>mark(1);$('#cX').onclick=()=>mark(0);$('#cO').focus()}};
+/* 本番形式 */
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/[.,!?。、]/g,' ').replace(/\s+/g,' ').trim();
+let SC=null;
+const drawPr=id=>{const pr=U[id].pr||[];let n=0,h='';SC={id,ok:0,done:0,tot:pr.filter(p=>p.t!=='p').length};
+ pr.forEach((p,i)=>{if(p.t==='p'){h+=`<div class="psg">${p.p}</div>`;return}n++;
+  let body='';
+  if(p.t==='l')body=`<div class="play"><button class="btn fill" data-play="${i}">▶ 放送を聞く</button><button class="btn" data-stop>■ 止める</button></div>`+(p.q?`<p>${p.q}</p>`:'');
+  else body=`<p>${p.q}</p>`;
+  if(p.t==='c'||p.t==='l')body+=`<div class="ch">`+p.ch.map((c,j)=>`<button data-c="${i}:${j}"><b>${KANA[j]}</b>　${c}</button>`).join('')+'</div>';
+  if(p.t==='m')body+=`<div class="ch">`+p.ch.map((c,j)=>`<button data-m="${i}:${j}"><b>${KANA[j]}</b>　${c}</button>`).join('')+`</div><div class="bar"><button class="btn fill" data-mk="${i}">答え合わせ（${p.a.length}つ選ぶ）</button></div>`;
+  if(p.t==='o'){const sh=shuffle(p.w.map((w,j)=>[w,j]));while(p.w.length>1&&sh.every((x,j)=>x[1]===j))sh.push(sh.shift());body+=`<div class="built" id="b${i}" aria-label="並べた語"></div><div class="pool" id="o${i}">`+sh.map(([w,j],k)=>`<button class="wd" data-w="${i}:${j}"><i>${KANA[k]}</i>${w}</button>`).join('')+`</div><div class="bar"><button class="btn" data-clr="${i}">やり直す</button><button class="btn fill" data-ok="${i}">答え合わせ</button></div>`}
+  if(p.t==='i')body+=`<input type="text" id="i${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="答え"><div class="bar"><button class="btn fill" data-in="${i}">答え合わせ</button></div>`;
+  if(p.t==='w')body+=`<textarea id="w${i}" aria-label="英文を書く" spellcheck="false"></textarea><div class="cnt" id="n${i}">0語</div><div class="bar"><button class="btn fill" data-wr="${i}">模範解答と見くらべる</button></div>`;
+  h+=`<div class="q" id="q${i}"><span class="no">問${n}</span>${p.tag?` <span class="tag">${p.tag}</span>`:''} ${body}<div class="res" id="r${i}"></div></div>`});
+ $('#p-pr').innerHTML=`<p class="lead">${U[id].prl||'入試と同じ形の問題です。'}</p><div class="sumbar" id="sum"></div>`+h;sumDraw();
+ const P=$('#p-pr');
+ P.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{const p=pr[+b.dataset.play];TTS.say(p.s.concat(p.qs?[['Q','Question: '+p.qs]]:[]))});
+ P.querySelectorAll('[data-stop]').forEach(b=>b.onclick=TTS.stop);
+ P.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.c.split(':').map(Number),p=pr[i],q=$('#q'+i);if(q.dataset.done)return;q.dataset.done=1;
+  q.querySelectorAll('[data-c]').forEach((x,k)=>{if(k===p.a)x.classList.add('ok')});if(j!==p.a)b.classList.add('ng');res(i,j===p.a,p)});
+ P.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if($('#q'+b.dataset.m.split(':')[0]).dataset.done)return;b.classList.toggle('pick');b.style.outline=b.classList.contains('pick')?'3px solid var(--hd)':''});
+ P.querySelectorAll('[data-mk]').forEach(b=>b.onclick=()=>{const i=+b.dataset.mk,p=pr[i],q=$('#q'+i);if(q.dataset.done)return;const sel=[...q.querySelectorAll('[data-m]')].map((x,k)=>x.classList.contains('pick')?k:-1).filter(k=>k>=0);
+  if(sel.length!==p.a.length){alert(p.a.length+'つ選んでください');return}q.dataset.done=1;q.querySelectorAll('[data-m]').forEach((x,k)=>{x.style.outline='';if(p.a.includes(k))x.classList.add('ok');else if(sel.includes(k))x.classList.add('ng')});
+  res(i,sel.every(k=>p.a.includes(k)),p)});
+ P.querySelectorAll('.wd').forEach(b=>b.onclick=()=>{const i=b.dataset.w.split(':')[0];if($('#q'+i).dataset.done)return;const box=b.parentNode.id[0]==='o'?$('#b'+i):$('#o'+i);box.appendChild(b)});
+ P.querySelectorAll('[data-clr]').forEach(b=>b.onclick=()=>{const i=b.dataset.clr;if($('#q'+i).dataset.done)return;[...$('#b'+i).children].forEach(x=>$('#o'+i).appendChild(x))});
+ P.querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ok,p=pr[i],q=$('#q'+i);if(q.dataset.done)return;const got=[...$('#b'+i).children].map(x=>+x.dataset.w.split(':')[1]);if(got.length<p.w.length){alert('すべての語を並べてください');return}
+  q.dataset.done=1;const lab=[...$('#b'+i).children].map(x=>x.querySelector('i').textContent);res(i,got.every((v,k)=>v===k),p,'あなたの順：'+lab.join('→'))});
+ P.querySelectorAll('[data-in]').forEach(b=>b.onclick=()=>{const i=+b.dataset.in,p=pr[i],q=$('#q'+i);if(q.dataset.done)return;const v=norm($('#i'+i).value);if(!v)return;q.dataset.done=1;res(i,p.a.some(a=>norm(a)===v),p)});
+ P.querySelectorAll('textarea').forEach(t=>t.oninput=()=>{const n=t.value.trim()?t.value.trim().split(/\s+/).filter(w=>/[A-Za-z0-9]/.test(w)).length:0;$('#n'+t.id.slice(1)).textContent=n+'語'});
+ P.querySelectorAll('[data-wr]').forEach(b=>b.onclick=()=>{const i=+b.dataset.wr,p=pr[i];$('#r'+i).innerHTML=`<div class="exp"><b>模範解答の例</b><br><span class="en">${p.a}</span>${p.e?'<br>'+p.e:''}</div><div class="row" style="margin-top:8px"><button class="btn ok" data-so="${i}">○ 書けた</button><button class="btn ng" data-sx="${i}">× 直したい</button></div>`;
+  $('#r'+i).querySelectorAll('[data-so],[data-sx]').forEach(x=>x.onclick=()=>{const q=$('#q'+i);if(q.dataset.done)return;q.dataset.done=1;const ok=x.hasAttribute('data-so');q.classList.add(ok?'okq':'ngq');SC.done++;if(ok)SC.ok++;sumDraw();touch(SC.id,'s');x.parentNode.remove()})})};
+const res=(i,ok,p,extra)=>{const q=$('#q'+i);q.classList.add(ok?'okq':'ngq');SC.done++;if(ok)SC.ok++;sumDraw();touch(SC.id,'s');
+ const ans=p.t==='o'?'正しい順：'+p.w.join(' '):p.t==='i'?'正答：'+p.a[0]:p.t==='m'?'正答：'+p.a.map(k=>KANA[k]).join('・'):'正答：'+KANA[p.a];
+ $('#r'+i).innerHTML=`<span class="mk ${ok?'o':'x'}">${ok?'○ 正解':'× ざんねん'}</span>　${ans}${extra?'<br><small>'+extra+'</small>':''}${p.e?`<div class="exp">${p.e}</div>`:''}`+(p.s?`<details class="scr"><summary>放送文を見る</summary><div class="dlg en">${p.s.map(l=>`<b>${l[0]}:</b><span>${l[1]}</span>`).join('')}${p.qs?`<b>Q:</b><span>${p.qs}</span>`:''}</div></details>`:'')};
+const sumDraw=()=>{$('#sum').textContent=`${SC.done} / ${SC.tot} 問 解答　○ ${SC.ok}`};
+/* 過去問 */
+const LOCAL=location.protocol==='file:'||/^(localhost|127\.)/.test(location.hostname);
+let OV=null;
+const ovShow=()=>{const [y,list,k]=OV;$('#ovT').textContent=`${y}年度 ${list[k][0]}`;$('#ovI').src=list[k][1];$('#ovI').alt=`${y}年度 愛媛 英語 ${list[k][0]}`;$('#ovP').disabled=k===0;$('#ovN').disabled=k===list.length-1};
+const pages=y=>{const e=EXAMS[y];if(!e)return [];return e.map(([lab,loc,url,pub])=>[lab,LOCAL?'../'+loc:pub,url])};
+const drawPast=id=>{const ps=PAST[id]||[];
+ if(!ps.length){$('#p-past').innerHTML='<p class="lead">愛媛の過去問（2014・2016〜2025）では、この単元を中心にした出題はありません。</p>';return}
+ $('#p-past').innerHTML=`<p class="lead">愛媛の過去問でこの単元の力を使う問題（${ps.length}問）。ボタンでリセマムの問題と正答を開けます。</p><ul class="pl">`+ps.map(([y,no,txt,pg])=>{const P=pages(y),qi=pg?P.findIndex(p=>p[0]==='問題 '+pg):P.findIndex(p=>p[0]==='問題 1'),ai=P.findIndex(p=>/正答/.test(p[0]));
+  const a=(k,l,c)=>{if(k<0)return '';const p=P[k];return p[1]?`<a href="#" class="${c||''}" data-y="${y}" data-k="${k}">${l}</a>`:p[2]?`<a href="${p[2]}" target="_blank" rel="noopener" class="${c||''}">${l} ↗</a>`:''};
+  return `<li><span class="tag">愛媛${y}</span><b>${no}</b>　${txt}<div class="im">${a(qi,pg?'問題 '+pg+'ページ':'問題を開く')}${a(ai,'正答','an')}</div></li>`}).join('')+'</ul><p class="note">問題と正答はリセマムの該当ページを新しいタブで開きます（2014〜2024年度）。2025年度はリンクがないため、問題番号だけを示しています。</p>';
+ $('#p-past').querySelectorAll('a[data-y]').forEach(a=>a.onclick=e=>{e.preventDefault();OV=[+a.dataset.y,pages(+a.dataset.y),+a.dataset.k];$('#ov').hidden=false;ovShow();$('#ovX').focus()})};
+$('#ovP').onclick=()=>{OV[2]--;ovShow()};$('#ovN').onclick=()=>{OV[2]++;ovShow()};$('#ovX').onclick=()=>{$('#ov').hidden=true};
+document.addEventListener('keydown',e=>{if(!$('#ov').hidden){if(e.key==='Escape')$('#ovX').click();if(e.key==='ArrowLeft'&&!$('#ovP').disabled)$('#ovP').click();if(e.key==='ArrowRight'&&!$('#ovN').disabled)$('#ovN').click()}});
+/* 画面 */
+const tabs=[...document.querySelectorAll('.tabs button')];
+let cur=null,pane='text';
+const show=p=>{pane=p;tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));['text','drill','pr','past'].forEach(k=>$('#p-'+k).hidden=k!==p);TTS.stop()};
+tabs.forEach(b=>b.onclick=()=>show(b.dataset.p));
+const go=id=>{if(!U[id])id=IDS[0];cur=id;store.set('unit',id);touch(id,'o');$('#usel').value=id;drawText(id);drawDrill(id);drawPr(id);drawPast(id);if(location.hash.slice(1)!==encodeURIComponent(id))history.replaceState(null,'','#'+encodeURIComponent(id));show(pane);scrollTo(0,0)};
+$('#usel').onchange=e=>go(e.target.value);
+$('#prev').onclick=()=>go(IDS[Math.max(0,IDS.indexOf(cur)-1)]);
+$('#next').onclick=()=>go(IDS[Math.min(IDS.length-1,IDS.indexOf(cur)+1)]);
+$('#mapB').onclick=()=>{const h=!$('#umap').hidden;$('#umap').hidden=h;$('#mapB').setAttribute('aria-expanded',!h);if(!h)mapDraw()};
+cur=decodeURIComponent(location.hash.slice(1))||store.get('unit',IDS[0]);optFill();go(cur);
+</script>
+</body>
+</html>
