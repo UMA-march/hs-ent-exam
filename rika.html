@@ -4573,7 +4573,7 @@ $('#usel').innerHTML=IDS.map(id=>`<option value="${id}">${esc0(optTxt(id))}</opt
 
 /* ---------- タブ ---------- */
 const tabs=[...document.querySelectorAll('.tabs button')];
-const show=p=>{if(!['text','qa','ex'].includes(p))p='text';tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));document.querySelectorAll('.pane').forEach(x=>x.hidden=x.id!=='p-'+p);store.set('tab',p)};
+const show=p=>{if(!['text','qa','ex','kako'].includes(p))p='text';tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));document.querySelectorAll('.pane').forEach(x=>x.hidden=x.id!=='p-'+p);store.set('tab',p)};
 tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.p)));
 
 /* ---------- 隠し語句 ---------- */
